@@ -1,0 +1,645 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>16장 곡면과 면적분 — 공식집</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<style>
+:root { --ink:#1a1a1a; --sub:#5c5c5c; --line:#d6d6d6; --mark:#fff0a3; }
+* { box-sizing:border-box; }
+body { margin:0; background:#fff; color:var(--ink);
+  font-family:"Pretendard Variable",Pretendard,-apple-system,"Malgun Gothic",sans-serif;
+  font-size:17px; line-height:1.8; word-break:keep-all; overflow-wrap:anywhere; }
+main { max-width:720px; margin:0 auto; padding:64px 24px 120px; }
+h1 { font-size:2.8rem; line-height:1.3; margin:0 0 56px; letter-spacing:-.02em; }
+h2 { font-size:2.18rem; line-height:1.35; margin:104px 0 28px; padding-top:56px; border-top:1px solid var(--line); letter-spacing:-.01em; }
+h3 { font-size:1.68rem; line-height:1.4; margin:72px 0 16px; letter-spacing:-.01em; }
+h2 + h3 { margin-top:36px; }
+p { margin:0 0 16px; }
+ul,ol { margin:0 0 16px; padding-left:22px; }
+li { margin:4px 0; }
+strong { font-weight:700; }
+mark { background:linear-gradient(transparent 12%,var(--mark) 12% 92%,transparent 92%); color:inherit; padding:0 2px; }
+hr { border:0; border-top:1px solid var(--line); margin:40px 0; }
+.katex { font-size:1.07em; }
+.katex-display { margin:20px 0; overflow-x:auto; overflow-y:hidden; padding:2px 0; }
+.sym { margin:-4px 0 20px; color:var(--sub); font-size:.95rem; list-style:none; padding-left:0; }
+.cond { color:var(--sub); font-size:.95rem; }
+table { width:100%; border-collapse:collapse; margin:8px 0 24px; font-size:.95rem; }
+th,td { text-align:left; padding:9px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
+thead th { border-bottom:1.5px solid var(--ink); }
+figure { margin:28px 0 32px; }
+figure svg { display:block; width:100%; height:auto; max-height:420px; }
+figcaption { color:var(--sub); font-size:.9rem; text-align:center; margin-top:8px; }
+details { margin:12px 0 28px; border:1px solid var(--line); border-radius:6px; padding:12px 18px; }
+details > :last-child { margin-bottom:0; }
+summary { cursor:pointer; color:var(--sub); }
+details > summary + * { margin-top:12px; }
+.controls { display:flex; flex-wrap:wrap; gap:8px 20px; align-items:center; justify-content:center; font-size:.95rem; margin-top:10px; }
+input[type=range] { accent-color:#333; width:220px; max-width:60vw; }
+button { font:inherit; font-size:.92rem; background:none; border:0; border-bottom:1.5px solid var(--line); color:var(--sub); padding:2px 4px; cursor:pointer; }
+button[aria-pressed=true] { border-bottom-color:var(--ink); color:var(--ink); font-weight:600; }
+@media print {
+  body { font-size:11pt; line-height:1.7; }
+  main { max-width:none; padding:0; }
+  h2 { margin-top:48px; padding-top:28px; }
+  h3 { margin-top:36px; }
+  h2,h3 { break-after:avoid; }
+  figure,table,.katex-display,tr { break-inside:avoid; }
+  .controls, .screen-only { display:none; }
+  summary { list-style:none; }
+  * { -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+}
+</style>
+</head>
+<body>
+<main>
+<h1>16장 곡면과 면적분 — 공식집</h1>
+
+<h2>1. 곡면</h2>
+
+<h3>매개화된 곡면</h3>
+
+$$X:D\to\mathbb{R}^3,\qquad (u,v)\mapsto X(u,v)=\big(x(u,v),\,y(u,v),\,z(u,v)\big)$$
+
+<p class="cond">조건: $X$는 연속</p>
+<ul class="sym">
+<li>$D$: $uv$평면의 매개변수 영역, $u,v$: 매개변수</li>
+<li>$X(D)$: 곡면(surface)</li>
+</ul>
+
+<figure><svg viewBox="0 0 640 260">
+<line x1="40" y1="220" x2="250" y2="220" stroke="#111" stroke-width="1.5"/>
+<line x1="50" y1="230" x2="50" y2="30" stroke="#111" stroke-width="1.5"/>
+<text x="256" y="226" font-size="16">u</text>
+<text x="40" y="24" font-size="16">v</text>
+<rect x="90" y="80" width="120" height="100" fill="#eee" stroke="#111" stroke-width="1.5"/>
+<line x1="130" y1="80" x2="130" y2="180" stroke="#888"/><line x1="170" y1="80" x2="170" y2="180" stroke="#888"/>
+<line x1="90" y1="113" x2="210" y2="113" stroke="#888"/><line x1="90" y1="147" x2="210" y2="147" stroke="#888"/>
+<text x="142" y="70" font-size="16">D</text>
+<line x1="275" y1="130" x2="360" y2="130" stroke="#111" stroke-width="1.5" marker-end="url(#ah1)"/>
+<text x="310" y="118" font-size="16">X</text>
+<path d="M400 90 Q480 50 600 70 L580 200 Q480 170 390 215 Z" fill="#eee" stroke="#111" stroke-width="1.5"/>
+<path d="M440 76 Q445 140 430 199" fill="none" stroke="#888"/>
+<path d="M485 64 Q492 130 480 182" fill="none" stroke="#888"/>
+<path d="M535 63 Q540 130 530 182" fill="none" stroke="#888"/>
+<path d="M396 132 Q490 100 593 112" fill="none" stroke="#888"/>
+<path d="M393 172 Q490 140 587 155" fill="none" stroke="#888"/>
+<text x="470" y="245" font-size="16">곡면 X(D)</text>
+<defs><marker id="ah1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#111"/></marker></defs>
+</svg><figcaption>$D$의 격자선 → 곡면 위 곡선 격자</figcaption></figure>
+
+<table>
+<thead><tr><th>곡면</th><th>매개화</th><th>범위</th></tr></thead>
+<tbody>
+<tr><td>원기둥면 $x^2+y^2=1$</td><td>$X(u,v)=(\cos u,\ \sin u,\ v)$</td><td>$0\le u\le 2\pi$</td></tr>
+<tr><td>원뿔면 $z^2=x^2+y^2$ 위쪽</td><td>$Y(r,\theta)=(r\cos\theta,\ r\sin\theta,\ r)$</td><td>$r\ge 0$</td></tr>
+<tr><td>단위구면 $x^2+y^2+z^2=1$</td><td>$Z(\varphi,\theta)=(\cos\theta\sin\varphi,\ \sin\theta\sin\varphi,\ \cos\varphi)$</td><td>$0\le\varphi\le\pi,\ 0\le\theta\le2\pi$</td></tr>
+<tr><td>그래프곡면 $z=f(x,y)$</td><td>$G_f(x,y)=(x,\ y,\ f(x,y))$</td><td>$f$의 정의역</td></tr>
+<tr><td>회전면</td><td>$X(t,\theta)=(r(t)\cos\theta,\ r(t)\sin\theta,\ z(t))$</td><td>$0\le\theta\le2\pi$</td></tr>
+</tbody>
+</table>
+
+<h3>그래프곡면</h3>
+
+$$G_f(x,y)=\big(x,\ y,\ f(x,y)\big),\qquad G_x=(1,0,f_x),\quad G_y=(0,1,f_y)$$
+
+<ul>
+<li>그래프곡면: <mark>$x,y$를 그대로 매개변수로 쓴 곡면</mark></li>
+<li>$G_x,G_y$는 항상 일차독립 → <mark>$f$가 일급이면 정규곡면</mark></li>
+</ul>
+
+<h3>음함수 정리</h3>
+
+$$\frac{\partial g}{\partial x_j}(X_0)=-\,\frac{\partial f}{\partial x_j}(P)\Big/\frac{\partial f}{\partial y}(P)$$
+
+<p class="cond">조건: $f$는 일급, $P=(X_0,y_0)=(x_1^0,\dots,x_n^0,y_0)\in f^{-1}(c)$, <mark>$\dfrac{\partial f}{\partial y}(P)\ne0$</mark></p>
+<ul class="sym">
+<li>$f^{-1}(c)$: $f=c$인 점 전체(등위면)</li>
+<li>$X_0$: $P$에서 $y$를 뺀 나머지 좌표, $g$: 방정식을 $y$에 대해 푼 일급함수</li>
+<li>일급($C^1$): 편도함수가 존재하고 연속</li>
+</ul>
+<ul>
+<li>결론: <mark>$P$ 근방에서 $f^{-1}(c)$는 $y=g(x_1,\dots,x_n)$의 그래프</mark></li>
+<li>$\partial f/\partial y\ne0$ ⇔ 접평면(법벡터 $\nabla f$)이 $y$축과 나란하지 않음</li>
+<li>$\partial f/\partial y=0$인 점 → 근방에서 $y$를 $x$의 함수로 못 씀 (원 $x^2+y^2=1$의 $(\pm1,0)$)</li>
+</ul>
+
+<figure><svg viewBox="0 0 640 280">
+<line x1="160" y1="140" x2="480" y2="140" stroke="#999"/>
+<line x1="320" y1="20" x2="320" y2="260" stroke="#999"/>
+<path d="M220 140 A100 100 0 0 1 420 140" fill="none" stroke="#111" stroke-width="2.5"/>
+<path d="M220 140 A100 100 0 0 0 420 140" fill="none" stroke="#111" stroke-width="2" stroke-dasharray="7 5"/>
+<line x1="420" y1="60" x2="420" y2="220" stroke="#555" stroke-width="1.5"/>
+<line x1="220" y1="60" x2="220" y2="220" stroke="#555" stroke-width="1.5"/>
+<circle cx="420" cy="140" r="5" fill="#111"/><circle cx="220" cy="140" r="5" fill="#111"/>
+<text x="430" y="162" font-size="15">(1, 0)</text>
+<text x="160" y="162" font-size="15">(−1, 0)</text>
+<text x="350" y="30" font-size="15">y = √(1−x²)</text>
+<text x="350" y="262" font-size="15">y = −√(1−x²)</text>
+<text x="430" y="74" font-size="15">접선 ∥ y축</text>
+<text x="486" y="145" font-size="15">x</text>
+<text x="326" y="18" font-size="15">y</text>
+</svg><figcaption>위(실선)·아래(점선)는 각각 그래프, $(\pm1,0)$ 근방은 그래프 아님</figcaption></figure>
+
+<table>
+<thead><tr><th>$P$에서의 조건 ($f(x,y,z)=0$)</th><th>$P$ 근방에서 $Z(f)$의 모양</th></tr></thead>
+<tbody>
+<tr><td>$\partial f/\partial z\ne0$</td><td>$z=g(x,y)$의 그래프</td></tr>
+<tr><td>$\partial f/\partial x\ne0$</td><td>$x=h(y,z)$의 그래프</td></tr>
+<tr><td>$\partial f/\partial y\ne0$</td><td>$y=k(x,z)$의 그래프</td></tr>
+</tbody>
+</table>
+
+$$Z(f)=\{(x,y,z)\in\mathbb{R}^3\mid f(x,y,z)=0\}$$
+
+<p class="cond">조건: $f:U\to\mathbb{R}$ 일급, $P\in Z(f)$, <mark>$\nabla f(P)\ne\mathbf 0$</mark></p>
+<ul>
+<li>결론(등위면의 국소 매개화): <mark>$Z(f)$는 $P$ 근방에서 매개화 가능</mark>, 예: $(u,v)\mapsto(u,v,g(u,v))$</li>
+<li>등위면 $f=c$는 $f-c=0$으로 보고 적용</li>
+</ul>
+
+<h3>정규곡면과 법벡터</h3>
+
+$$X_u:=\frac{\partial X}{\partial u},\qquad X_v:=\frac{\partial X}{\partial v},\qquad \mathbf N:=X_u\times X_v\ (\ne\mathbf 0)$$
+
+<p class="cond">조건: $X$ 일급, <mark>각 점에서 $X_u,X_v$ 일차독립</mark>(둘 다 $\mathbf 0$ 아니고 평행 아님) = <mark>정규곡면(regular surface)</mark></p>
+<ul class="sym">
+<li>$X_u$: $v$ 고정, $u$만 움직인 곡선의 접벡터 ($X_v$는 반대)</li>
+<li>$\mathbf N$: 접평면에 수직인 법벡터장</li>
+</ul>
+<ul>
+<li>모든 접벡터 = $X_u,X_v$의 일차결합 → $X_u,X_v$가 접평면을 만듦</li>
+<li>점 $P$에서의 접평면: <mark>$\mathbf N\cdot(Q-P)=0$</mark>을 만족하는 $Q$ 전체</li>
+<li>특별한 말이 없으면 곡면은 모두 정규곡면</li>
+</ul>
+
+<h3>회전면</h3>
+
+$$X(t,\theta)=\big(r(t)\cos\theta,\ r(t)\sin\theta,\ z(t)\big)$$
+
+<p class="cond">조건: $xz$평면의 정규곡선 $(r(t),0,z(t))$를 $z$축 둘레로 회전, <mark>$r(t)\gt 0$</mark> (곡선이 $z$축에 닿지 않음)</p>
+<ul class="sym">
+<li>$t$: 원래 곡선의 매개변수, $\theta$: 회전각</li>
+<li>$r(t)$: $z$축까지 거리, $z(t)$: 높이</li>
+</ul>
+
+<figure><svg viewBox="0 0 640 290">
+<line x1="320" y1="280" x2="320" y2="15" stroke="#111" stroke-width="1.5" marker-end="url(#ah3)"/>
+<text x="328" y="22" font-size="15">z</text>
+<path d="M380 260 C460 200 360 120 420 50" fill="none" stroke="#111" stroke-width="2.5"/>
+<path d="M260 260 C180 200 280 120 220 50" fill="none" stroke="#777" stroke-width="1.5" stroke-dasharray="6 4"/>
+<ellipse cx="320" cy="260" rx="60" ry="11" fill="none" stroke="#777"/>
+<ellipse cx="320" cy="50" rx="100" ry="15" fill="none" stroke="#777"/>
+<ellipse cx="320" cy="158.75" rx="87.5" ry="14" fill="none" stroke="#777"/>
+<line x1="320" y1="158.75" x2="407.5" y2="158.75" stroke="#111" stroke-width="1.5"/>
+<circle cx="407.5" cy="158.75" r="4.5" fill="#111"/>
+<text x="338" y="150" font-size="15">r(t)</text>
+<text x="436" y="110" font-size="15">곡선 (r(t), 0, z(t))</text>
+<text x="300" y="196" font-size="15">θ</text>
+<path d="M292 172.5 Q305 175 318 172.7" fill="none" stroke="#111" stroke-width="1.5" marker-end="url(#ah3)"/>
+<defs><marker id="ah3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#111"/></marker></defs>
+</svg><figcaption>곡선의 각 점은 높이 $z(t)$, 반지름 $r(t)$인 원을 그림</figcaption></figure>
+
+$$\mathbf e(\theta)=(\cos\theta,\sin\theta,0),\qquad \mathbf e^*(\theta)=(-\sin\theta,\cos\theta,0),\qquad \mathbf k=(0,0,1)$$
+
+<ul class="sym">
+<li>$\mathbf e$: 축에서 바깥쪽, $\mathbf e^*$: 회전 방향, $\mathbf k$: 축 방향 (서로 수직인 단위벡터)</li>
+</ul>
+<ul>
+<li>$\mathbf e\times\mathbf e^*=\mathbf k$, $\ \mathbf k\times\mathbf e^*=-\mathbf e$, $\ \dfrac{d\mathbf e}{d\theta}=\mathbf e^*$</li>
+<li>$X=r\,\mathbf e+z\,\mathbf k$</li>
+</ul>
+
+$$X_t=r'\mathbf e+z'\mathbf k,\qquad X_\theta=r\,\mathbf e^*,\qquad X_t\times X_\theta=r\,(r'\mathbf k-z'\mathbf e)$$
+
+<ul>
+<li>$|X_t\times X_\theta|=r\sqrt{(r')^2+(z')^2}\ne0$ → <mark>회전면은 정규곡면</mark></li>
+</ul>
+
+<h2>2. 곡면의 넓이</h2>
+
+<h3>면적소와 넓이</h3>
+
+$$dS:=|X_u\times X_v|\,du\,dv=|\mathbf N|\,du\,dv$$
+$$\mathrm{Area}(X)=\iint_X dS=\iint_D|X_u\times X_v|\,du\,dv$$
+
+<p class="cond">조건: $X$는 $D$에서 정의된 정규곡면</p>
+<ul class="sym">
+<li>$dS$: 면적소(area element), 작은 조각의 넓이</li>
+<li>$|X_u\times X_v|$: <mark>$uv$평면 넓이가 곡면에서 늘어나는 배율</mark></li>
+</ul>
+<ul>
+<li>$\Delta u\times\Delta v$ 칸 → 두 변 $X_u\Delta u,\ X_v\Delta v$인 평행사변형, 넓이 $\approx|X_u\times X_v|\,\Delta u\,\Delta v$</li>
+<li>겹치지 않게 덮을 때 정확. 넓이 0인 부분(경계 등)에서만 겹치거나 $\mathbf N=\mathbf 0$이면 적분값 무관</li>
+</ul>
+
+<figure><svg viewBox="0 0 640 230">
+<rect x="70" y="70" width="130" height="100" fill="#eee" stroke="#111" stroke-width="1.5"/>
+<text x="125" y="196" font-size="16">Δu</text>
+<text x="34" y="126" font-size="16">Δv</text>
+<line x1="235" y1="120" x2="310" y2="120" stroke="#111" stroke-width="1.5" marker-end="url(#ah4)"/>
+<text x="266" y="108" font-size="16">X</text>
+<path d="M380 170 L560 170 L620 60 L440 60 Z" fill="#eee" stroke="#555" stroke-width="1"/>
+<path d="M380 170 Q470 158 562 174 Q600 110 625 56 Q530 42 436 66 Q410 110 380 170" fill="none" stroke="#111" stroke-width="1.2" stroke-dasharray="5 4"/>
+<line x1="380" y1="170" x2="556" y2="170" stroke="#111" stroke-width="2.5" marker-end="url(#ah4)"/>
+<line x1="380" y1="170" x2="438" y2="64" stroke="#111" stroke-width="2.5" marker-end="url(#ah4)"/>
+<circle cx="380" cy="170" r="4.5" fill="#111"/>
+<text x="440" y="198" font-size="16">X<tspan baseline-shift="sub" font-size="75%">u</tspan> Δu</text>
+<text x="350" y="100" font-size="16">X<tspan baseline-shift="sub" font-size="75%">v</tspan> Δv</text>
+<defs><marker id="ah4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#111"/></marker></defs>
+</svg><figcaption>점선: 곡면 조각, 회색 평행사변형: 접평면 근사</figcaption></figure>
+
+<h3>그래프곡면의 넓이</h3>
+
+$$\mathbf N=G_x\times G_y=(-f_x,\,-f_y,\,1),\qquad dS=\sqrt{(f_x)^2+(f_y)^2+1}\;dx\,dy$$
+
+<p class="cond">조건: $f$는 일급, 곡면 $z=f(x,y)$</p>
+<ul class="sym">
+<li>$f_x,f_y$: $f$의 편도함수</li>
+</ul>
+<ul>
+<li><mark>기울기 $|f_x|,|f_y|$↑ → 같은 밑넓이 위 곡면 넓이↑</mark></li>
+<li>평면 $z=ax+by+c$: $dS=\sqrt{a^2+b^2+1}\,dx\,dy$ (넓이 = 밑넓이 × 상수)</li>
+</ul>
+
+<figure><svg viewBox="0 0 640 300">
+<line x1="80" y1="270" x2="300" y2="270" stroke="#111" stroke-width="1.5"/>
+<line x1="100" y1="285" x2="100" y2="20" stroke="#111" stroke-width="1.5"/>
+<text x="306" y="276" font-size="15">x</text>
+<text x="108" y="28" font-size="15">z</text>
+<line x1="100" y1="270" x2="220" y2="270" stroke="#111" stroke-width="5"/>
+<line id="gsLine" x1="100" y1="270" x2="220" y2="150" stroke="#111" stroke-width="3"/>
+<line id="gsDrop" x1="220" y1="150" x2="220" y2="270" stroke="#888" stroke-dasharray="5 4"/>
+<text x="130" y="294" font-size="15">밑넓이 1</text>
+<text id="gsLbl" x="226" y="150" font-size="15">곡면</text>
+<text x="360" y="110" font-size="17">z = m x  (0 ≤ x, y ≤ 1)</text>
+<text id="gsT1" x="360" y="150" font-size="17">m = 1.00</text>
+<text id="gsT2" x="360" y="190" font-size="17">넓이 = √(1+m²) = 1.41</text>
+</svg><figcaption>평면 $z=mx$의 단면: 기울기↑ → 넓이 $\sqrt{1+m^2}$↑</figcaption>
+<div class="controls"><label>기울기 m <input type="range" id="gsM" min="0" max="2" step="0.05" value="1"></label></div>
+</figure>
+<script>(() => {
+const s = document.getElementById('gsM');
+const L = document.getElementById('gsLine'), D = document.getElementById('gsDrop'), lb = document.getElementById('gsLbl');
+const t1 = document.getElementById('gsT1'), t2 = document.getElementById('gsT2');
+function up() {
+  const m = parseFloat(s.value), y = 270 - 120 * m;
+  L.setAttribute('y2', y); D.setAttribute('y1', y); lb.setAttribute('y', Math.min(y + 4, 262));
+  t1.textContent = 'm = ' + m.toFixed(2);
+  t2.textContent = '넓이 = √(1+m²) = ' + Math.sqrt(1 + m * m).toFixed(2);
+}
+s.addEventListener('input', up); up();
+})();</script>
+
+<h3>회전면의 넓이</h3>
+
+$$\mathrm{Area}=2\pi\int_a^b r(t)\sqrt{r'(t)^2+z'(t)^2}\;dt$$
+
+<p class="cond">조건: $a\le t\le b$에서 <mark>$r(t)\gt0$인 정규곡선을 한 바퀴 회전</mark>, 곡선이 같은 부분을 두 번 지나지 않음</p>
+<ul class="sym">
+<li>$r(t)$: 축까지 거리, $z(t)$: 높이, $a,b$: 곡선의 매개변수 구간</li>
+</ul>
+<ul>
+<li>피적분함수 $|X_t\times X_\theta|$가 $\theta$와 무관 → $0\le\theta\le2\pi$ 적분이 $2\pi$로</li>
+<li>즉 <mark>둘레 $2\pi r$을 곡선의 길이 방향으로 적분</mark></li>
+<li>곡선이 $r=r(z)$ 꼴이면 $t=z$: $\ \mathrm{Area}=2\pi\displaystyle\int r\sqrt{1+r'(z)^2}\,dz$</li>
+</ul>
+
+<h3>나선면</h3>
+
+$$X(x,y)=(\sinh x\cos y,\ \sinh x\sin y,\ y),\qquad dS=|X_x\times X_y|\,dx\,dy=\cosh^2 x\;dx\,dy$$
+
+<ul>
+<li>나선면(helicoid): 축에서 뻗은 직선이 돌면서 위로 올라가는 곡면 → <mark>회전면 아님, 일반식 $\iint|X_x\times X_y|\,dx\,dy$</mark></li>
+</ul>
+
+<h3>구면과 아르키메데스</h3>
+
+$$X(\varphi,\theta)=(\cos\theta\sin\varphi,\ \sin\theta\sin\varphi,\ \cos\varphi)=(\sin\varphi)\,\mathbf e(\theta)+(\cos\varphi)\,\mathbf k$$
+$$X_\varphi\times X_\theta=(\sin\varphi)\,X,\qquad dS=\sin\varphi\;d\varphi\,d\theta$$
+
+<p class="cond">조건: 반지름 1인 구면, $0\le\varphi\le\pi$, $0\le\theta\le2\pi$</p>
+<ul class="sym">
+<li>$\varphi$: $z$축 양의 방향에서 잰 각, $\theta$: 회전각</li>
+</ul>
+<ul>
+<li>$X_\varphi=(\cos\varphi)\mathbf e-(\sin\varphi)\mathbf k$, $X_\theta=(\sin\varphi)\mathbf e^*$</li>
+<li><mark>법벡터 $\sin\varphi\,X$는 바깥 방향</mark>($|X|=1$)</li>
+<li>접하는 원기둥 $Y(\varphi,\theta)=(\cos\theta,\sin\theta,\cos\varphi)$: $Y_\varphi\times Y_\theta=(\sin\varphi)\mathbf e$, 역시 $dS=\sin\varphi\,d\varphi\,d\theta$</li>
+<li>$\varphi=0,\pi$: $\mathbf N=\mathbf 0$(정규 아님)이지만 넓이 0 → 적분 무관</li>
+</ul>
+
+$$\mathrm{Area}=\int_0^{2\pi}\!\!\int_{\varphi_1}^{\varphi_2}\sin\varphi\,d\varphi\,d\theta=2\pi(\cos\varphi_1-\cos\varphi_2)=2\pi H$$
+
+<p class="cond">조건: 반지름 1인 구면, $0\le\varphi_1\le\varphi_2\le\pi$</p>
+<ul class="sym">
+<li>$H=\cos\varphi_1-\cos\varphi_2$: 띠를 자르는 두 평행 평면 사이의 높이</li>
+</ul>
+<ul>
+<li><mark>구면 띠 넓이 = 접하는 원기둥 옆면 띠 넓이</mark> (아르키메데스)</li>
+<li><mark>띠 넓이는 위치와 무관, 높이 $H$에만 비례</mark>. 전체($H=2$) $4\pi$</li>
+<li>반지름 $a$: $dS=a^2\sin\varphi\,d\varphi\,d\theta$, 띠 $2\pi aH$, 전체 $4\pi a^2$</li>
+</ul>
+
+<figure><svg viewBox="0 0 640 300">
+<defs><clipPath id="arSph"><circle cx="160" cy="155" r="110"/></clipPath></defs>
+<text x="105" y="24" font-size="15">구면 (옆에서 봄)</text>
+<text x="400" y="24" font-size="15">접하는 원기둥 (옆에서 봄)</text>
+<rect id="arB1" x="40" y="100" width="240" height="55" fill="#bbb" clip-path="url(#arSph)"/>
+<circle cx="160" cy="155" r="110" fill="none" stroke="#111" stroke-width="1.8"/>
+<rect id="arB2" x="370" y="100" width="220" height="55" fill="#bbb"/>
+<rect x="370" y="45" width="220" height="220" fill="none" stroke="#111" stroke-width="1.8"/>
+<line id="arL1" x1="30" y1="100" x2="610" y2="100" stroke="#555" stroke-dasharray="6 4"/>
+<line id="arL2" x1="30" y1="155" x2="610" y2="155" stroke="#555" stroke-dasharray="6 4"/>
+<text id="arT" x="150" y="292" font-size="16">H = 0.50, 두 띠의 넓이 = 2πH = 3.14</text>
+</svg><figcaption>띠를 옮겨도 넓이 $2\pi H$ 그대로</figcaption>
+<div class="controls">
+<label>띠 위치 <input type="range" id="arC" min="-0.75" max="0.75" step="0.01" value="0.25"></label>
+<label>높이 H <input type="range" id="arH" min="0.1" max="1" step="0.05" value="0.5"></label>
+</div>
+</figure>
+<script>(() => {
+const c = document.getElementById('arC'), h = document.getElementById('arH');
+const b1 = document.getElementById('arB1'), b2 = document.getElementById('arB2');
+const l1 = document.getElementById('arL1'), l2 = document.getElementById('arL2'), t = document.getElementById('arT');
+function up() {
+  const H = parseFloat(h.value);
+  let zc = parseFloat(c.value);
+  const lim = 1 - H / 2; zc = Math.max(-lim, Math.min(lim, zc));
+  const yTop = 155 - 110 * (zc + H / 2), hh = 110 * H;
+  [b1, b2].forEach(b => { b.setAttribute('y', yTop); b.setAttribute('height', hh); });
+  l1.setAttribute('y1', yTop); l1.setAttribute('y2', yTop);
+  l2.setAttribute('y1', yTop + hh); l2.setAttribute('y2', yTop + hh);
+  t.textContent = 'H = ' + H.toFixed(2) + ', 두 띠의 넓이 = 2πH = ' + (2 * Math.PI * H).toFixed(2);
+}
+c.addEventListener('input', up); h.addEventListener('input', up); up();
+})();</script>
+
+<h3>입체각</h3>
+
+$$\theta=\frac{\ell}{R}=2\pi\cdot\frac{\ell}{2\pi R},\qquad \Omega=\frac{A}{R^2}=4\pi\cdot\frac{A}{4\pi R^2}$$
+
+<ul class="sym">
+<li>$\theta$: 평면각 (rad), $\Omega$: 입체각 (sr), 둘 다 단위 없는 양</li>
+<li>$R$: 원·구면의 반지름, $\ell$: 원 위의 호의 길이, $A$: 구면 위의 상의 넓이</li>
+</ul>
+<ul>
+<li><mark>입체각(solid angle) = 영역의 상이 $P$ 중심 단위구면에 맺힌 넓이</mark></li>
+<li>상: $P$와 영역의 각 점을 잇는 반직선이 단위구면과 만나는 점들</li>
+<li>전체 입체각 <mark>$4\pi$</mark> (평면각 전체 $2\pi$에 대응)</li>
+<li>공간을 대칭으로 똑같은 $n$조각 → 한 조각의 입체각 $4\pi/n$</li>
+</ul>
+
+$$\Omega=2\pi(1-\cos\alpha)$$
+
+<p class="cond">조건: 꼭짓점 $P$에서 바라본 원뿔의 내부, $0\le\alpha\le\pi$</p>
+<ul class="sym">
+<li>$\alpha$: 반꼭지각 (중심축과 모선이 이루는 각)</li>
+</ul>
+<ul>
+<li>단위구면의 $0\le\varphi\le\alpha$ 부분 → 띠 공식에 $\varphi_1=0,\ \varphi_2=\alpha$</li>
+<li>$\alpha=\pi/2$: $2\pi$ (반공간), $\alpha=\pi$: $4\pi$</li>
+<li>두 원뿔면 사이($\alpha_1\le\varphi\le\alpha_2$): $2\pi(\cos\alpha_1-\cos\alpha_2)$. <mark>원뿔이 위아래 양쪽이면 두 쪽 모두 셈</mark></li>
+</ul>
+
+<figure><svg viewBox="0 0 640 310">
+<circle cx="200" cy="170" r="120" fill="none" stroke="#999" stroke-width="1.5"/>
+<line x1="200" y1="300" x2="200" y2="20" stroke="#333" stroke-dasharray="5 4"/>
+<path id="saSec" d="" fill="#ddd" stroke="#111" stroke-width="1.5"/>
+<path id="saArc" d="" fill="none" stroke="#111" stroke-width="5"/>
+<circle cx="200" cy="170" r="5" fill="#111"/>
+<text x="178" y="190" font-size="16">P</text>
+<text id="saT1" x="380" y="120" font-size="17">α = 60°</text>
+<text id="saT2" x="380" y="160" font-size="17">Ω = 2π(1 − cos α) = 3.14</text>
+<text id="saT3" x="380" y="200" font-size="17">전체 4π 중 25.0%</text>
+</svg><figcaption>원뿔의 단면, 굵은 호를 축 둘레로 돌린 부분 = 단위구면에 맺힌 상</figcaption>
+<div class="controls"><label>반꼭지각 α <input type="range" id="saA" min="5" max="175" step="1" value="60"></label></div>
+</figure>
+<script>(() => {
+const s = document.getElementById('saA'), sec = document.getElementById('saSec'), arc = document.getElementById('saArc');
+const t1 = document.getElementById('saT1'), t2 = document.getElementById('saT2'), t3 = document.getElementById('saT3');
+const cx = 200, cy = 170, R = 120;
+function up() {
+  const a = parseFloat(s.value) * Math.PI / 180;
+  const xr = cx + R * Math.sin(a), xl = cx - R * Math.sin(a), y = cy - R * Math.cos(a);
+  const big = a > Math.PI / 2 ? 1 : 0;
+  const ad = `M${xl} ${y} A${R} ${R} 0 ${big} 1 ${xr} ${y}`;
+  arc.setAttribute('d', ad);
+  sec.setAttribute('d', `M${cx} ${cy} L${xl} ${y} A${R} ${R} 0 ${big} 1 ${xr} ${y} Z`);
+  const O = 2 * Math.PI * (1 - Math.cos(a));
+  t1.textContent = 'α = ' + s.value + '°';
+  t2.textContent = 'Ω = 2π(1 − cos α) = ' + O.toFixed(2);
+  t3.textContent = '전체 4π 중 ' + (O / (4 * Math.PI) * 100).toFixed(1) + '%';
+}
+s.addEventListener('input', up); up();
+})();</script>
+
+<h2>3. 면적분</h2>
+
+<h3>함수의 면적분</h3>
+
+$$\iint_X f\,dS:=\iint_D f(u,v)\,|X_u\times X_v|\,du\,dv$$
+$$\iint_X f\,dS=\iint_D f\big(X(u,v)\big)\,|X_u\times X_v|\,du\,dv\qquad(f=f(x,y,z))$$
+
+<p class="cond">조건: 정규곡면 $X:D\to\mathbb{R}^3$, $f$는 곡면에서 정의된 적분가능 함수</p>
+<ul class="sym">
+<li>$f$: 곡면의 점마다 주어진 값, $dS$: 면적소</li>
+</ul>
+<ul>
+<li>$f$가 $D$가 아니라 곡면을 포함하는 $\mathbb{R}^3$의 부분집합에서 정의되면 <mark>곡면의 점 $X(u,v)$를 대입</mark></li>
+<li>$f=1$ → 곡면의 넓이</li>
+<li>$f$ = 밀도함수 → 적분값 = <mark>질량</mark></li>
+</ul>
+
+<h3>재매개화</h3>
+
+$$\widetilde X:=X\circ G:\widetilde D\to\mathbb{R}^3,\qquad \widetilde X_s\times\widetilde X_t=(\det G')\,(X_u\times X_v)\circ G$$
+
+<p class="cond">조건: <mark>$G:\widetilde D\to D$는 일급 가역사상</mark>(일대일 대응, 양방향 모두 일급), $(u,v)=G(s,t)$</p>
+<ul class="sym">
+<li>$G'$: $G$의 야코비 행렬, 가역이므로 $\det G'\ne0$</li>
+</ul>
+<ul>
+<li>$\widetilde X_s=u_sX_u+v_sX_v$, $\widetilde X_t=u_tX_u+v_tX_v$ → $\det G'=u_sv_t-u_tv_s$</li>
+<li>$\widetilde X$도 정규곡면, 법벡터 크기는 $|\det G'|$배</li>
+<li><mark>함수의 면적분은 재매개화에 불변</mark>(동향·역향 모두) → 넓이도 매개화와 무관</li>
+</ul>
+
+<table>
+<thead><tr><th>조건</th><th>$\widetilde X$의 이름</th><th>법벡터·향</th><th>$\iint f\,dS$</th><th>$\iint\mathbf F\cdot d\mathbf S$</th></tr></thead>
+<tbody>
+<tr><td>$\det G'\gt0$</td><td>동향 재매개화</td><td>향 보존</td><td>같음</td><td>같음</td></tr>
+<tr><td>$\det G'\lt0$</td><td>역향 재매개화</td><td>향 반대</td><td>같음</td><td>부호 반대</td></tr>
+</tbody>
+</table>
+
+<h3>평균값과 중심</h3>
+
+$$\text{평균값}=\frac{1}{\mathrm{Area}(X)}\iint_X f\,dS$$
+$$\bar x=\frac{1}{\mathrm{Area}(X)}\iint_X x\,dS,\qquad \bar y=\frac{1}{\mathrm{Area}(X)}\iint_X y\,dS,\qquad \bar z=\frac{1}{\mathrm{Area}(X)}\iint_X z\,dS$$
+
+<ul class="sym">
+<li>$\mathrm{Area}(X)$: 곡면의 넓이</li>
+<li>$(\bar x,\bar y,\bar z)$: <mark>기하적 중심</mark> = 각 좌표의 평균값</li>
+</ul>
+
+$$M=\iint_X f\,dS,\qquad \hat x=\frac1M\iint_X x f\,dS,\qquad \hat y=\frac1M\iint_X y f\,dS,\qquad \hat z=\frac1M\iint_X z f\,dS$$
+
+<p class="cond">조건: $M\ne0$</p>
+<ul class="sym">
+<li>$f$: 밀도함수, $M$: 질량</li>
+<li>$(\hat x,\hat y,\hat z)$: <mark>질량중심</mark> = 밀도로 가중한 좌표의 평균</li>
+</ul>
+<ul>
+<li>평균밀도 = 밀도함수의 평균값 = $M/\mathrm{Area}(X)$</li>
+<li><mark>밀도가 0이 아닌 상수 → 질량중심 = 기하적 중심</mark></li>
+</ul>
+
+<h2>4. 벡터장의 면적분</h2>
+
+<h3>곡면의 향</h3>
+
+$$\mathbf n=\frac{X_u\times X_v}{|X_u\times X_v|}$$
+
+<p class="cond">조건: 정규곡면</p>
+<ul class="sym">
+<li>$\mathbf n$: 매개화가 정하는 단위법벡터</li>
+</ul>
+<ul>
+<li><mark>향(orientation): 각 점에서 곡면에 수직인 방향을 연속적으로 정해 준 것</mark>, 향이 정해진 곡면 = 유향곡면</li>
+<li>$Y(u,v)=X(v,u)$: $Y_u\times Y_v=-(X_u\times X_v)$ → 향 반대</li>
+<li><mark>동향 재매개화는 향 보존, 역향은 반대</mark></li>
+<li>국소적으로는 향이 항상 있음. 뫼비우스 띠: 한 바퀴 돌면 수직 방향이 뒤집혀 전체 향 없음</li>
+</ul>
+
+<h3>닫힌곡면</h3>
+
+$$\mathbb{R}^3-S=(\operatorname{int}S)\cup(\operatorname{ext}S)$$
+
+<p class="cond">조건: $S$는 스스로 교차하지 않는 닫힌곡면</p>
+<ul class="sym">
+<li>닫힌곡면(폐곡면, closed surface): <mark>경계 없고 유계이며 연결된 곡면</mark> (구면, 원환면)</li>
+<li>$\operatorname{int}S$: 안쪽(유계), $\operatorname{ext}S$: 바깥쪽(유계 아님)</li>
+</ul>
+<ul>
+<li>특별한 말 없으면 <mark>닫힌곡면의 향 = 외향 단위법벡터</mark>(바깥쪽을 향하는 $\mathbf n$)</li>
+</ul>
+
+<figure><svg viewBox="0 0 640 260">
+<ellipse cx="320" cy="130" rx="150" ry="70" fill="#e5e5e5" stroke="#111" stroke-width="1.8"/>
+<text x="296" y="136" font-size="17">int S</text>
+<text x="520" y="220" font-size="17">ext S</text>
+<text x="160" y="56" font-size="17">S</text>
+<g stroke="#111" stroke-width="1.8" marker-end="url(#ah8)">
+<line x1="470" y1="130" x2="550" y2="130"/>
+<line x1="170" y1="130" x2="90" y2="130"/>
+<line x1="320" y1="60" x2="320" y2="12"/>
+<line x1="320" y1="200" x2="320" y2="248"/>
+<line x1="426" y1="80" x2="470" y2="40"/>
+<line x1="214" y1="180" x2="170" y2="220"/>
+</g>
+<text x="558" y="136" font-size="17">n</text>
+<defs><marker id="ah8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#111"/></marker></defs>
+</svg><figcaption>닫힌곡면의 단면과 외향 단위법벡터</figcaption></figure>
+
+<h3>벡터장의 면적분(유량)</h3>
+
+$$\iint_S\mathbf F\cdot d\mathbf S:=\iint_S\mathbf F\cdot\mathbf n\,dS$$
+
+<p class="cond">조건: <mark>$S$는 유향곡면</mark>, $\mathbf F$는 $S$ 위에서 적분가능</p>
+<ul class="sym">
+<li>$\mathbf F$: 벡터장, $\mathbf n$: 향을 나타내는 단위법벡터</li>
+<li>값의 다른 이름: <mark>유량(flux)</mark></li>
+</ul>
+
+$$\iint_S\mathbf F\cdot d\mathbf S=\iint_D\mathbf F\big(X(u,v)\big)\cdot(X_u\times X_v)\,du\,dv$$
+
+<p class="cond">조건: <mark>$X_u\times X_v$의 방향이 $S$의 향과 일치</mark> (반대면 전체에 $-$)</p>
+<ul>
+<li>$\mathbf n=\mathbf N/|\mathbf N|$, $dS=|\mathbf N|\,du\,dv$ → $|\mathbf N|$ 약분</li>
+<li><mark>법선 성분 $\mathbf F\cdot\mathbf n$만 기여</mark>, 접선 성분은 곡면을 따라 흐름</li>
+<li>$\mathbf F$와 $\mathbf n$의 각: $\lt 90^\circ$ 양, $=90^\circ$ 0, $\gt90^\circ$ 음 (향의 반대쪽으로 지나감)</li>
+<li><mark>향을 바꾸면 부호가 바뀜</mark>($\mathbf n\to-\mathbf n$)</li>
+</ul>
+
+<figure><svg viewBox="0 0 640 320">
+<line x1="70" y1="190" x2="370" y2="190" stroke="#111" stroke-width="3"/>
+<text x="76" y="216" font-size="15">곡면 조각</text>
+<line x1="220" y1="190" x2="220" y2="70" stroke="#111" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#ah9)"/>
+<text x="210" y="60" font-size="16">n</text>
+<line id="flF" x1="220" y1="190" x2="324" y2="130" stroke="#111" stroke-width="3" marker-end="url(#ah9)"/>
+<text id="flFL" x="330" y="126" font-size="16">F</text>
+<text id="flT1" x="410" y="140" font-size="17">F와 n의 각 = 60°</text>
+<text id="flT2" x="410" y="180" font-size="17">F · n = |F| cos 60° = 0.50 |F|</text>
+<text id="flT3" x="410" y="220" font-size="17">유량 기여: 양</text>
+<defs><marker id="ah9" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#111"/></marker></defs>
+</svg><figcaption>$90^\circ$면 곡면을 따라 흘러 0, $90^\circ$ 넘으면 음수</figcaption>
+<div class="controls"><label>F와 n의 각 <input type="range" id="flA" min="0" max="180" step="1" value="60"></label></div>
+</figure>
+<script>(() => {
+const s = document.getElementById('flA'), F = document.getElementById('flF'), FL = document.getElementById('flFL');
+const t1 = document.getElementById('flT1'), t2 = document.getElementById('flT2'), t3 = document.getElementById('flT3');
+function up() {
+  const d = parseFloat(s.value), a = d * Math.PI / 180;
+  const x = 220 + 120 * Math.sin(a), y = 190 - 120 * Math.cos(a);
+  F.setAttribute('x2', x); F.setAttribute('y2', y);
+  FL.setAttribute('x', x + 8); FL.setAttribute('y', y + (y > 190 ? 16 : -4));
+  const c = Math.cos(a);
+  t1.textContent = 'F와 n의 각 = ' + d + '°';
+  t2.textContent = 'F · n = |F| cos ' + d + '° = ' + (Math.abs(c) < 0.005 ? '0.00' : c.toFixed(2)) + ' |F|';
+  t3.textContent = '유량 기여: ' + (Math.abs(c) < 0.005 ? '0' : (c > 0 ? '양' : '음'));
+}
+s.addEventListener('input', up); up();
+})();</script>
+
+<h3>자주 쓰는 곡면의 $\mathbf F\cdot d\mathbf S$</h3>
+
+$$\iint_S\mathbf F\cdot d\mathbf S=\iint_D\big(-P f_x-Q f_y+R\big)\,dx\,dy$$
+
+<p class="cond">조건: 그래프곡면 $z=f(x,y)$, 위쪽 향, $\mathbf N=(-f_x,-f_y,1)$ (아래쪽 향이면 부호 반대)</p>
+<ul class="sym">
+<li>$\mathbf F=(P,Q,R)$, 각 성분에 $(x,y,f(x,y))$ 대입</li>
+</ul>
+
+$$\iint_S\mathbf F\cdot d\mathbf S=\int_0^{2\pi}\!\!\int_0^{\pi}\mathbf F\big(X(\varphi,\theta)\big)\cdot X\;\sin\varphi\,d\varphi\,d\theta$$
+
+<p class="cond">조건: 단위구면, 외향, $X_\varphi\times X_\theta=(\sin\varphi)X$</p>
+
+<h3>닫힌 경계면의 유량</h3>
+
+$$\iint_{\partial R}\mathbf F\cdot d\mathbf S=\oiint_{\partial R}\mathbf F\cdot d\mathbf S$$
+
+<p class="cond">조건: 외향 단위법벡터</p>
+<ul class="sym">
+<li>$R$: 공간 영역, $\partial R$: $R$의 경계 곡면</li>
+</ul>
+<ul>
+<li>값 = <mark>$R$에서 빠져나가는 양</mark></li>
+<li>경계가 여러 매끄러운 조각(포물면 + 평면 등) → <mark>조각마다 외향으로 적분해 더함</mark></li>
+</ul>
+
+<table>
+<thead><tr><th></th><th>함수의 면적분 $\iint_X f\,dS$</th><th>벡터장의 면적분 $\iint_S\mathbf F\cdot d\mathbf S$</th></tr></thead>
+<tbody>
+<tr><td>매개화 식</td><td>$\iint_D f(X)\,|X_u\times X_v|\,du\,dv$</td><td>$\iint_D \mathbf F(X)\cdot(X_u\times X_v)\,du\,dv$</td></tr>
+<tr><td>향 필요</td><td>아니오</td><td>예</td></tr>
+<tr><td>향을 바꾸면</td><td>같음</td><td>부호 반대</td></tr>
+<tr><td>$f=1$ / 대표 의미</td><td>넓이, 질량</td><td>유량</td></tr>
+</tbody>
+</table>
+
+</main>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>
+if (window.renderMathInElement) renderMathInElement(document.body, {
+  delimiters: [{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],
+  throwOnError: false
+});
+window.addEventListener('beforeprint', () => document.querySelectorAll('details').forEach(d => d.open = true));
+</script>
+</body>
+</html>

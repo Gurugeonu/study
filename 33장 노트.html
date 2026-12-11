@@ -1,0 +1,718 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>33장 전자기파</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<style>
+:root { --ink:#1a1a1a; --sub:#5c5c5c; --line:#d6d6d6; --mark:#fff0a3; }
+* { box-sizing:border-box; }
+body { margin:0; background:#fff; color:var(--ink);
+  font-family:"Pretendard Variable",Pretendard,-apple-system,"Malgun Gothic",sans-serif;
+  font-size:17px; line-height:1.8; word-break:keep-all; overflow-wrap:anywhere; }
+main { max-width:720px; margin:0 auto; padding:64px 24px 120px; }
+h1 { font-size:2.8rem; line-height:1.3; margin:0 0 56px; letter-spacing:-.02em; }
+h2 { font-size:2.18rem; line-height:1.35; margin:104px 0 28px; padding-top:56px; border-top:1px solid var(--line); letter-spacing:-.01em; }
+h3 { font-size:1.68rem; line-height:1.4; margin:72px 0 16px; letter-spacing:-.01em; }
+h2 + h3 { margin-top:36px; }
+p { margin:0 0 16px; }
+ul,ol { margin:0 0 16px; padding-left:22px; }
+li { margin:4px 0; }
+strong { font-weight:700; }
+mark { background:linear-gradient(transparent 12%,var(--mark) 12% 92%,transparent 92%); color:inherit; padding:0 2px; }
+hr { border:0; border-top:1px solid var(--line); margin:40px 0; }
+.katex { font-size:1.07em; }
+.katex-display { margin:20px 0; overflow-x:auto; overflow-y:hidden; padding:2px 0; }
+.sym { margin:-4px 0 20px; color:var(--sub); font-size:.95rem; list-style:none; padding-left:0; }
+.cond { color:var(--sub); font-size:.95rem; }
+table { width:100%; border-collapse:collapse; margin:8px 0 24px; font-size:.95rem; }
+th,td { text-align:left; padding:9px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
+thead th { border-bottom:1.5px solid var(--ink); }
+figure { margin:28px 0 32px; }
+figure svg { display:block; width:100%; height:auto; max-height:420px; }
+figcaption { color:var(--sub); font-size:.9rem; text-align:center; margin-top:8px; }
+details { margin:12px 0 28px; border:1px solid var(--line); border-radius:6px; padding:12px 18px; }
+details > :last-child { margin-bottom:0; }
+summary { cursor:pointer; color:var(--sub); }
+details > summary + * { margin-top:12px; }
+.controls { display:flex; flex-wrap:wrap; gap:8px 20px; align-items:center; justify-content:center; font-size:.95rem; margin-top:10px; }
+input[type=range] { accent-color:#333; width:220px; max-width:60vw; }
+button { font:inherit; font-size:.92rem; background:none; border:0; border-bottom:1.5px solid var(--line); color:var(--sub); padding:2px 4px; cursor:pointer; }
+button[aria-pressed=true] { border-bottom-color:var(--ink); color:var(--ink); font-weight:600; }
+@media print {
+  body { font-size:11pt; line-height:1.7; }
+  main { max-width:none; padding:0; }
+  h2 { margin-top:48px; padding-top:28px; }
+  h3 { margin-top:36px; }
+  h2,h3 { break-after:avoid; }
+  figure,table,.katex-display,tr { break-inside:avoid; }
+  .controls, .screen-only { display:none; }
+  summary { list-style:none; }
+  * { -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+}
+</style>
+</head>
+<body>
+<main>
+<h1>33장 전자기파</h1>
+
+<h2>전자기파와 스펙트럼</h2>
+
+<h3>파동의 기본 관계</h3>
+
+$$c=\lambda f,\qquad T=\frac{1}{f},\qquad \omega=2\pi f,\qquad k=\frac{2\pi}{\lambda},\qquad c=\frac{\omega}{k}$$
+
+<ul class="sym">
+<li>$c$: 빛의 속력 (m/s), $c = 299\,792\,458 \approx 3.0\times10^8$ m/s (진공)</li>
+<li>$\lambda$: 파장 (m), $k$: 각파수 (rad/m)</li>
+<li>$f$: 진동수 (Hz), $T$: 주기 (s), $\omega$: 각진동수 (rad/s)</li>
+</ul>
+
+<ul>
+<li><mark>진공 속 모든 전자기파의 속력 = $c$</mark> (진동수와 무관, 기준틀과 무관)</li>
+<li>매질 없이 진공에서도 진행. 공기 속 속력 ≈ $c$ → 거리 $d$ 이동 시간 $t=d/c$</li>
+<li>$f$↑ ↔ $\lambda$↓ (한 매질 안에서 $f\lambda$ 일정)</li>
+<li>파장 긴 순서: <mark>전파(AM ~$10^6$ Hz, FM·TV ~$10^8$ Hz) → 적외선 → 가시광선 → 자외선 → X선 → 감마선</mark></li>
+<li>가시광선: 빨강 약 700 nm ~ 보라 약 400 nm</li>
+<li>광자 에너지 $hf$: 300 nm → $f=10^{15}$ Hz, $hf\approx 4.13$ eV</li>
+<li>접두어: μm $10^{-6}$, nm $10^{-9}$, pm $10^{-12}$, fm $10^{-15}$ m / MHz $10^{6}$, GHz $10^{9}$, THz $10^{12}$, PHz $10^{15}$ Hz</li>
+</ul>
+
+<figure>
+<svg viewBox="0 0 640 250" font-size="14">
+  <text x="40" y="30">← 파장이 길다</text>
+  <text x="600" y="30" text-anchor="end">진동수가 크다 →</text>
+  <text x="341" y="60" text-anchor="middle">가시광선</text>
+  <rect x="40" y="70" width="224" height="60" fill="#f4f4f4" stroke="#222"/>
+  <rect x="264" y="70" width="72.8" height="60" fill="#dcdcdc" stroke="#222"/>
+  <rect x="336.8" y="70" width="8.4" height="60" fill="#222" stroke="#222"/>
+  <rect x="345.2" y="70" width="58.8" height="60" fill="#ececec" stroke="#222"/>
+  <rect x="404" y="70" width="70" height="60" fill="#f8f8f8" stroke="#222"/>
+  <rect x="474" y="70" width="126" height="60" fill="#e4e4e4" stroke="#222"/>
+  <text x="152" y="95" text-anchor="middle">전파</text>
+  <text x="96" y="120" text-anchor="middle">AM</text>
+  <text x="180" y="120" text-anchor="middle">FM·TV</text>
+  <text x="300" y="105" text-anchor="middle">적외선</text>
+  <text x="374.6" y="105" text-anchor="middle">자외선</text>
+  <text x="439" y="105" text-anchor="middle">X선</text>
+  <text x="537" y="105" text-anchor="middle">감마선</text>
+  <line x1="40" y1="160" x2="600" y2="160" stroke="#222"/>
+  <g stroke="#222">
+    <line x1="40" y1="154" x2="40" y2="166"/><line x1="152" y1="154" x2="152" y2="166"/>
+    <line x1="264" y1="154" x2="264" y2="166"/><line x1="376" y1="154" x2="376" y2="166"/>
+    <line x1="488" y1="154" x2="488" y2="166"/><line x1="600" y1="154" x2="600" y2="166"/>
+  </g>
+  <g text-anchor="middle">
+    <text x="40" y="184">10⁴</text><text x="152" y="184">10⁸</text><text x="264" y="184">10¹²</text>
+    <text x="376" y="184">10¹⁶</text><text x="488" y="184">10²⁰</text><text x="600" y="184">10²⁴</text>
+    <text x="320" y="212" fill="#555">진동수 (Hz, 로그 눈금)</text>
+    <text x="320" y="238" fill="#555">가시광선: 700 nm(빨강) ~ 400 nm(보라)</text>
+  </g>
+</svg>
+<figcaption>전자기 스펙트럼: 왼쪽일수록 파장 길고 진동수 작음.</figcaption>
+</figure>
+
+<h3>LC 발진기와 안테나</h3>
+
+$$\omega=\frac{1}{\sqrt{LC}},\qquad f=\frac{\omega}{2\pi},\qquad \lambda=\frac{c}{f}$$
+
+<p class="cond">조건: 발진 회로의 <mark>저항 $R=0$</mark>.</p>
+
+<ul class="sym">
+<li>$L$: 인덕턴스 (H), $C$: 전기용량 (F)</li>
+<li>$\omega, f, \lambda$: 방출 파동의 각진동수 (rad/s), 진동수 (Hz), 파장 (m)</li>
+</ul>
+
+<ul>
+<li><mark>방출 파동의 $\omega$ = 발진기 고유 $\omega$</mark></li>
+<li>안테나 = 쌍극자 모멘트가 정현적으로 변하는 <mark>전기 쌍극자</mark></li>
+<li>$L$↑ 또는 $C$↑ → $\omega$↓ → $\lambda$↑</li>
+</ul>
+
+<h2>진행하는 전자기파</h2>
+
+<h3>장의 방향과 파동 함수</h3>
+
+$$E=E_m\sin(kx-\omega t),\qquad B=B_m\sin(kx-\omega t)$$
+
+<p class="cond">조건: <mark>$+x$ 방향 진행</mark>, $\vec E\parallel y$, $\vec B\parallel z$.</p>
+
+<ul class="sym">
+<li>$E, E_m$: 전기장과 그 진폭 (V/m)</li>
+<li>$B, B_m$: 자기장과 그 진폭 (T)</li>
+</ul>
+
+<ul>
+<li>$\vec E\perp$ 진행 방향, $\vec B\perp$ 진행 방향 → <mark>횡파(transverse wave)</mark></li>
+<li>$\vec E\perp\vec B$</li>
+<li><mark>$\vec E\times\vec B$ 방향 = 진행 방향</mark></li>
+<li>$E$와 $B$는 <mark>같은 진동수, 같은 위상</mark> (동시에 최대·0)</li>
+<li>변하는 $B$ → $E$ 유도, 변하는 $E$ → $B$ 유도: 한쪽만 따로 존재 불가</li>
+</ul>
+
+<figure>
+<svg viewBox="0 0 640 300" font-size="14" id="wvSvg">
+  <defs><marker id="wvArr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#222"/></marker></defs>
+  <g id="wvHatch" stroke="#bbb" stroke-width="1"></g>
+  <line x1="90" y1="150" x2="615" y2="150" stroke="#222" marker-end="url(#wvArr)"/>
+  <line x1="90" y1="150" x2="90" y2="40" stroke="#222" marker-end="url(#wvArr)"/>
+  <line x1="90" y1="150" x2="35" y2="194" stroke="#222" marker-end="url(#wvArr)"/>
+  <text x="624" y="155">x</text><text x="98" y="44">y</text><text x="24" y="210">z</text>
+  <path id="wvB" fill="none" stroke="#555" stroke-width="2" stroke-dasharray="7 5"/>
+  <path id="wvE" fill="none" stroke="#111" stroke-width="2.5"/>
+  <text x="420" y="34">실선: E (y 방향)</text>
+  <text x="420" y="56">점선: B (z 방향)</text>
+  <line x1="420" y1="280" x2="600" y2="280" stroke="#222" marker-end="url(#wvArr)"/>
+  <text x="410" y="285" text-anchor="end">진행 방향 (속력 c)</text>
+</svg>
+<figcaption>$+x$로 진행하는 전자기파: $E$와 $B$는 같은 위상으로 함께 커지고 작아짐.</figcaption>
+<div class="controls">
+  <label>시간 $\omega t$ <input type="range" id="wvT" min="0" max="360" step="5" value="0"></label>
+  <span id="wvOut">ωt = 0°</span>
+</div>
+</figure>
+<script>
+(() => {
+  const s = document.getElementById('wvT'), out = document.getElementById('wvOut');
+  const pE = document.getElementById('wvE'), pB = document.getElementById('wvB'), h = document.getElementById('wvHatch');
+  const draw = () => {
+    const t = s.value * Math.PI / 180;
+    let dE = '', dB = '', lines = '';
+    for (let x = 0; x <= 500; x += 4) {
+      const e = Math.sin(4 * Math.PI * x / 500 - t);
+      const X = 90 + x;
+      dE += (x ? 'L' : 'M') + X + ',' + (150 - 90 * e).toFixed(1);
+      dB += (x ? 'L' : 'M') + (X - 50 * e).toFixed(1) + ',' + (150 + 40 * e).toFixed(1);
+      if (x % 20 === 0) {
+        lines += `<line x1="${X}" y1="150" x2="${X}" y2="${(150 - 90 * e).toFixed(1)}"/>`;
+        lines += `<line x1="${X}" y1="150" x2="${(X - 50 * e).toFixed(1)}" y2="${(150 + 40 * e).toFixed(1)}" stroke-dasharray="2 3"/>`;
+      }
+    }
+    pE.setAttribute('d', dE); pB.setAttribute('d', dB); h.innerHTML = lines;
+    out.textContent = 'ωt = ' + s.value + '°';
+  };
+  s.addEventListener('input', draw); draw();
+})();
+</script>
+
+<h3>$E$와 $B$의 관계, 빛의 속력</h3>
+
+$$\frac{\partial E}{\partial x}=-\frac{\partial B}{\partial t},\qquad -\frac{\partial B}{\partial x}=\mu_0\varepsilon_0\frac{\partial E}{\partial t}$$
+
+<p class="cond">조건: $+x$ 진행, $\vec E\parallel y$, $\vec B\parallel z$.</p>
+
+<ul>
+<li>첫 식: 패러데이 법칙 ($xy$ 평면 사각형), 둘째 식: 맥스웰 유도 법칙 ($xz$ 평면 사각형)</li>
+</ul>
+
+$$\frac{E_m}{B_m}=c,\qquad \frac{E}{B}=c,\qquad c=\frac{1}{\sqrt{\mu_0\varepsilon_0}}$$
+
+<ul class="sym">
+<li>$E, B$: 같은 시각·같은 위치의 전기장 (V/m), 자기장 (T)</li>
+<li>$\mu_0$: 투자율 상수, $4\pi\times10^{-7}$ T·m/A</li>
+<li>$\varepsilon_0$: 유전율 상수, $8.85\times10^{-12}$ C²/N·m²</li>
+</ul>
+
+<ul>
+<li>같은 위상이기에 진폭비뿐 아니라 <mark>어느 순간, 어느 위치에서나 $E=cB$</mark></li>
+<li><mark>빛의 속력은 전자기 상수 $\mu_0, \varepsilon_0$만으로 결정</mark></li>
+</ul>
+
+<h2>에너지 수송과 포인팅 벡터</h2>
+
+<h3>포인팅 벡터</h3>
+
+$$\vec S=\frac{1}{\mu_0}\vec E\times\vec B$$
+
+$$S=\frac{1}{\mu_0}EB=\frac{c}{\mu_0}B^2=\frac{1}{c\mu_0}E^2=\varepsilon_0 cE^2$$
+
+<p class="cond">조건: 둘째 줄은 전자기파 ($\vec E\perp\vec B$, $E=cB$)의 순간값.</p>
+
+<ul class="sym">
+<li>$\vec S$: 포인팅 벡터 (W/m²)</li>
+<li>$\vec E$: 전기장 (V/m), $\vec B$: 자기장 (T), $\mu_0$: 투자율 상수 (T·m/A)</li>
+</ul>
+
+<ul>
+<li>$S$ = 순간의 (에너지/시간)/넓이 = <mark>(일률/넓이)</mark></li>
+<li><mark>$\vec S$ 방향 = 진행 방향 = 에너지 수송 방향</mark></li>
+</ul>
+
+<h3>에너지 밀도</h3>
+
+$$u_E=\frac12\varepsilon_0E^2=\frac{B^2}{2\mu_0}=u_B,\qquad u=u_E+u_B=\varepsilon_0E^2,\qquad S=uc$$
+
+<ul class="sym">
+<li>$u_E, u_B$: 전기장, 자기장의 에너지 밀도 (J/m³), $u$: 전체 에너지 밀도 (J/m³)</li>
+</ul>
+
+<ul>
+<li><mark>$u_E=u_B$</mark> (두 에너지 밀도 정확히 같음)</li>
+<li><mark>$S$ = 에너지 밀도 × 속력</mark> = 에너지 흐름 밀도 ($\vec J=\rho\vec v$와 같은 꼴)</li>
+</ul>
+
+<h3>세기</h3>
+
+$$I=S_{\text{avg}}=\frac{1}{c\mu_0}E_{\text{rms}}^2=\frac{1}{2c\mu_0}E_m^2,\qquad E_{\text{rms}}=\frac{E_m}{\sqrt2}$$
+
+<ul class="sym">
+<li>$I$: 세기(intensity) (W/m²)</li>
+<li>$E_{\text{rms}}, E_m$: 전기장의 rms 값과 진폭 (V/m)</li>
+</ul>
+
+<ul>
+<li>$I$ = $S$의 시간 평균 = <mark>단위 넓이당 평균 일률</mark> ($P_{\text{avg}}=\Delta U/\Delta t$, 순간 $P=dU/dt$)</li>
+<li>$\sin^2$의 한 주기 평균 = $1/2$</li>
+<li><mark>$I\propto E_m^2$</mark>: $E_m$ 2배 → $I$ 4배</li>
+</ul>
+
+<h3>등방 점광원</h3>
+
+$$I=\frac{P_s}{4\pi r^2}$$
+
+<p class="cond">조건: <mark>모든 방향으로 같은 세기</mark>로 내보내는 점광원(등방 점광원), 에너지 손실 없음.</p>
+
+<ul class="sym">
+<li>$P_s$: 광원의 일률 (W)</li>
+<li>$r$: 광원에서 측정점까지 거리 (m)</li>
+</ul>
+
+<ul>
+<li>반지름 $r$ 구면을 지나는 일률 = $P_s$ (에너지 보존)</li>
+<li><mark>$I\propto 1/r^2$</mark>: $r$ 2배 → 넓이 4배 → $I$ 1/4</li>
+</ul>
+
+<figure>
+<svg viewBox="0 0 640 290" font-size="14">
+  <defs><marker id="psArr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#222"/></marker></defs>
+  <circle cx="160" cy="150" r="55" fill="none" stroke="#222"/>
+  <circle cx="160" cy="150" r="110" fill="none" stroke="#222" stroke-dasharray="6 4"/>
+  <g stroke="#888" marker-end="url(#psArr)">
+    <line x1="160" y1="150" x2="285" y2="150"/><line x1="160" y1="150" x2="35" y2="150"/>
+    <line x1="160" y1="150" x2="160" y2="28"/><line x1="160" y1="150" x2="160" y2="272"/>
+    <line x1="160" y1="150" x2="248" y2="62"/><line x1="160" y1="150" x2="72" y2="238"/>
+  </g>
+  <circle cx="160" cy="150" r="5" fill="#111"/>
+  <text x="150" y="138" text-anchor="end">Pₛ</text>
+  <text x="188" y="170" fill="#222">r</text>
+  <text x="242" y="185" fill="#222">2r</text>
+  <line x1="340" y1="260" x2="615" y2="260" stroke="#222" marker-end="url(#psArr)"/>
+  <line x1="340" y1="260" x2="340" y2="40" stroke="#222" marker-end="url(#psArr)"/>
+  <text x="352" y="48">I</text><text x="620" y="282" text-anchor="end">r</text>
+  <polyline fill="none" stroke="#111" stroke-width="2.5" points="360,70 366,103 375,138 390,176 405,198 420,212.5 450,229.6 480,238.9 540,248.1 600,252.4"/>
+  <circle cx="360" cy="70" r="4.5" fill="#111"/><circle cx="420" cy="212.5" r="4.5" fill="#111"/>
+  <text x="372" y="74">I₀</text><text x="430" y="206">I₀/4</text>
+  <line x1="420" y1="212.5" x2="420" y2="260" stroke="#999" stroke-dasharray="3 3"/><line x1="360" y1="70" x2="360" y2="260" stroke="#999" stroke-dasharray="3 3"/>
+  <text x="360" y="280" text-anchor="middle">r</text><text x="420" y="280" text-anchor="middle">2r</text>
+</svg>
+<figcaption>등방 점광원: 구면 넓이 $\propto r^2$이라 세기 $\propto 1/r^2$.</figcaption>
+</figure>
+
+<h3>포인팅 정리</h3>
+
+$$\int_V\frac{\partial u}{\partial t}\,dV+\oint_{\partial V}\vec S\cdot d\vec A=-\int_V\vec E\cdot\vec J\,dV$$
+
+$$\frac{\partial u}{\partial t}+\nabla\cdot\vec S=-\vec E\cdot\vec J,\qquad u=\frac12\varepsilon_0E^2+\frac{1}{2\mu_0}B^2$$
+
+<ul class="sym">
+<li>$u$: 전자기 에너지 밀도 (J/m³)</li>
+<li>$\vec J$: 전류 밀도 (A/m²), $\vec E\cdot\vec J$: 전기장이 단위 부피의 전하에 하는 일률 (W/m³)</li>
+<li>$\partial V$: 부피 $V$의 경계면, $d\vec A$: 바깥을 향하는 면적 요소</li>
+</ul>
+
+<ul>
+<li>부피 안 에너지 변화율 + 경계로 나가는 알짜 흐름 = <mark>−(장이 전하에 하는 일률)</mark></li>
+<li>미분형: 발산 정리 $\oint\vec S\cdot d\vec A=\int\nabla\cdot\vec S\,dV$ 적용</li>
+<li>연속 방정식 $\partial\rho/\partial t+\nabla\cdot\vec J=0$과 같은 꼴 → <mark>$\vec S$ = 에너지 흐름 밀도</mark></li>
+</ul>
+
+<h2>복사압</h2>
+
+<h3>운동량 전달, 복사력, 복사압</h3>
+
+$$\Delta p=\frac{\Delta U}{c},\qquad F=\frac{IA}{c},\qquad p_r=\frac{I}{c}\qquad(\text{완전 흡수})$$
+
+$$\Delta p=\frac{2\Delta U}{c},\qquad F=\frac{2IA}{c},\qquad p_r=\frac{2I}{c}\qquad(\text{입사 경로로 완전 반사})$$
+
+<p class="cond">조건: <mark>균일한 빔</mark>이 평평한 면에 <mark>수직으로 입사</mark>.</p>
+
+<ul class="sym">
+<li>$\Delta p$: 물체의 선운동량 변화 (kg·m/s), $\Delta U$: 시간 $\Delta t$ 동안 입사한 에너지 (J)</li>
+<li>$F$: 복사가 면에 가하는 힘 (N), $p_r$: 복사압 (Pa = N/m²)</li>
+<li>$I$: 복사의 세기 (W/m²), $A$: 빔을 받는 넓이 (m²)</li>
+</ul>
+
+<ul>
+<li>$\Delta U=IA\,\Delta t$, $F=\Delta p/\Delta t$, $p_r=F/A$</li>
+<li><mark>복사압 = 세기 ÷ $c$</mark> (흡수)</li>
+<li>반사 → 파동 운동량 방향 뒤집힘 → <mark>완전 반사 = 완전 흡수의 2배</mark></li>
+</ul>
+
+<figure>
+<svg viewBox="0 0 640 240" font-size="14">
+  <defs><marker id="rpArr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#222"/></marker></defs>
+  <rect x="230" y="40" width="14" height="150" fill="#333"/>
+  <g stroke="#222" stroke-width="2" marker-end="url(#rpArr)">
+    <line x1="50" y1="80" x2="226" y2="80"/><line x1="50" y1="115" x2="226" y2="115"/><line x1="50" y1="150" x2="226" y2="150"/>
+  </g>
+  <line x1="248" y1="115" x2="290" y2="115" stroke="#222" stroke-width="3" marker-end="url(#rpArr)"/>
+  <text x="270" y="105" text-anchor="middle">F</text>
+  <text x="150" y="222" text-anchor="middle">완전 흡수: pᵣ = I/c</text>
+  <rect x="550" y="40" width="14" height="150" fill="#fff" stroke="#222" stroke-width="2"/>
+  <g stroke="#222" stroke-width="2" marker-end="url(#rpArr)">
+    <line x1="370" y1="70" x2="546" y2="70"/><line x1="370" y1="135" x2="546" y2="135"/>
+  </g>
+  <g stroke="#666" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#rpArr)">
+    <line x1="546" y1="100" x2="370" y2="100"/><line x1="546" y1="165" x2="370" y2="165"/>
+  </g>
+  <line x1="568" y1="115" x2="630" y2="115" stroke="#222" stroke-width="3" marker-end="url(#rpArr)"/>
+  <text x="598" y="105" text-anchor="middle">2F</text>
+  <text x="470" y="222" text-anchor="middle">완전 반사: pᵣ = 2I/c</text>
+</svg>
+<figcaption>왼쪽: 흡수면(검정), 오른쪽: 반사면(점선 = 반사광). 같은 $I$에서 반사면이 받는 힘이 2배.</figcaption>
+</figure>
+
+<h2>편광</h2>
+
+<h3>편광 상태와 편광판</h3>
+
+<ul>
+<li><mark>편광(polarized)</mark>: $\vec E$가 한 평면(<mark>진동면</mark>, plane of oscillation) 안에서만 진동</li>
+<li><mark>비편광(unpolarized)</mark>: 진동 방향 무작위 (태양, 전구). 두 수직 성분의 세기 같음</li>
+<li><mark>부분 편광(partially polarized)</mark>: 한 방향 진동이 다른 방향보다 큼</li>
+<li>편광판(polarizing sheet): <mark>편광 방향 성분 통과, 수직 성분 흡수</mark> → 나온 빛은 편광판 방향으로 편광</li>
+</ul>
+
+<figure>
+<svg viewBox="0 0 640 280" font-size="14" id="plSvg">
+  <defs><marker id="plArr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#222"/></marker></defs>
+  <g id="plStates" stroke="#222" stroke-width="1.8"></g>
+  <text x="110" y="262" text-anchor="middle">(a) 편광 (수직)</text>
+  <text x="320" y="262" text-anchor="middle">(b) 비편광</text>
+  <text x="530" y="262" text-anchor="middle">(c) 부분 편광</text>
+</svg>
+<figcaption>빛이 지면에서 나오는 쪽으로 진행할 때 정면에서 본 전기장 진동 방향.</figcaption>
+</figure>
+<script>
+(() => {
+  const g = document.getElementById('plStates');
+  const arrow = (cx, cy, deg, L) => {
+    const a = deg * Math.PI / 180, dx = L * Math.sin(a), dy = L * Math.cos(a);
+    return `<line x1="${(cx - dx).toFixed(1)}" y1="${(cy + dy).toFixed(1)}" x2="${(cx + dx).toFixed(1)}" y2="${(cy - dy).toFixed(1)}" marker-start="url(#plArr)" marker-end="url(#plArr)"/>`;
+  };
+  let s = arrow(110, 130, 0, 95);
+  for (let d = 0; d < 180; d += 15) s += arrow(320, 130, d, 95);
+  for (let d = 0; d < 180; d += 15) s += arrow(530, 130, d, d === 0 ? 95 : 50);
+  s += '<circle cx="110" cy="130" r="4" fill="#222"/><circle cx="320" cy="130" r="4" fill="#222"/><circle cx="530" cy="130" r="4" fill="#222"/>';
+  g.innerHTML = s;
+})();
+</script>
+
+<h3>투과 세기</h3>
+
+$$I=\frac12 I_0\qquad(\text{1/2 법칙})$$
+
+<p class="cond">조건: 입사광이 <mark>비편광</mark>, 편광판에 수직 입사.</p>
+
+$$I=I_0\cos^2\theta\qquad(\text{코사인 제곱 법칙})$$
+
+<p class="cond">조건: 입사광이 <mark>이미 편광</mark>, 편광판에 수직 입사.</p>
+
+<ul class="sym">
+<li>$I_0, I$: 입사 세기와 투과 세기 (W/m²)</li>
+<li>$\theta$: 입사광의 편광 방향과 편광판의 편광 방향 사이 각</li>
+</ul>
+
+<ul>
+<li>통과 성분 $E\cos\theta$, 흡수 성분 $E\sin\theta$ → $I/I_0=\cos^2\theta$</li>
+<li>비편광: $\cos^2\theta$의 평균 $1/2$</li>
+<li><mark>$\theta=90°$ (교차, crossed) → $I=0$</mark></li>
+<li>편광자(polarizer): 처음 편광시키는 판 / 검광자(analyzer): 뒤에서 편광을 확인하는 판</li>
+<li>여러 장: <mark>앞 장의 출력 = 다음 장의 입사광</mark>, 각 장을 지나면 그 장 방향으로 편광</li>
+</ul>
+
+<figure>
+<svg viewBox="0 0 640 310" font-size="14">
+  <defs><clipPath id="mlClip"><circle cx="150" cy="165" r="100"/></clipPath></defs>
+  <circle cx="150" cy="165" r="100" fill="#f2f2f2" stroke="#222"/>
+  <g id="mlHatch" clip-path="url(#mlClip)" stroke="#aaa"></g>
+  <line x1="150" y1="55" x2="150" y2="275" stroke="#555" stroke-dasharray="6 4"/>
+  <line id="mlBar" stroke="#111" stroke-width="5" stroke-linecap="round"/>
+  <text x="150" y="40" text-anchor="middle">점선: 입사광의 편광 방향</text>
+  <text x="150" y="300" text-anchor="middle">굵은 선: 통과 성분 E cos θ</text>
+  <line x1="340" y1="250" x2="615" y2="250" stroke="#222"/>
+  <line x1="340" y1="250" x2="340" y2="60" stroke="#222"/>
+  <text x="350" y="56">I / I₀</text>
+  <text x="330" y="75" text-anchor="end">1</text><text x="330" y="165" text-anchor="end">0.5</text><text x="330" y="255" text-anchor="end">0</text>
+  <line x1="336" y1="70" x2="344" y2="70" stroke="#222"/><line x1="336" y1="160" x2="344" y2="160" stroke="#222"/>
+  <text x="475" y="272" text-anchor="middle">90°</text><text x="610" y="272" text-anchor="middle">180°</text>
+  <text x="560" y="295" text-anchor="middle">θ</text>
+  <path id="mlCurve" fill="none" stroke="#111" stroke-width="2.5"/>
+  <circle id="mlDot" r="6" fill="#111"/>
+</svg>
+<figcaption>왼쪽: 편광판(회색 줄 = 편광 방향)을 $\theta$만큼 돌린 모습, 오른쪽: $I/I_0=\cos^2\theta$.</figcaption>
+<div class="controls">
+  <label>각 $\theta$ <input type="range" id="mlT" min="0" max="180" step="1" value="30"></label>
+  <span id="mlOut"></span>
+</div>
+</figure>
+<script>
+(() => {
+  const s = document.getElementById('mlT'), out = document.getElementById('mlOut');
+  const hatch = document.getElementById('mlHatch'), bar = document.getElementById('mlBar'), dot = document.getElementById('mlDot');
+  const X = t => 340 + t / 180 * 270, Y = v => 250 - v * 180;
+  let d = '';
+  for (let t = 0; t <= 180; t += 2) { const c = Math.cos(t * Math.PI / 180); d += (t ? 'L' : 'M') + X(t).toFixed(1) + ',' + Y(c * c).toFixed(1); }
+  document.getElementById('mlCurve').setAttribute('d', d);
+  const draw = () => {
+    const deg = +s.value, a = deg * Math.PI / 180;
+    const ux = Math.sin(a), uy = -Math.cos(a), nx = Math.cos(a), ny = Math.sin(a);
+    let h = '';
+    for (let o = -98; o <= 98; o += 14) {
+      const cx = 150 + o * nx, cy = 165 + o * ny;
+      h += `<line x1="${(cx - 120 * ux).toFixed(1)}" y1="${(cy - 120 * uy).toFixed(1)}" x2="${(cx + 120 * ux).toFixed(1)}" y2="${(cy + 120 * uy).toFixed(1)}"/>`;
+    }
+    hatch.innerHTML = h;
+    const L = 90 * Math.abs(Math.cos(a));
+    bar.setAttribute('x1', (150 - L * ux).toFixed(1)); bar.setAttribute('y1', (165 - L * uy).toFixed(1));
+    bar.setAttribute('x2', (150 + L * ux).toFixed(1)); bar.setAttribute('y2', (165 + L * uy).toFixed(1));
+    const v = Math.cos(a) ** 2;
+    dot.setAttribute('cx', X(deg)); dot.setAttribute('cy', Y(v));
+    out.textContent = `θ = ${deg}°, I/I₀ = ${v.toFixed(2)}` + (deg === 90 ? ' (교차)' : '');
+  };
+  s.addEventListener('input', draw); draw();
+})();
+</script>
+
+<h2>반사와 굴절</h2>
+
+<h3>반사 법칙과 스넬 법칙</h3>
+
+$$\theta_1'=\theta_1\qquad(\text{반사 법칙})$$
+
+$$n_1\sin\theta_1=n_2\sin\theta_2\qquad(\text{스넬 법칙})$$
+
+$$n=\frac{c}{v},\qquad \lambda_n=\frac{\lambda}{n}$$
+
+<ul class="sym">
+<li>$\theta_1, \theta_1', \theta_2$: 입사각, 반사각, 굴절각 (모두 <mark>법선에서 잰 각</mark>)</li>
+<li>$n_1, n_2$: 입사 쪽, 굴절 쪽 매질의 굴절률 (무차원)</li>
+<li>$v$: 매질 속 빛의 속력 (m/s), $\lambda, \lambda_n$: 진공 속, 매질 속 파장 (m)</li>
+</ul>
+
+<ul>
+<li>반사 광선·굴절 광선 모두 입사면(입사 광선 + 법선이 이루는 평면) 안</li>
+<li>굴절은 경계면에서만, 균일한 물질 안에서는 직진</li>
+<li>진공 $n=1$, 공기 ≈ 1, 물질 $n\gt1$ → <mark>$n$↑ → $v$↓</mark></li>
+<li>매질 속: <mark>진동수 불변</mark>, 속력·파장만 $1/n$배</li>
+<li>$n_1=n_2$: $\theta_2=\theta_1$, 직진</li>
+<li><mark>$n_1\lt n_2$: $\theta_2\lt\theta_1$, 법선 쪽으로 꺾임</mark></li>
+<li><mark>$n_1\gt n_2$: $\theta_2\gt\theta_1$, 법선에서 멀어짐</mark></li>
+<li>페르마 원리: 빛은 <mark>걸리는 시간이 최소인 경로</mark>로 진행 → 스넬 법칙과 같은 결과</li>
+</ul>
+
+<figure>
+<svg viewBox="0 0 640 320" font-size="14">
+  <defs><marker id="rfArr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#222"/></marker></defs>
+  <rect id="rfTop" x="20" y="20" width="600" height="150" fill="#fff"/>
+  <rect id="rfBot" x="20" y="170" width="600" height="140" fill="#e6e6e6"/>
+  <line x1="20" y1="170" x2="620" y2="170" stroke="#222"/>
+  <line x1="320" y1="25" x2="320" y2="310" stroke="#777" stroke-dasharray="5 4"/>
+  <text x="326" y="38" fill="#555">법선</text>
+  <text id="rfN1" x="30" y="42">공기 n₁ = 1.00</text>
+  <text id="rfN2" x="30" y="300">유리 n₂ = 1.50</text>
+  <line id="rfIn" stroke="#111" stroke-width="2.5" marker-end="url(#rfArr)"/>
+  <line id="rfRe" stroke="#777" stroke-width="1.8" marker-end="url(#rfArr)"/>
+  <line id="rfTr" stroke="#111" stroke-width="2.5" marker-end="url(#rfArr)"/>
+  <text id="rfL1" text-anchor="end">θ₁</text>
+  <text id="rfL2">θ₂</text>
+  <text id="rfR1" x="625" y="42" text-anchor="end"></text>
+  <text id="rfR2" x="625" y="64" text-anchor="end"></text>
+  <text id="rfR3" x="625" y="86" text-anchor="end"></text>
+  <text id="rfR4" x="625" y="198" text-anchor="end"></text>
+</svg>
+<figcaption>굵은 선: 입사광·굴절광, 가는 선: 반사광. 입사각과 매질 순서에 따라 굴절·전반사·완전 편광이 바뀜.</figcaption>
+<div class="controls">
+  <label>입사각 $\theta_1$ <input type="range" id="rfT" min="0" max="89" step="0.5" value="40"></label>
+  <button type="button" id="rfB" aria-pressed="false">유리 → 공기로 바꾸기</button>
+</div>
+</figure>
+<script>
+(() => {
+  const s = document.getElementById('rfT'), b = document.getElementById('rfB');
+  const $ = id => document.getElementById(id);
+  const set = (el, o) => { for (const k in o) el.setAttribute(k, typeof o[k] === 'number' ? o[k].toFixed(1) : o[k]); };
+  const R = Math.PI / 180, L = 140, O = [320, 170];
+  const draw = () => {
+    const glassFirst = b.getAttribute('aria-pressed') === 'true';
+    const n1 = glassFirst ? 1.5 : 1.0, n2 = glassFirst ? 1.0 : 1.5;
+    $('rfTop').setAttribute('fill', glassFirst ? '#e6e6e6' : '#fff');
+    $('rfBot').setAttribute('fill', glassFirst ? '#fff' : '#e6e6e6');
+    $('rfN1').textContent = (glassFirst ? '유리' : '공기') + ' n₁ = ' + n1.toFixed(2);
+    $('rfN2').textContent = (glassFirst ? '공기' : '유리') + ' n₂ = ' + n2.toFixed(2);
+    b.textContent = glassFirst ? '공기 → 유리로 바꾸기' : '유리 → 공기로 바꾸기';
+    const t1 = +s.value, a1 = t1 * R;
+    set($('rfIn'), { x1: O[0] - L * Math.sin(a1), y1: O[1] - L * Math.cos(a1), x2: O[0] - 3 * Math.sin(a1), y2: O[1] - 3 * Math.cos(a1) });
+    set($('rfRe'), { x1: O[0], y1: O[1], x2: O[0] + L * Math.sin(a1), y2: O[1] - L * Math.cos(a1) });
+    const lb1 = (t1 / 2 + 4) * R;
+    set($('rfL1'), { x: O[0] - 62 * Math.sin(lb1) - 4, y: O[1] - 62 * Math.cos(lb1) });
+    const sn = n1 * Math.sin(a1) / n2;
+    const thc = n1 > n2 ? Math.asin(n2 / n1) / R : null, thB = Math.atan(n2 / n1) / R;
+    if (sn <= 1) {
+      const a2 = Math.asin(sn);
+      $('rfTr').style.display = ''; $('rfL2').style.display = '';
+      set($('rfTr'), { x1: O[0], y1: O[1], x2: O[0] + L * Math.sin(a2), y2: O[1] + L * Math.cos(a2) });
+      const lb2 = a2 / 2;
+      set($('rfL2'), { x: O[0] + 78 * Math.sin(lb2) + 2, y: O[1] + 78 * Math.cos(lb2) + 5, 'text-anchor': 'middle' });
+      set($('rfRe'), { 'stroke-width': 1.8, stroke: '#777' });
+      $('rfR1').textContent = 'θ₂ = ' + (a2 / R).toFixed(1) + '°';
+    } else {
+      $('rfTr').style.display = 'none'; $('rfL2').style.display = 'none';
+      set($('rfRe'), { 'stroke-width': 2.5, stroke: '#111' });
+      $('rfR1').textContent = '굴절광 없음';
+    }
+    $('rfR2').textContent = thc === null ? '임계각 없음 (n₁ < n₂)' : 'θc = ' + thc.toFixed(1) + '°';
+    $('rfR3').textContent = 'θB = ' + thB.toFixed(1) + '°';
+    let st = '';
+    if (thc !== null && t1 > thc) st = '전반사: 빛이 모두 반사';
+    else if (Math.abs(t1 - thB) <= 0.6) st = 'θ₁ = θB: 반사광 완전 편광';
+    $('rfR4').textContent = st;
+  };
+  s.addEventListener('input', draw);
+  b.addEventListener('click', () => { b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') === 'true' ? 'false' : 'true'); draw(); });
+  draw();
+})();
+</script>
+
+<h3>색분산</h3>
+
+<ul>
+<li>진공 외 모든 매질의 <mark>$n$은 파장에 따라 다름</mark> (색분산, chromatic dispersion)</li>
+<li>보통 <mark>$\lambda$↑ → $n$↓</mark> (예: 용융 석영 300 nm에서 약 1.48, 800 nm에서 약 1.45)</li>
+<li>$n_{\text{파랑}}\gt n_{\text{빨강}}$ → <mark>파란빛이 더 많이 꺾임</mark></li>
+<li>$n$ 큰 물질로 들어갈 때: 파랑의 $\theta_2$ 더 작음 / $n$ 작은 물질로 나올 때: 파랑의 $\theta_2$ 더 큼</li>
+</ul>
+
+<h3>무지개</h3>
+
+<ul>
+<li>물방울에서 굴절 → 안쪽 면 반사 → 굴절, 두 번의 굴절에서 색분산</li>
+<li><mark>1차 무지개</mark>: 반사 1번, 태양 반대 방향에서 <mark>약 42°</mark>, 빨강이 바깥·보라가 안쪽</li>
+<li><mark>2차 무지개</mark>: 반사 2번, <mark>약 52°</mark>, 더 어둡고 색 순서가 1차와 반대</li>
+<li>태양 반대 방향을 축으로 같은 각 → <mark>원호</mark>, 지평선 아래는 물방울이 없어 보통 일부만 보임</li>
+</ul>
+
+<figure>
+<svg viewBox="0 0 640 300" font-size="14">
+  <defs><marker id="rbArr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#222"/></marker></defs>
+  <line x1="20" y1="240" x2="620" y2="240" stroke="#222"/>
+  <g stroke="#999" stroke-width="1.8" marker-end="url(#rbArr)">
+    <line x1="30" y1="40" x2="130" y2="76"/><line x1="30" y1="90" x2="130" y2="126"/><line x1="30" y1="140" x2="130" y2="176"/>
+  </g>
+  <text x="30" y="30">햇빛</text>
+  <circle cx="200" cy="240" r="6" fill="#111"/>
+  <text x="200" y="268" text-anchor="middle">관측자</text>
+  <line x1="200" y1="240" x2="388" y2="308" stroke="#555" stroke-dasharray="6 4"/>
+  <text x="400" y="288">태양 반대 방향</text>
+  <line x1="200" y1="240" x2="552" y2="98" stroke="#111" stroke-width="2.5"/>
+  <line x1="200" y1="240" x2="522" y2="39" stroke="#111" stroke-width="1.5" stroke-dasharray="8 4"/>
+  <text x="558" y="112">1차: 42°</text>
+  <text x="528" y="36">2차: 52°</text>
+</svg>
+<figcaption>관측자 기준 각: 태양 반대 방향(점선)에서 1차 42°, 2차 52°.</figcaption>
+</figure>
+
+<h3>전반사</h3>
+
+$$\theta_c=\sin^{-1}\frac{n_2}{n_1}$$
+
+<p class="cond">조건: <mark>$n_1\gt n_2$</mark> (굴절률이 작아지는 경계). $n_1\lt n_2$이면 임계각 없음.</p>
+
+<ul class="sym">
+<li>$\theta_c$: 임계각(critical angle)</li>
+<li>$n_1$: 빛이 있는 쪽(큰 쪽) 굴절률, $n_2$: 건너편(작은 쪽) 굴절률</li>
+</ul>
+
+<ul>
+<li>$\theta_1=\theta_c$ → $\theta_2=90°$ (굴절광이 경계면을 따라 진행)</li>
+<li><mark>$\theta_1\gt\theta_c$ → 굴절광 없음, 모두 반사</mark> (전반사, total internal reflection)</li>
+<li>유리 속 점광원: 임계각보다 비스듬히 경계에 닿은 빛은 유리 안에 갇힘</li>
+</ul>
+
+<h2>반사에 의한 편광</h2>
+
+<h3>브루스터 각</h3>
+
+$$\theta_B=\tan^{-1}\frac{n_2}{n_1},\qquad \theta_B+\theta_r=90°$$
+
+<ul class="sym">
+<li>$\theta_B$: 브루스터 각(Brewster angle), $\theta_r$: 그때의 굴절각</li>
+<li>$n_1$: 입사 쪽 굴절률, $n_2$: 반사면 너머 매질의 굴절률</li>
+</ul>
+
+<ul>
+<li>일반 입사각: 반사광은 <mark>부분 편광</mark></li>
+<li>$\theta_1=\theta_B$: <mark>반사광에는 입사면에 수직인 성분만</mark> → 완전 편광</li>
+<li>굴절광: 평행 성분 전부 + 수직 성분 일부 → 부분 편광</li>
+<li><mark>반사광 ⊥ 굴절광</mark></li>
+<li>편광 선글라스: 수평면(수면·도로) 반사광은 수평 진동이 대부분 → 편광 방향을 연직으로 둔 편광판이 흡수</li>
+</ul>
+
+<figure>
+<svg viewBox="0 0 640 300" font-size="14">
+  <defs><marker id="bwArr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#222"/></marker>
+  <marker id="bwSm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker></defs>
+  <rect x="20" y="160" width="600" height="135" fill="#e6e6e6"/>
+  <line x1="20" y1="160" x2="620" y2="160" stroke="#222"/>
+  <line x1="320" y1="20" x2="320" y2="295" stroke="#777" stroke-dasharray="5 4"/>
+  <line x1="195.2" y1="76.8" x2="318" y2="158.7" stroke="#111" stroke-width="2.5" marker-end="url(#bwArr)"/>
+  <line x1="320" y1="160" x2="444.8" y2="76.8" stroke="#111" stroke-width="2.5" marker-end="url(#bwArr)"/>
+  <line x1="320" y1="160" x2="403.2" y2="284.8" stroke="#111" stroke-width="2.5" marker-end="url(#bwArr)"/>
+  <polyline points="331.6,152.2 339.4,163.9 327.8,171.6" fill="none" stroke="#222"/>
+  <g fill="#111"><circle cx="236.8" cy="104.5" r="4.5"/><circle cx="278.4" cy="132.3" r="4.5"/>
+  <circle cx="361.6" cy="132.3" r="4.5"/><circle cx="403.2" cy="104.5" r="4.5"/>
+  <circle cx="347.7" cy="201.6" r="4.5"/><circle cx="375.5" cy="243.2" r="4.5"/></g>
+  <g stroke="#555" stroke-width="1.6" marker-start="url(#bwSm)" marker-end="url(#bwSm)">
+    <line x1="263.2" y1="104.5" x2="249.8" y2="124.5"/><line x1="222.6" y1="77.1" x2="209.2" y2="97.1"/>
+    <line x1="351.5" y1="213.8" x2="371.5" y2="200.4"/><line x1="379.2" y1="255.4" x2="399.2" y2="242"/>
+  </g>
+  <text x="140" y="60">입사광 (비편광)</text>
+  <text x="440" y="60">반사광 (완전 편광)</text>
+  <text x="415" y="275">굴절광 (부분 편광)</text>
+  <text x="625" y="150" text-anchor="end">공기 n₁ = 1.0</text>
+  <text x="625" y="185" text-anchor="end">유리 n₂ = 1.5</text>
+  <text x="306" y="112" text-anchor="end">θB</text><text x="334" y="112">θB</text>
+  <text x="324" y="222">θr</text><text x="352" y="180">90°</text>
+  <text x="30" y="225">● 입사면(지면)에 수직인 성분</text>
+  <text x="30" y="250">↔ 입사면에 평행한 성분</text>
+</svg>
+<figcaption>브루스터 각 입사: 반사광에는 수직 성분(점)만 남고, 반사광과 굴절광은 90°.</figcaption>
+</figure>
+
+<h3>임계각과 브루스터 각 비교</h3>
+
+<table>
+<thead><tr><th></th><th>임계각 $\theta_c$</th><th>브루스터 각 $\theta_B$</th></tr></thead>
+<tbody>
+<tr><td>식</td><td>$\sin\theta_c=n_2/n_1$</td><td>$\tan\theta_B=n_2/n_1$</td></tr>
+<tr><td>존재 조건</td><td>$n_1\gt n_2$만</td><td>항상</td></tr>
+<tr><td>그 각에서</td><td>$\theta_2=90°$, 넘으면 전반사</td><td>반사광 완전 편광, $\theta_B+\theta_r=90°$</td></tr>
+<tr><td>유리 1.5 → 공기</td><td>$41.8°$</td><td>$33.7°$</td></tr>
+<tr><td>공기 → 유리 1.5</td><td>없음</td><td>$56.3°$ (굴절각 $33.7°$)</td></tr>
+</tbody>
+</table>
+
+</main>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>
+if (window.renderMathInElement) renderMathInElement(document.body, {
+  delimiters: [{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],
+  throwOnError: false
+});
+window.addEventListener('beforeprint', () => document.querySelectorAll('details').forEach(d => d.open = true));
+</script>
+</body>
+</html>

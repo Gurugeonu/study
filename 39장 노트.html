@@ -1,0 +1,755 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>39장 노트</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<style>
+:root { --ink:#1a1a1a; --sub:#5c5c5c; --line:#d6d6d6; --mark:#fff0a3; }
+* { box-sizing:border-box; }
+body { margin:0; background:#fff; color:var(--ink);
+  font-family:"Pretendard Variable",Pretendard,-apple-system,"Malgun Gothic",sans-serif;
+  font-size:17px; line-height:1.8; word-break:keep-all; overflow-wrap:anywhere; }
+main { max-width:720px; margin:0 auto; padding:64px 24px 120px; }
+h1 { font-size:2.8rem; line-height:1.3; margin:0 0 56px; letter-spacing:-.02em; }
+h2 { font-size:2.18rem; line-height:1.35; margin:104px 0 28px; padding-top:56px; border-top:1px solid var(--line); letter-spacing:-.01em; }
+h3 { font-size:1.68rem; line-height:1.4; margin:72px 0 16px; letter-spacing:-.01em; }
+h2 + h3 { margin-top:36px; }
+p { margin:0 0 16px; }
+ul,ol { margin:0 0 16px; padding-left:22px; }
+li { margin:4px 0; }
+strong { font-weight:700; }
+mark { background:linear-gradient(transparent 12%,var(--mark) 12% 92%,transparent 92%); color:inherit; padding:0 2px; }
+hr { border:0; border-top:1px solid var(--line); margin:40px 0; }
+.katex { font-size:1.07em; }
+.katex-display { margin:20px 0; overflow-x:auto; overflow-y:hidden; padding:2px 0; }
+.sym { margin:-4px 0 20px; color:var(--sub); font-size:.95rem; list-style:none; padding-left:0; }
+.cond { color:var(--sub); font-size:.95rem; }
+table { width:100%; border-collapse:collapse; margin:8px 0 24px; font-size:.95rem; }
+th,td { text-align:left; padding:9px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
+thead th { border-bottom:1.5px solid var(--ink); }
+figure { margin:28px 0 32px; }
+figure svg { display:block; width:100%; height:auto; max-height:420px; }
+figcaption { color:var(--sub); font-size:.9rem; text-align:center; margin-top:8px; }
+details { margin:12px 0 28px; border:1px solid var(--line); border-radius:6px; padding:12px 18px; }
+details > :last-child { margin-bottom:0; }
+summary { cursor:pointer; color:var(--sub); }
+details > summary + * { margin-top:12px; }
+.controls { display:flex; flex-wrap:wrap; gap:8px 20px; align-items:center; justify-content:center; font-size:.95rem; margin-top:10px; }
+input[type=range] { accent-color:#333; width:220px; max-width:60vw; }
+button { font:inherit; font-size:.92rem; background:none; border:0; border-bottom:1.5px solid var(--line); color:var(--sub); padding:2px 4px; cursor:pointer; }
+button[aria-pressed=true] { border-bottom-color:var(--ink); color:var(--ink); font-weight:600; }
+@media print {
+  body { font-size:11pt; line-height:1.7; }
+  main { max-width:none; padding:0; }
+  h2 { margin-top:48px; padding-top:28px; }
+  h3 { margin-top:36px; }
+  h2,h3 { break-after:avoid; }
+  figure,table,.katex-display,tr { break-inside:avoid; }
+  .controls, .screen-only { display:none; }
+  summary { list-style:none; }
+  * { -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+}
+</style>
+</head>
+<body>
+<main>
+<h1>39장 물질파 심화</h1>
+
+<h2>갇힘과 양자화</h2>
+
+<h3>줄의 정상파</h3>
+
+$$L = \frac{n\lambda}{2},\qquad k_n = \frac{n\pi}{L},\qquad y_n(x) = A\sin\left(\frac{n\pi}{L}x\right),\qquad n = 1,2,3,\dots$$
+<p class="cond">조건: 양 끝 고정, 경계조건 $y(0)=y(L)=0$</p>
+<ul class="sym">
+<li>$L$: 줄 길이 (m), $\lambda$: 파장 (m), $k = 2\pi/\lambda$: 파수 (rad/m)</li>
+<li>$n$: 양자수(quantum number), 상태 번호</li>
+<li>$y_n$: 가로 변위 (m), $A$: 진폭 (m)</li>
+</ul>
+<ul>
+<li><mark>갇힘 원리(confinement principle)</mark>: 파동을 가두면 <mark>파장·에너지가 띄엄띄엄한 값만 허용</mark>, 중간 상태 없음</li>
+<li>물질파 포함 모든 파동에 적용. 물질파는 $f$ 대신 에너지 $E$로 다룸</li>
+</ul>
+
+<h2>1차원 무한 퍼텐셜 우물</h2>
+
+<h3>에너지 준위</h3>
+
+$$E_n = \frac{h^2}{8mL^2}\,n^2 = \frac{\hbar^2}{2m}\left(\frac{n\pi}{L}\right)^2 = n^2E_1,\qquad n = 1,2,3,\dots$$
+<p class="cond">조건: <mark>폭 $L$ 1차원 무한 우물</mark>(안 $U=0$, 밖 $U=\infty$), 비상대론적 전자</p>
+<ul class="sym">
+<li>$E_n$: 양자수 $n$ 상태의 에너지 (J 또는 eV)</li>
+<li>$h$: 플랑크 상수 $6.63\times10^{-34}$ J·s, $\hbar = h/2\pi$</li>
+<li>$m$: 전자 질량 $9.11\times10^{-31}$ kg, $L$: 우물 폭 (m)</li>
+</ul>
+
+$$\lambda_n = \frac{2L}{n},\qquad p_n = \frac{h}{\lambda_n} = \frac{nh}{2L},\qquad E_n = K_n = \frac{p_n^2}{2m}$$
+
+<ul>
+<li>$E \propto n^2$, $E \propto 1/L^2$, $E\propto 1/m$: $L$↓ → 준위 간격↑</li>
+<li>준위 간격 $E_{n+1}-E_n = (2n+1)E_1$: $n$↑ → 간격↑</li>
+<li>$L = 100$ pm: $E_1 \approx 37.6$ eV, $E_2\sim E_5 \approx 150,\ 338,\ 602,\ 940$ eV</li>
+<li>바닥상태(ground state): $n=1$. 들뜬상태(excited state): $n\ge2$ ($E_2$가 첫째 들뜬상태)</li>
+<li>$n=0$ 불가: 모든 $x$에서 $\psi = 0$ → 전자 없음</li>
+<li><mark>영점 에너지(zero-point energy)</mark> $E_1 = h^2/8mL^2 \gt 0$: <mark>갇힌 계는 에너지 0 불가</mark></li>
+<li>우물 안 $U=0$ → 역학적 에너지 = 운동 에너지</li>
+</ul>
+
+<figure>
+<svg viewBox="0 0 640 300">
+  <rect x="80" y="30" width="140" height="250" fill="#eee"/>
+  <rect x="420" y="30" width="140" height="250" fill="#eee"/>
+  <line x1="220" y1="30" x2="220" y2="280" stroke="#000" stroke-width="3"/>
+  <line x1="420" y1="30" x2="420" y2="280" stroke="#000" stroke-width="3"/>
+  <line x1="220" y1="280" x2="420" y2="280" stroke="#000" stroke-width="3"/>
+  <text x="150" y="160" font-size="15" text-anchor="middle" fill="#555">U = ∞</text>
+  <text x="490" y="160" font-size="15" text-anchor="middle" fill="#555">U = ∞</text>
+  <text x="220" y="298" font-size="14" text-anchor="middle">0</text>
+  <text x="420" y="298" font-size="14" text-anchor="middle">L</text>
+  <line x1="220" y1="263" x2="420" y2="263" stroke="#000" stroke-width="2"/>
+  <line x1="220" y1="226" x2="420" y2="226" stroke="#000" stroke-width="2"/>
+  <line x1="220" y1="164" x2="420" y2="164" stroke="#000" stroke-width="2"/>
+  <line x1="220" y1="77" x2="420" y2="77" stroke="#000" stroke-width="2"/>
+  <text x="575" y="268" font-size="14">E₁</text>
+  <text x="575" y="231" font-size="14">E₂ = 4E₁</text>
+  <text x="575" y="169" font-size="14">E₃ = 9E₁</text>
+  <text x="575" y="82" font-size="14">E₄ = 16E₁</text>
+  <line x1="420" y1="263" x2="570" y2="263" stroke="#bbb" stroke-dasharray="3 3"/>
+  <line x1="420" y1="226" x2="570" y2="226" stroke="#bbb" stroke-dasharray="3 3"/>
+  <line x1="420" y1="164" x2="570" y2="164" stroke="#bbb" stroke-dasharray="3 3"/>
+  <line x1="420" y1="77" x2="570" y2="77" stroke="#bbb" stroke-dasharray="3 3"/>
+  <line x1="280" y1="261" x2="280" y2="174" stroke="#000" stroke-width="2"/>
+  <polygon points="280,166 274,178 286,178" fill="#000"/>
+  <text x="272" y="215" font-size="14" text-anchor="end">흡수</text>
+  <line x1="360" y1="166" x2="360" y2="216" stroke="#000" stroke-width="2" stroke-dasharray="6 3"/>
+  <polygon points="360,224 354,212 366,212" fill="#000"/>
+  <text x="368" y="198" font-size="14">방출</text>
+</svg>
+<figcaption>무한 우물의 준위($\propto n^2$)와 양자 도약: 위로 흡수, 아래로 방출.</figcaption>
+</figure>
+
+<h3>양자 도약과 광자</h3>
+
+$$hf = \frac{hc}{\lambda} = \Delta E = E_\text{high} - E_\text{low}$$
+<ul class="sym">
+<li>$f,\ \lambda$: 흡수·방출되는 광자의 진동수 (Hz), 파장 (m)</li>
+<li>$c$: 빛의 속력 $3.00\times10^8$ m/s, $hc \approx 1240$ eV·nm</li>
+<li>$E_\text{high},\ E_\text{low}$: 도약 전후의 높은·낮은 준위 에너지 (J)</li>
+</ul>
+<ul>
+<li>양자 도약(quantum jump): 에너지가 한 준위에서 다른 준위로 한 번에 바뀜</li>
+<li><mark>위로 도약 = 광자 흡수, 아래로 도약 = 광자 방출</mark></li>
+<li>광자 에너지 = 준위 차와 정확히 같아야 함 → 스펙트럼은 띄엄띄엄한 선</li>
+<li>들뜬 전자는 바닥상태로 한 번에 또는 중간 준위를 거쳐 내려감. 경로는 확률로 결정</li>
+</ul>
+
+<h3>파동함수와 확률밀도</h3>
+
+$$\psi_n(x) = \sqrt{\frac{2}{L}}\,\sin\left(\frac{n\pi}{L}x\right),\qquad n=1,2,3,\dots$$
+<p class="cond">조건: <mark>$0\lt x\lt L$</mark>, 우물 밖에서 $\psi_n = 0$</p>
+<ul class="sym">
+<li>$\psi_n$: 양자수 $n$ 상태의 파동함수 (m<sup>−1/2</sup>)</li>
+</ul>
+
+$$p(x) = \psi_n^2(x)\,dx,\qquad P(x_1\le x\le x_2) = \int_{x_1}^{x_2}\psi_n^2\,dx = \left[\frac{x}{L} - \frac{1}{2n\pi}\sin\frac{2n\pi x}{L}\right]_{x_1}^{x_2}$$
+$$\int_{-\infty}^{\infty}\psi_n^2(x)\,dx = 1$$
+<ul class="sym">
+<li>$\psi_n^2$: <mark>확률밀도(probability density)</mark>, 단위 길이당 검출 확률 (m<sup>−1</sup>)</li>
+<li>$p(x)$: $x$ 근처 폭 $dx$에서의 검출 확률, $P$: $x_1\sim x_2$ 검출 확률 (무차원)</li>
+</ul>
+<ul>
+<li>$\psi$ 자체는 측정 불가. $\psi^2$이 큰 곳에서 잘 검출</li>
+<li>규격화 조건(normalization)으로 진폭 결정: <mark>$A=\sqrt{2/L}$, $n$과 무관</mark></li>
+<li>$\psi_n^2$: 봉우리 $n$개, 벽을 뺀 0점 $n-1$개. 벽·우물 밖에서 $\psi^2 = 0$</li>
+<li>$\psi_n^2$은 $x = L/2$에 대해 대칭 → $P(0\le x\le L/2) = 1/2$</li>
+<li><mark>대응 원리(correspondence principle)</mark>: <mark>$n$↑ → $\psi_n^2$이 고전 균일 분포 $1/L$에 접근</mark></li>
+</ul>
+
+<figure>
+<svg viewBox="0 0 640 320" id="iw-svg">
+  <line x1="120" y1="20" x2="120" y2="300" stroke="#000" stroke-width="3"/>
+  <line x1="520" y1="20" x2="520" y2="300" stroke="#000" stroke-width="3"/>
+  <line x1="120" y1="85" x2="520" y2="85" stroke="#bbb"/>
+  <line x1="120" y1="290" x2="520" y2="290" stroke="#bbb"/>
+  <line x1="120" y1="230" x2="520" y2="230" stroke="#555" stroke-dasharray="6 4"/>
+  <text x="530" y="235" font-size="14" fill="#555">고전 1/L</text>
+  <text x="100" y="90" font-size="16" text-anchor="end">ψₙ</text>
+  <text x="100" y="270" font-size="16" text-anchor="end">ψₙ²</text>
+  <text x="120" y="316" font-size="14" text-anchor="middle">0</text>
+  <text x="520" y="316" font-size="14" text-anchor="middle">L</text>
+  <path id="iw-psi" fill="none" stroke="#000" stroke-width="2"/>
+  <path id="iw-psi2" fill="none" stroke="#000" stroke-width="2.5"/>
+  <text id="iw-lab" x="320" y="18" font-size="15" text-anchor="middle">n = 1</text>
+</svg>
+<figcaption>무한 우물의 $\psi_n$(위)과 $\psi_n^2$(아래). 점선은 고전 확률밀도 $1/L$.</figcaption>
+<div class="controls">
+  <label>n <input type="range" id="iw-n" min="1" max="12" step="1" value="1"></label>
+  <span id="iw-out">봉우리 1개, 0점 0개</span>
+</div>
+</figure>
+<script>
+(() => {
+  const s = document.getElementById('iw-n');
+  const p1 = document.getElementById('iw-psi'), p2 = document.getElementById('iw-psi2');
+  const lab = document.getElementById('iw-lab'), out = document.getElementById('iw-out');
+  function draw() {
+    const n = +s.value;
+    let a = '', b = '';
+    for (let i = 0; i <= 400; i++) {
+      const u = i / 400, x = 120 + 400 * u;
+      const v = Math.sin(n * Math.PI * u);
+      a += (i ? 'L' : 'M') + x.toFixed(1) + ' ' + (85 - 55 * v).toFixed(1);
+      b += (i ? 'L' : 'M') + x.toFixed(1) + ' ' + (290 - 120 * v * v).toFixed(1);
+    }
+    p1.setAttribute('d', a); p2.setAttribute('d', b);
+    lab.textContent = 'n = ' + n;
+    out.textContent = '봉우리 ' + n + '개, 0점 ' + (n - 1) + '개';
+  }
+  s.addEventListener('input', draw); draw();
+})();
+</script>
+
+<h2>유한 퍼텐셜 우물</h2>
+
+<h3>슈뢰딩거 방정식과 파동함수</h3>
+
+$$-\frac{\hbar^2}{2m}\frac{d^2\psi}{dx^2} + U(x)\,\psi = E\,\psi$$
+<p class="cond">조건: <mark>안($0\le x\le L$) $U=0$, 밖 $U=U_0$</mark>, 운동은 $x$ 방향만</p>
+<ul class="sym">
+<li>$\psi(x)$: 파동함수, $U(x)$: 퍼텐셜 에너지 (J), $E$: 역학적 에너지 (J)</li>
+<li>$U_0$: 우물 깊이 (J), $L$: 우물 폭 (m), $m$: 전자 질량 (kg)</li>
+</ul>
+
+$$k = \frac{\sqrt{2mE}}{\hbar},\qquad \kappa = \frac{\sqrt{2m(U_0-E)}}{\hbar}$$
+<ul class="sym">
+<li>$k$: 우물 안 파수 (m<sup>−1</sup>), $\kappa$: 벽 속 감쇠 상수 (m<sup>−1</sup>)</li>
+</ul>
+<ul>
+<li>우물 안: $\psi'' = -k^2\psi$ → 사인·코사인 진동</li>
+<li>벽 속($E\lt U_0$): $\psi''=\kappa^2\psi$ → <mark>$\psi\propto e^{-\kappa|x|}$로 지수 감소</mark></li>
+<li>$x=0,\ L$에서 $\psi$, $d\psi/dx$ 연속 → 이를 만족하는 <mark>특정 $E$만 허용</mark></li>
+</ul>
+
+<h3>벽 속으로 스며드는 물질파</h3>
+<ul>
+<li>벽 속은 $K = E-U_0 \lt 0$인 고전 금지 영역이지만 $\psi^2\neq0$ → 벽 속에서도 검출 가능</li>
+<li>벽이 얇으면 장벽을 통과: <mark>터널링(tunneling)</mark></li>
+<li>$n$↑($E$↑) → $U_0-E$↓ → $\kappa$↓ → <mark>더 깊이 스며듦</mark></li>
+<li>같은 폭 무한 우물보다 <mark>모든 준위가 낮음</mark>: 실효 폭↑ → $\lambda$↑ → $p$↓ → $E$↓</li>
+<li>갇힌 상태 수는 유한. $U_0$↑ → 갇힌 상태 수↑</li>
+</ul>
+
+<h3>에너지 준위와 비양자화 영역</h3>
+
+$$Q_\text{min} = U_0 - E_n,\qquad K = Q - (U_0 - E_n)$$
+<p class="cond">조건: 상태 $n$의 전자가 에너지 $Q$를 흡수해 탈출</p>
+<ul class="sym">
+<li>$Q_\text{min}$: 상태 $n$에서 탈출에 필요한 최소 에너지 (J)</li>
+<li>$Q$: 흡수한 에너지 (J), $K$: 탈출한 전자의 운동 에너지 (J)</li>
+</ul>
+<ul>
+<li>$E\gt U_0$: 갇히지 않아 아무 에너지나 가능 → <mark>비양자화 영역(nonquantized region)</mark></li>
+<li>흡수 스펙트럼: 준위 사이 선 + <mark>$U_0-E_n$ 이상의 연속</mark></li>
+<li>방출 스펙트럼: 준위 사이 선 + 비양자화 영역에서 덫으로 떨어질 때의 연속</li>
+</ul>
+
+<table>
+<thead><tr><th>$n$</th><th>무한 우물 (eV)</th><th>유한 우물, $U_0 = 450$ eV (eV)</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>37.6</td><td>27</td></tr>
+<tr><td>2</td><td>150</td><td>106</td></tr>
+<tr><td>3</td><td>338</td><td>233</td></tr>
+<tr><td>4</td><td>602</td><td>393</td></tr>
+<tr><td>5</td><td>940</td><td>없음 (갇힌 상태 4개뿐)</td></tr>
+</tbody>
+</table>
+
+<figure>
+<svg viewBox="0 0 640 320" id="fw-svg">
+  <rect id="fw-bandL" x="60" y="20" width="480" height="0" fill="#eee"/>
+  <text x="300" y="40" font-size="14" text-anchor="middle" fill="#555">비양자화 영역</text>
+  <rect id="fw-wallL" x="60" y="0" width="160" height="0" fill="#f2f2f2"/>
+  <rect id="fw-wallR" x="380" y="0" width="160" height="0" fill="#f2f2f2"/>
+  <g id="fw-inf"></g>
+  <g id="fw-lev"></g>
+  <path id="fw-psi" fill="none" stroke="#000" stroke-width="2"/>
+  <polyline id="fw-pot" fill="none" stroke="#000" stroke-width="3"/>
+  <g id="fw-lab"></g>
+  <text x="220" y="312" font-size="14" text-anchor="middle">0</text>
+  <text x="380" y="312" font-size="14" text-anchor="middle">L</text>
+  <text x="140" y="190" font-size="14" text-anchor="middle" fill="#555">벽</text>
+  <text x="460" y="190" font-size="14" text-anchor="middle" fill="#555">벽</text>
+</svg>
+<figcaption>폭 100 pm 유한 우물의 준위(실선)·같은 폭 무한 우물 준위(회색 점선)·선택한 상태의 $\psi^2$.</figcaption>
+<div class="controls">
+  <label>U₀ <input type="range" id="fw-u" min="40" max="800" step="10" value="450"></label>
+  <label>n <input type="range" id="fw-n" min="1" max="4" step="1" value="1"></label>
+  <span id="fw-out"></span>
+</div>
+</figure>
+<script>
+(() => {
+  const NS = 'http://www.w3.org/2000/svg';
+  const E1 = 37.6, Lpm = 100, X0 = 220, X1 = 380, YB = 290, YT = 70;
+  const su = document.getElementById('fw-u'), sn = document.getElementById('fw-n');
+  const out = document.getElementById('fw-out');
+  const gLev = document.getElementById('fw-lev'), gLab = document.getElementById('fw-lab'), gInf = document.getElementById('fw-inf');
+  function el(tag, at, txt) { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); if (txt) e.textContent = txt; return e; }
+  function roots(z0) {
+    const r = [];
+    for (let j = 1; ; j++) {
+      const lo0 = (j - 1) * Math.PI / 2;
+      if (lo0 >= z0) break;
+      const f = z => (j % 2 ? z * Math.tan(z) : -z / Math.tan(z)) - Math.sqrt(Math.max(z0 * z0 - z * z, 0));
+      let lo = lo0 + 1e-9, hi = Math.min(j * Math.PI / 2 - 1e-9, z0);
+      for (let i = 0; i < 80; i++) { const m = (lo + hi) / 2; if (f(m) > 0) hi = m; else lo = m; }
+      r.push((lo + hi) / 2);
+    }
+    return r;
+  }
+  function draw() {
+    const U0 = +su.value;
+    const z0 = Math.PI / 2 * Math.sqrt(U0 / E1);
+    const zs = roots(z0), N = zs.length;
+    sn.max = N; if (+sn.value > N) sn.value = N;
+    const n = +sn.value;
+    const y = E => YB - (E / U0) * (YB - YT);
+    document.getElementById('fw-pot').setAttribute('points', '60,' + YT + ' 220,' + YT + ' 220,' + YB + ' 380,' + YB + ' 380,' + YT + ' 540,' + YT);
+    ['fw-wallL', 'fw-wallR'].forEach(id => { const r = document.getElementById(id); r.setAttribute('y', YT); r.setAttribute('height', YB - YT); });
+    ['fw-bandL'].forEach(id => { const r = document.getElementById(id); r.setAttribute('height', YT - 20); });
+    gLev.innerHTML = ''; gLab.innerHTML = ''; gInf.innerHTML = '';
+    for (let j = 1; j * j * E1 < U0; j++) {
+      const yy = y(j * j * E1);
+      gInf.appendChild(el('line', { x1: X0, x2: X1, y1: yy, y2: yy, stroke: '#999', 'stroke-dasharray': '5 4' }));
+    }
+    const labs = [{ y: YT, t: 'U₀ = ' + U0 + ' eV', b: false }];
+    const Es = zs.map(z => E1 * Math.pow(2 * z / Math.PI, 2));
+    Es.forEach((E, i) => {
+      const yy = y(E);
+      gLev.appendChild(el('line', { x1: X0 - 20, x2: X1 + 20, y1: yy, y2: yy, stroke: '#000', 'stroke-width': i + 1 === n ? 2.5 : 1.5 }));
+      labs.push({ y: yy, t: 'E' + '₁₂₃₄₅₆₇₈₉'[i] + ' = ' + Math.round(E) + ' eV', b: i + 1 === n });
+    });
+    labs.sort((a, b) => a.y - b.y);
+    let prev = -1e9;
+    labs.forEach(l => { const yy = Math.max(l.y, prev + 17); prev = yy; gLab.appendChild(el('text', { x: 548, y: yy + 5, 'font-size': 14, 'font-weight': l.b ? 700 : 400 }, l.t)); });
+    const z = zs[n - 1], ka = Math.sqrt(Math.max(z0 * z0 - z * z, 0));
+    const k = 2 * z / Lpm, kap = 2 * ka / Lpm;
+    const even = n % 2 === 1, edge = even ? Math.cos(z) : Math.sin(z);
+    const pts = [];
+    let mx = 0;
+    for (let i = 0; i <= 480; i++) {
+      const xpm = -100 + i * 300 / 480, xc = xpm - 50;
+      let v;
+      if (Math.abs(xc) <= 50) v = even ? Math.cos(k * xc) : Math.sin(k * xc);
+      else v = edge * Math.exp(-kap * (Math.abs(xc) - 50));
+      const p = v * v; pts.push(p); if (p > mx) mx = p;
+    }
+    const base = y(Es[n - 1]);
+    let d = '';
+    pts.forEach((p, i) => { d += (i ? 'L' : 'M') + (60 + i).toFixed(1) + ' ' + (base - 45 * p / mx).toFixed(1); });
+    document.getElementById('fw-psi').setAttribute('d', d);
+    out.textContent = '갇힌 상태 ' + N + '개';
+  }
+  su.addEventListener('input', draw); sn.addEventListener('input', draw); draw();
+})();
+</script>
+
+<h2>2차원·3차원 전자 덫</h2>
+
+<h3>나노결정, 양자점, 양자 울타리</h3>
+<ul>
+<li><mark>나노결정(nanocrystallite)</mark>: 아주 작은 결정이 전자 덫 역할</li>
+<li>결정 크기↓ → 준위 간격↑ → 문턱 에너지↑ → <mark>문턱 파장↓</mark></li>
+<li>문턱 파장보다 긴 빛은 흡수 안 됨 → 결정 크기에 따라 색이 다름</li>
+<li><mark>양자점(quantum dot)</mark>: 반도체 작은 영역을 절연층으로 둘러싼 덫. 전자 수 조절 가능 → '인공 원자'</li>
+<li>양자 울타리(quantum corral): 금속 표면 위 원자를 원형 배열한 덫. 안쪽 표면 전자의 정상파 무늬 관측</li>
+</ul>
+
+<h3>2차원 직사각형 울타리</h3>
+
+$$\psi_{n_x,n_y}(x,y) = \sqrt{\frac{2}{L_x}}\sin\left(\frac{n_x\pi}{L_x}x\right)\sqrt{\frac{2}{L_y}}\sin\left(\frac{n_y\pi}{L_y}y\right)$$
+$$E_{n_x,n_y} = \frac{\hbar^2\pi^2}{2m}\left[\left(\frac{n_x}{L_x}\right)^2 + \left(\frac{n_y}{L_y}\right)^2\right] = \frac{h^2}{8m}\left(\frac{n_x^2}{L_x^2}+\frac{n_y^2}{L_y^2}\right)$$
+<p class="cond">조건: <mark>$0\lt x\lt L_x$, $0\lt y\lt L_y$</mark> 안 $U=0$, 밖 $\psi=0$. $n_x, n_y = 1,2,3,\dots$ 각각</p>
+<ul class="sym">
+<li>$n_x,\ n_y$: $x$, $y$ 방향 양자수</li>
+<li>$L_x,\ L_y$: 우물의 $x$, $y$ 방향 폭 (m), $m$: 전자 질량 (kg)</li>
+</ul>
+<ul>
+<li>두 방향 독립 → <mark>$\psi$는 곱, $E$는 합</mark></li>
+<li>넓이 $dx\,dy$의 검출 확률 $\psi^2\,dx\,dy$ → 영역 검출 확률은 이중적분. 직사각형 영역이면 $x$ 적분 × $y$ 적분</li>
+<li>도약과 광자: $hf = hc/\lambda = \Delta E$ 그대로</li>
+</ul>
+
+<h3>축퇴</h3>
+
+$$E_{n_x,n_y} = \frac{h^2}{8mL^2}\left(n_x^2 + n_y^2\right)$$
+<p class="cond">조건: <mark>정사각형 울타리 $L_x = L_y = L$</mark></p>
+<ul>
+<li><mark>축퇴(degenerate) 상태</mark>: 파동함수는 다르지만 <mark>에너지가 같은 상태</mark> (예: $(1,2)$와 $(2,1)$)</li>
+<li>가장 낮은 다섯 준위($h^2/8mL^2$ 단위): $E_{1,1}=2$, $E_{1,2}=E_{2,1}=5$, $E_{2,2}=8$, $E_{1,3}=E_{3,1}=10$, $E_{2,3}=E_{3,2}=13$</li>
+<li>$L_x\neq L_y$ → $(n_x,n_y)$와 $(n_y,n_x)$의 축퇴가 풀림</li>
+</ul>
+
+<figure>
+<svg viewBox="0 0 640 300" id="dg-svg">
+  <text x="130" y="22" font-size="14" text-anchor="end" fill="#555">E (h²/8mLₓ²)</text>
+  <line x1="150" y1="30" x2="150" y2="285" stroke="#000"/>
+  <g id="dg-g"></g>
+  <rect id="dg-box" fill="none" stroke="#000" stroke-width="2"/>
+  <text id="dg-lx" font-size="14" text-anchor="middle">Lₓ</text>
+  <text id="dg-ly" font-size="14" text-anchor="start">L<tspan baseline-shift="sub" font-size="75%">y</tspan></text>
+</svg>
+<figcaption>직사각형 울타리의 가장 낮은 준위들: $L_y/L_x=1$이면 축퇴, 다르면 갈라짐.</figcaption>
+<div class="controls">
+  <label>L<sub>y</sub>/L<sub>x</sub> <input type="range" id="dg-r" min="0.5" max="2" step="0.05" value="1"></label>
+  <span id="dg-out"></span>
+</div>
+</figure>
+<script>
+(() => {
+  const NS = 'http://www.w3.org/2000/svg';
+  const s = document.getElementById('dg-r'), g = document.getElementById('dg-g'), out = document.getElementById('dg-out');
+  function el(tag, at, txt) { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); if (txt) e.textContent = txt; return e; }
+  function draw() {
+    const r = +s.value;
+    const st = [];
+    for (let a = 1; a <= 5; a++) for (let b = 1; b <= 5; b++) st.push({ a, b, e: a * a + b * b / (r * r) });
+    st.sort((p, q) => p.e - q.e);
+    const sel = st.slice(0, 8);
+    const groups = [];
+    sel.forEach(p => { const last = groups[groups.length - 1]; if (last && Math.abs(last.e - p.e) < 1e-6) last.s.push(p); else groups.push({ e: p.e, s: [p] }); });
+    const eMin = groups[0].e, eMax = groups[groups.length - 1].e;
+    const y = e => 270 - (e - eMin) / (eMax - eMin || 1) * 220;
+    g.innerHTML = '';
+    let prev = 1e9;
+    groups.forEach(G => {
+      const yy = y(G.e);
+      g.appendChild(el('line', { x1: 160, x2: 360, y1: yy, y2: yy, stroke: '#000', 'stroke-width': G.s.length > 1 ? 3 : 1.5 }));
+      const ly = Math.min(yy, prev - 18); prev = ly;
+      g.appendChild(el('text', { x: 140, y: ly + 5, 'font-size': 14, 'text-anchor': 'end' }, G.e.toFixed(2)));
+      const t = G.s.map(p => '(' + p.a + ',' + p.b + ')').join(' = ') + (G.s.length > 1 ? '  축퇴' : '');
+      g.appendChild(el('text', { x: 372, y: ly + 5, 'font-size': 14 }, t));
+    });
+    const w = 50, h = 50 * r, cx = 585, cy = 150;
+    const b = document.getElementById('dg-box');
+    b.setAttribute('x', cx - w / 2); b.setAttribute('y', cy - h / 2); b.setAttribute('width', w); b.setAttribute('height', h);
+    const lx = document.getElementById('dg-lx'); lx.setAttribute('x', cx); lx.setAttribute('y', cy + h / 2 + 18);
+    const ly = document.getElementById('dg-ly'); ly.setAttribute('x', cx + w / 2 + 4); ly.setAttribute('y', cy + 5);
+    out.textContent = 'Ly/Lx = ' + r.toFixed(2);
+  }
+  s.addEventListener('input', draw); draw();
+})();
+</script>
+
+<h3>3차원 상자</h3>
+
+$$E_{n_x,n_y,n_z} = \frac{h^2}{8m}\left(\frac{n_x^2}{L_x^2} + \frac{n_y^2}{L_y^2} + \frac{n_z^2}{L_z^2}\right)$$
+<p class="cond">조건: <mark>직육면체 상자 안 $U=0$, 밖 무한대</mark>. $n_x, n_y, n_z = 1,2,3,\dots$ 각각</p>
+<ul class="sym">
+<li>$n_x,\ n_y,\ n_z$: 각 방향 양자수, $L_x,\ L_y,\ L_z$: 각 방향 폭 (m)</li>
+</ul>
+<ul>
+<li>파동함수: 세 방향 사인 함수의 곱</li>
+<li>정육면체($L$)면 $E\propto n_x^2+n_y^2+n_z^2$ → 축퇴 (예: $(1,1,2),(1,2,1),(2,1,1)$)</li>
+</ul>
+
+<h2>수소 원자</h2>
+
+<h3>보어 모형</h3>
+
+$$L = n\hbar,\qquad 2\pi r = n\lambda,\qquad n = 1,2,3,\dots$$
+<p class="cond">조건: <mark>전자가 핵 주위 원 궤도</mark>, 쿨롱 힘이 구심력</p>
+<ul class="sym">
+<li>$L$: 궤도 각운동량 크기 (J·s), $r$: 궤도 반지름 (m), $\lambda$: 드브로이 파장 (m)</li>
+</ul>
+<ul>
+<li><mark>각운동량이 $\hbar$의 정수배로 양자화</mark> = 궤도 둘레에 드브로이 파장이 정수 개 (정상파)</li>
+<li>수소 원자 = 자연의 전자 덫 (양성자 고정, 쿨롱 퍼텐셜에 전자 갇힘)</li>
+</ul>
+
+$$r_n = n^2 a_B,\qquad a_B = \frac{\varepsilon_0 h^2}{\pi m e^2} \approx 52.9\ \text{pm}$$
+$$E_n = -\frac{me^4}{8\varepsilon_0^2h^2}\frac{1}{n^2} = -\frac{2.180\times10^{-18}\ \text{J}}{n^2} = -\frac{13.60\ \text{eV}}{n^2}$$
+<ul class="sym">
+<li>$r_n$: 양자수 $n$ 궤도 반지름 (m), $a_B$: <mark>보어 반지름(Bohr radius)</mark> (m), 0.529 Å</li>
+<li>$E_n$: 양자수 $n$ 상태의 에너지 (J 또는 eV)</li>
+<li>$m$: 전자 질량 (kg), $e$: 기본 전하 $1.60\times10^{-19}$ C, $\varepsilon_0$: 진공의 유전율 $8.85\times10^{-12}$ F/m</li>
+</ul>
+
+$$v_n = \frac{n\hbar}{mr_n} = \frac{\hbar}{ma_Bn},\quad p_n = mv_n,\quad K_n = \frac{e^2}{8\pi\varepsilon_0 r_n} = \frac{13.60\ \text{eV}}{n^2},\quad U_n = -2K_n,\quad E_n = -K_n$$
+$$T_n = \frac{2\pi r_n}{v_n},\qquad f_n = \frac{1}{T_n}$$
+<ul class="sym">
+<li>$v_n,\ p_n$: 속력 (m/s), 운동량 (kg·m/s)</li>
+<li>$K_n,\ U_n$: 운동 에너지, 퍼텐셜 에너지 (J)</li>
+<li>$T_n,\ f_n$: 공전 주기 (s), 공전 진동수 (Hz)</li>
+</ul>
+<ul>
+<li><mark>$r\propto n^2$, $E\propto -1/n^2$</mark>, $v\propto 1/n$</li>
+<li>$E_n\lt0$ → 전자가 묶여 있음</li>
+</ul>
+
+<h3>뤼드베리 에너지</h3>
+
+$$\text{Ry} = \frac{\hbar^2}{2ma_B^2} = \frac{e^2}{8\pi\varepsilon_0 a_B} = \frac{me^4}{8\varepsilon_0^2h^2} \approx 13.6\ \text{eV},\qquad E_n = -\frac{\text{Ry}}{n^2}$$
+<ul class="sym">
+<li>Ry: <mark>뤼드베리 에너지(Rydberg energy)</mark> (eV), 수소 바닥상태 에너지의 크기</li>
+</ul>
+<ul>
+<li>$a_B$: 쿨롱 퍼텐셜 속 전자의 길이 규모, Ry: 에너지 규모</li>
+</ul>
+
+<h3>빛의 흡수·방출과 스펙트럼 계열</h3>
+
+$$\frac{1}{\lambda} = R\left(\frac{1}{n_\text{low}^2} - \frac{1}{n_\text{high}^2}\right),\qquad R = \frac{me^4}{8\varepsilon_0^2h^3c} = \frac{\text{Ry}}{hc} = 1.097\,373\times10^7\ \text{m}^{-1}$$
+<p class="cond">조건: <mark>수소 원자의 두 양자화 상태 사이 도약</mark>, $n_\text{high}\gt n_\text{low}$</p>
+<ul class="sym">
+<li>$\lambda$: 흡수·방출되는 빛의 파장 (m)</li>
+<li>$R$: 뤼드베리 상수(Rydberg constant) (m<sup>−1</sup>)</li>
+<li>$n_\text{high},\ n_\text{low}$: 높은·낮은 준위의 양자수</li>
+</ul>
+
+<table>
+<thead><tr><th>계열</th><th>$n_\text{low}$</th><th>영역</th><th>최장 파장 ($n_\text{high}=n_\text{low}+1$)</th><th>계열 한계 ($n_\text{high}\to\infty$)</th></tr></thead>
+<tbody>
+<tr><td>라이먼(Lyman)</td><td>1</td><td>자외선</td><td>121.5 nm</td><td>91.1 nm</td></tr>
+<tr><td>발머(Balmer)</td><td>2</td><td>가시광선·근자외선</td><td>656.1 nm</td><td>364.5 nm</td></tr>
+<tr><td>파셴(Paschen)</td><td>3</td><td>적외선</td><td>1875 nm</td><td>820.1 nm</td></tr>
+</tbody>
+</table>
+
+<ul>
+<li><mark>계열(series)</mark>: 같은 $n_\text{low}$로 내려오는(또는 거기서 올라가는) 도약의 선 모음</li>
+<li><mark>최장 파장 = 바로 위 준위($n_\text{low}+1$)에서의 도약</mark></li>
+<li><mark>계열 한계(series limit)</mark>: 최단 파장, $1/\lambda = R/n_\text{low}^2$ ($E=0$에서 오는 도약)</li>
+<li>이온화: 상태 $n$에서 최소 $\text{Ry}/n^2$ 필요. 남는 에너지 = 자유 전자 운동 에너지</li>
+<li>$E\gt0$: 핵에 묶이지 않은 비양자화 영역</li>
+<li>기준값: 300 nm ↔ $10^{15}$ Hz ↔ 4.13 eV</li>
+</ul>
+
+<figure>
+<svg viewBox="0 0 640 320" id="hs-svg">
+  <rect x="150" y="10" width="300" height="20" fill="#eee"/>
+  <text x="300" y="25" font-size="14" text-anchor="middle" fill="#555">비양자화 (E &gt; 0)</text>
+  <text transform="translate(30,170) rotate(-90)" font-size="14" text-anchor="middle">에너지 (eV)</text>
+  <g id="hs-lev"></g>
+  <g id="hs-arr"></g>
+  <text id="hs-t1" x="470" y="150" font-size="15" font-weight="700"></text>
+  <text id="hs-t2" x="470" y="175" font-size="14"></text>
+  <text id="hs-t3" x="470" y="200" font-size="14"></text>
+  <text id="hs-t4" x="470" y="225" font-size="14"></text>
+</svg>
+<figcaption>수소 준위 $E_n=-13.6\ \text{eV}/n^2$와 방출 도약(굵은 화살표). 회색은 같은 계열의 다른 선, 흡수는 화살표 반대.</figcaption>
+<div class="controls">
+  <label>n<sub>low</sub> <input type="range" id="hs-lo" min="1" max="4" step="1" value="2"></label>
+  <label>n<sub>high</sub> <input type="range" id="hs-hi" min="2" max="8" step="1" value="3"></label>
+</div>
+</figure>
+<script>
+(() => {
+  const NS = 'http://www.w3.org/2000/svg';
+  const R = 1.097373e7, RY = 13.6;
+  const lo = document.getElementById('hs-lo'), hi = document.getElementById('hs-hi');
+  const gl = document.getElementById('hs-lev'), ga = document.getElementById('hs-arr');
+  function el(tag, at, txt) { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); if (txt) e.textContent = txt; return e; }
+  const y = n => 30 + (RY / (n * n)) / RY * 280;
+  const name = ['', '라이먼 계열', '발머 계열', '파셴 계열', '브래킷 계열'];
+  function arrow(x, y1, y2, w, c) {
+    ga.appendChild(el('line', { x1: x, x2: x, y1: y1, y2: y2 - 9, stroke: c, 'stroke-width': w }));
+    ga.appendChild(el('polygon', { points: (x - 5) + ',' + (y2 - 10) + ' ' + (x + 5) + ',' + (y2 - 10) + ' ' + x + ',' + y2, fill: c }));
+  }
+  function draw() {
+    let a = +lo.value; let b = +hi.value;
+    if (b <= a) { b = a + 1; hi.value = b; }
+    gl.innerHTML = ''; ga.innerHTML = '';
+    for (let n = 1; n <= 8; n++) gl.appendChild(el('line', { x1: 150, x2: 450, y1: y(n), y2: y(n), stroke: '#000', 'stroke-width': n === a || n === b ? 2 : 1 }));
+    gl.appendChild(el('line', { x1: 150, x2: 450, y1: 30, y2: 30, stroke: '#000', 'stroke-dasharray': '4 3' }));
+    [[1, '−13.6'], [2, '−3.40'], [3, '−1.51']].forEach(p => {
+      gl.appendChild(el('text', { x: 140, y: y(p[0]) + 5, 'font-size': 14, 'text-anchor': 'end' }, p[1]));
+      gl.appendChild(el('text', { x: 456, y: y(p[0]) + 5, 'font-size': 14 }, 'n = ' + p[0]));
+    });
+    gl.appendChild(el('text', { x: 140, y: 35, 'font-size': 14, 'text-anchor': 'end' }, '0'));
+    gl.appendChild(el('text', { x: 456, y: 35, 'font-size': 14 }, 'n = ∞'));
+    let x = 175;
+    for (let n = a + 1; n <= 8; n++, x += 32) {
+      if (n === b) arrow(x, y(n), y(a), 3.5, '#000'); else arrow(x, y(n), y(a), 1.2, '#aaa');
+    }
+    const lam = 1e9 / (R * (1 / (a * a) - 1 / (b * b)));
+    const dE = 1239.84 / lam;
+    const reg = lam < 380 ? '자외선' : (lam <= 750 ? '가시광선' : '적외선');
+    document.getElementById('hs-t1').textContent = name[a];
+    document.getElementById('hs-t2').textContent = 'n = ' + b + ' → ' + a;
+    document.getElementById('hs-t3').textContent = 'ΔE = ' + dE.toFixed(2) + ' eV';
+    document.getElementById('hs-t4').textContent = 'λ = ' + lam.toFixed(1) + ' nm (' + reg + ')';
+  }
+  lo.addEventListener('input', draw); hi.addEventListener('input', draw); draw();
+})();
+</script>
+
+<h3>슈뢰딩거 모형과 양자수</h3>
+
+$$U(r) = -\frac{e^2}{4\pi\varepsilon_0 r},\qquad E_n = -\frac{13.60\ \text{eV}}{n^2}$$
+<ul class="sym">
+<li>$U(r)$: 핵으로부터 거리 $r$에서 전자의 퍼텐셜 에너지 (J), $r$: 거리 (m)</li>
+</ul>
+<ul>
+<li>수소 원자 = 구대칭 3차원 유한 덫, 벽 깊이가 거리에 따라 연속 변화</li>
+<li><mark>에너지는 보어 모형과 같음</mark>. 전자는 궤도가 아니라 확률밀도로 퍼짐</li>
+<li>상태는 $(n,\ell,m_\ell)$ 한 조합으로 지정. 허용값 제한은 슈뢰딩거 방정식의 해에서 나옴</li>
+</ul>
+
+<table>
+<thead><tr><th>기호</th><th>이름</th><th>허용값</th><th>의미</th></tr></thead>
+<tbody>
+<tr><td>$n$</td><td>주양자수(principal)</td><td>$1,2,3,\dots$</td><td>에너지 $E_n$ 결정</td></tr>
+<tr><td>$\ell$</td><td>궤도 양자수(orbital)</td><td>$0,1,\dots,n-1$</td><td>각운동량 크기 결정</td></tr>
+<tr><td>$m_\ell$</td><td>궤도 자기 양자수(orbital magnetic)</td><td>$-\ell,\dots,0,\dots,+\ell$</td><td>각운동량 벡터의 공간 방향</td></tr>
+</tbody>
+</table>
+
+<ul>
+<li><mark>껍질(shell)</mark>: 같은 $n$의 상태 전체. <mark>버금껍질(subshell)</mark>: 같은 $n$, $\ell$의 상태</li>
+<li>수소 에너지는 $n$에만 의존 → <mark>한 껍질의 상태는 모두 같은 에너지</mark></li>
+<li>$n=2$: $(\ell,m_\ell) = (0,0),(1,+1),(1,0),(1,-1)$의 4상태. 한 껍질의 상태 수 $= n^2$</li>
+</ul>
+
+<table>
+<thead><tr><th></th><th>보어 모형</th><th>슈뢰딩거 모형</th></tr></thead>
+<tbody>
+<tr><td>에너지</td><td>$-13.60\ \text{eV}/n^2$</td><td>$-13.60\ \text{eV}/n^2$</td></tr>
+<tr><td>전자 위치</td><td>반지름 $n^2a_B$인 원 궤도</td><td>확률밀도로 퍼짐</td></tr>
+<tr><td>바닥상태 각운동량</td><td>$\hbar$ ($L=n\hbar$)</td><td>0 ($\ell=0$)</td></tr>
+<tr><td>실험</td><td>불일치</td><td>지지</td></tr>
+</tbody>
+</table>
+
+<h3>바닥상태 파동함수와 지름 확률밀도</h3>
+
+$$\psi(r) = \frac{1}{\sqrt{\pi}\,a^{3/2}}\,e^{-r/a}$$
+<p class="cond">조건: <mark>바닥상태 $n=1,\ \ell=0,\ m_\ell=0$</mark>, 각도와 무관</p>
+<ul class="sym">
+<li>$r$: 핵으로부터의 거리 (m), $a$: 보어 반지름 $a_B$ (m)</li>
+<li>$\psi^2$: 단위 부피당 검출 확률, 부피 확률밀도 (m<sup>−3</sup>)</li>
+</ul>
+
+$$dV = 4\pi r^2\,dr,\qquad P(r) = \frac{4}{a^3}\,r^2e^{-2r/a},\qquad \int_0^\infty P(r)\,dr = 1$$
+$$P_{r_1\sim r_2} = \int_{r_1}^{r_2}P(r)\,dr,\qquad P(r\le R) = 1 - e^{-2R/a}\left(1 + \frac{2R}{a} + \frac{2R^2}{a^2}\right)$$
+<p class="cond">조건: 수소 원자의 바닥상태. $P_{r_1\sim r_2}$ 식은 규격화된 어느 상태의 $P(r)$에도 사용</p>
+<ul class="sym">
+<li>$dV$: 반지름 $r\sim r+dr$ 구 껍질 부피 ($4\pi r^2$: 겉넓이, $dr$: 두께)</li>
+<li>$P(r)$: <mark>지름 확률밀도(radial probability density)</mark>, 반지름 방향 단위 길이당 검출 확률 (m<sup>−1</sup>)</li>
+<li>$r_1,\ r_2,\ R$: 반지름 구간의 끝 (m)</li>
+</ul>
+<ul>
+<li>$\psi^2 = P(r)/4\pi r^2$: 부피 확률밀도는 <mark>핵($r=0$)에서 최대</mark></li>
+<li>$P(r)$: $r^2$ 인자 때문에 핵에서 0, <mark>$r=a$(보어 반지름)에서 최대</mark>. 최댓값 $4/(ae^2)\approx 10\times10^{-3}$ pm<sup>−1</sup></li>
+</ul>
+
+<figure>
+<svg viewBox="0 0 640 310" id="pr-svg">
+  <path id="pr-fill" fill="#ddd" stroke="none"/>
+  <line x1="80" y1="270" x2="590" y2="270" stroke="#000"/>
+  <line x1="80" y1="30" x2="80" y2="270" stroke="#000"/>
+  <g id="pr-ax"></g>
+  <path id="pr-curve" fill="none" stroke="#000" stroke-width="2.5"/>
+  <line x1="185.8" y1="60" x2="185.8" y2="270" stroke="#555" stroke-dasharray="5 4"/>
+  <text x="192" y="58" font-size="14">r = a</text>
+  <line id="pr-R" y1="40" y2="270" stroke="#000" stroke-width="1.5"/>
+  <text x="85" y="24" font-size="14">P(r) (10⁻³ pm⁻¹)</text>
+  <text x="590" y="304" font-size="14" text-anchor="end">r (pm)</text>
+  <text id="pr-t" x="590" y="80" font-size="15" text-anchor="end"></text>
+</svg>
+<figcaption>수소 바닥상태의 $P(r)$. 색칠한 넓이 = 반지름 $R$ 안의 검출 확률.</figcaption>
+<div class="controls">
+  <label>R (pm) <input type="range" id="pr-r" min="0" max="250" step="1" value="53"></label>
+</div>
+</figure>
+<script>
+(() => {
+  const NS = 'http://www.w3.org/2000/svg';
+  const a = 52.9, X = r => 80 + r * 2, Y = p => 270 - p * 1e3 * 20;
+  const P = r => 4 / (a * a * a) * r * r * Math.exp(-2 * r / a);
+  const ax = document.getElementById('pr-ax');
+  function el(tag, at, txt) { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); if (txt) e.textContent = txt; return e; }
+  [0, 50, 100, 150, 200, 250].forEach(r => ax.appendChild(el('text', { x: X(r), y: 288, 'font-size': 14, 'text-anchor': 'middle' }, String(r))));
+  [4, 8, 12].forEach(v => { ax.appendChild(el('text', { x: 72, y: 270 - v * 20 + 5, 'font-size': 14, 'text-anchor': 'end' }, String(v))); ax.appendChild(el('line', { x1: 76, x2: 80, y1: 270 - v * 20, y2: 270 - v * 20, stroke: '#000' })); });
+  let d = '';
+  for (let i = 0; i <= 250; i++) d += (i ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(P(i)).toFixed(1);
+  document.getElementById('pr-curve').setAttribute('d', d);
+  const s = document.getElementById('pr-r');
+  function draw() {
+    const R = +s.value;
+    let f = 'M80 270';
+    for (let i = 0; i <= R; i += 0.5) f += 'L' + X(i).toFixed(1) + ' ' + Y(P(i)).toFixed(1);
+    f += 'L' + X(R).toFixed(1) + ' 270Z';
+    document.getElementById('pr-fill').setAttribute('d', f);
+    const l = document.getElementById('pr-R'); l.setAttribute('x1', X(R)); l.setAttribute('x2', X(R));
+    const x = 2 * R / a, pr = 1 - Math.exp(-x) * (1 + x + x * x / 2);
+    document.getElementById('pr-t').textContent = 'R = ' + R + ' pm,  P(r ≤ R) = ' + pr.toFixed(3);
+  }
+  s.addEventListener('input', draw); draw();
+})();
+</script>
+
+<h3>점그림</h3>
+<ul>
+<li><mark>점그림(dot plot)</mark>: 확률밀도를 점의 밀도로 표시. 점이 빽빽할수록 검출 확률 큼</li>
+<li>바닥상태: 부피 확률밀도 $\psi^2$의 점 밀도는 <mark>핵에서 최대, 거리에 따라 지수 감소</mark></li>
+<li>$n=2,\ \ell=0,\ m_\ell=0$: 핵 중심 구대칭. 점이 비는 구면($\psi^2=0$) 하나</li>
+<li>$n=2,\ \ell=1,\ m_\ell=0$: $z$축 위아래 두 덩어리</li>
+<li>$n=2,\ \ell=1,\ m_\ell=\pm1$: 확률밀도 같음, $z$축을 둘러싼 도넛 모양으로 $xy$ 평면 근처</li>
+<li>$\ell=1$ 상태 모두 $z$축에 대해 대칭</li>
+<li>$n=45,\ \ell=44$: $xy$ 평면 근처, $r=n^2a$ 부근 고리 → <mark>고전적 전자 궤도</mark>를 닮음 (대응 원리)</li>
+</ul>
+
+<figure>
+<svg viewBox="0 0 640 210" id="dp-svg">
+  <g id="dp-g"></g>
+</svg>
+<figcaption>수소 상태의 $\psi^2$ 점그림, $xz$ 단면(세로축 $z$, 가운데 점이 핵).</figcaption>
+</figure>
+<script>
+(() => {
+  const NS = 'http://www.w3.org/2000/svg';
+  const g = document.getElementById('dp-g');
+  function el(tag, at, txt) { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); if (txt) e.textContent = txt; return e; }
+  let seed = 12345;
+  const rnd = () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+  const panels = [
+    { cx: 85, R: 4, f: (x, z) => Math.exp(-2 * Math.hypot(x, z)), m: 1, t: 'n=1, ℓ=0' },
+    { cx: 245, R: 12, f: (x, z) => { const r = Math.hypot(x, z); return (2 - r) * (2 - r) * Math.exp(-r); }, m: 4, t: 'n=2, ℓ=0' },
+    { cx: 405, R: 12, f: (x, z) => z * z * Math.exp(-Math.hypot(x, z)), m: 0.55, t: 'n=2, ℓ=1, mℓ=0' },
+    { cx: 565, R: 12, f: (x, z) => x * x * Math.exp(-Math.hypot(x, z)), m: 0.55, t: 'n=2, ℓ=1, mℓ=±1' }
+  ];
+  panels.forEach(p => {
+    const cy = 95, half = 70;
+    g.appendChild(el('line', { x1: p.cx, x2: p.cx, y1: cy - half - 5, y2: cy + half, stroke: '#ccc' }));
+    g.appendChild(el('text', { x: p.cx + 5, y: cy - half + 6, 'font-size': 14, fill: '#555' }, 'z'));
+    let n = 0, tries = 0;
+    while (n < 900 && tries < 400000) {
+      tries++;
+      const x = (rnd() * 2 - 1) * p.R, z = (rnd() * 2 - 1) * p.R;
+      if (rnd() * p.m < p.f(x, z)) {
+        n++;
+        g.appendChild(el('circle', { cx: (p.cx + x / p.R * half).toFixed(1), cy: (cy - z / p.R * half).toFixed(1), r: 0.9, fill: '#333' }));
+      }
+    }
+    g.appendChild(el('circle', { cx: p.cx, cy: cy, r: 3, fill: '#000' }));
+    g.appendChild(el('text', { x: p.cx, y: 195, 'font-size': 14, 'text-anchor': 'middle' }, p.t));
+  });
+})();
+</script>
+
+</main>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>
+if (window.renderMathInElement) renderMathInElement(document.body, {
+  delimiters: [{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],
+  throwOnError: false
+});
+window.addEventListener('beforeprint', () => document.querySelectorAll('details').forEach(d => d.open = true));
+</script>
+</body>
+</html>

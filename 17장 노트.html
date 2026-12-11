@@ -1,0 +1,486 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>17장 발산 정리와 가우스 정리</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<style>
+:root { --ink:#1a1a1a; --sub:#5c5c5c; --line:#d6d6d6; --mark:#fff0a3; }
+* { box-sizing:border-box; }
+body { margin:0; background:#fff; color:var(--ink);
+  font-family:"Pretendard Variable",Pretendard,-apple-system,"Malgun Gothic",sans-serif;
+  font-size:17px; line-height:1.8; word-break:keep-all; overflow-wrap:anywhere; }
+main { max-width:720px; margin:0 auto; padding:64px 24px 120px; }
+h1 { font-size:2.8rem; line-height:1.3; margin:0 0 56px; letter-spacing:-.02em; }
+h2 { font-size:2.18rem; line-height:1.35; margin:104px 0 28px; padding-top:56px; border-top:1px solid var(--line); letter-spacing:-.01em; }
+h3 { font-size:1.68rem; line-height:1.4; margin:72px 0 16px; letter-spacing:-.01em; }
+h2 + h3 { margin-top:36px; }
+p { margin:0 0 16px; }
+ul,ol { margin:0 0 16px; padding-left:22px; }
+li { margin:4px 0; }
+strong { font-weight:700; }
+mark { background:linear-gradient(transparent 12%,var(--mark) 12% 92%,transparent 92%); color:inherit; padding:0 2px; }
+hr { border:0; border-top:1px solid var(--line); margin:40px 0; }
+.katex { font-size:1.07em; }
+.katex-display { margin:20px 0; overflow-x:auto; overflow-y:hidden; padding:2px 0; }
+.sym { margin:-4px 0 20px; color:var(--sub); font-size:.95rem; list-style:none; padding-left:0; }
+.cond { color:var(--sub); font-size:.95rem; }
+table { width:100%; border-collapse:collapse; margin:8px 0 24px; font-size:.95rem; }
+th,td { text-align:left; padding:9px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
+thead th { border-bottom:1.5px solid var(--ink); }
+figure { margin:28px 0 32px; }
+figure svg { display:block; width:100%; height:auto; max-height:420px; }
+figcaption { color:var(--sub); font-size:.9rem; text-align:center; margin-top:8px; }
+details { margin:12px 0 28px; border:1px solid var(--line); border-radius:6px; padding:12px 18px; }
+details > :last-child { margin-bottom:0; }
+summary { cursor:pointer; color:var(--sub); }
+details > summary + * { margin-top:12px; }
+.controls { display:flex; flex-wrap:wrap; gap:8px 20px; align-items:center; justify-content:center; font-size:.95rem; margin-top:10px; }
+input[type=range] { accent-color:#333; width:220px; max-width:60vw; }
+button { font:inherit; font-size:.92rem; background:none; border:0; border-bottom:1.5px solid var(--line); color:var(--sub); padding:2px 4px; cursor:pointer; }
+button[aria-pressed=true] { border-bottom-color:var(--ink); color:var(--ink); font-weight:600; }
+@media print {
+  body { font-size:11pt; line-height:1.7; }
+  main { max-width:none; padding:0; }
+  h2 { margin-top:48px; padding-top:28px; }
+  h3 { margin-top:36px; }
+  h2,h3 { break-after:avoid; }
+  figure,table,.katex-display,tr { break-inside:avoid; }
+  .controls, .screen-only { display:none; }
+  summary { list-style:none; }
+  * { -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+}
+</style>
+</head>
+<body>
+<main>
+<h1>17장 발산 정리와 가우스 정리</h1>
+
+<h2>플럭스와 발산</h2>
+
+<h3>플럭스(flux)</h3>
+
+$$\iint_S \mathbf F\cdot d\mathbf S=\iint_S \mathbf F\cdot\mathbf n\,dS$$
+
+<p class="cond">조건: 곡면 $S$의 <mark>향(단위법벡터 $\mathbf n$)이 정해져 있다</mark>.</p>
+<ul class="sym">
+<li>$\mathbf F=(F_1,F_2,F_3)$: 벡터장 (유체라면 속도, m/s)</li>
+<li>$\mathbf n$: $S$의 단위법벡터</li>
+<li>좌변: 단위 시간에 $S$를 $\mathbf n$ 쪽으로 통과하는 양 (유체라면 m³/s)</li>
+</ul>
+<ul>
+<li>$\mathbf n$ 쪽으로 지나감: 양, 반대로 지나감: 음</li>
+<li><mark>$\mathbf n$을 뒤집으면 플럭스 부호 반전</mark></li>
+</ul>
+
+<h3>발산(divergence)</h3>
+
+$$\operatorname{div}\mathbf F=\frac{\partial F_1}{\partial x}+\frac{\partial F_2}{\partial y}+\frac{\partial F_3}{\partial z}$$
+
+<ul class="sym">
+<li>$\operatorname{div}\mathbf F$: 그 점에서 <mark>단위 부피당 흘러나가는 비율</mark> (유체라면 1/s)</li>
+</ul>
+<ul>
+<li>$\operatorname{div}\mathbf F\gt 0$: 흘러나감 → 부피 늘어남</li>
+<li>$\operatorname{div}\mathbf F\lt 0$: 모여듦 → 부피 줄어듦</li>
+<li>$\operatorname{div}\mathbf F=0$: 부피 불변 → <mark>비압축장(incompressible field)</mark></li>
+<li>선형: $\operatorname{div}(a\mathbf F+b\mathbf G)=a\operatorname{div}\mathbf F+b\operatorname{div}\mathbf G$</li>
+</ul>
+
+<figure>
+<svg id="dvSvg" viewBox="0 0 640 300">
+<defs><marker id="dvHead" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#222"/></marker></defs>
+<g id="dvArrows"></g>
+<rect x="180" y="110" width="80" height="80" fill="none" stroke="#000" stroke-width="2" stroke-dasharray="6 4"/>
+<text id="dvT1" x="440" y="120" font-size="16">c = 0.6</text>
+<text id="dvT2" x="440" y="150" font-size="16">div F = 3c = 1.8</text>
+<text id="dvT3" x="440" y="180" font-size="16">점선 상자 밖으로 나감</text>
+</svg>
+<figcaption>$\mathbf F=c(x,y,z)+(-y,x,0)$의 $xy$ 단면: $c$의 부호가 상자 경계의 알짜 흐름을 정함.</figcaption>
+<div class="controls"><label>c <input type="range" id="dvC" min="-1" max="1" step="0.1" value="0.6"></label></div>
+</figure>
+<script>
+(() => {
+  const g = document.getElementById('dvArrows'), s = document.getElementById('dvC');
+  const t1 = document.getElementById('dvT1'), t2 = document.getElementById('dvT2'), t3 = document.getElementById('dvT3');
+  const NS = 'http://www.w3.org/2000/svg', cx = 220, cy = 150;
+  function draw() {
+    const c = parseFloat(s.value);
+    g.innerHTML = '';
+    for (let px = 60; px <= 380; px += 40) for (let py = 30; py <= 270; py += 40) {
+      const u = (px - cx) / 40, v = -(py - cy) / 40;
+      let fx = c * u - v, fy = c * v + u;
+      let L = Math.hypot(fx, fy);
+      if (L < 1e-9) { const d = document.createElementNS(NS, 'circle'); d.setAttribute('cx', px); d.setAttribute('cy', py); d.setAttribute('r', 2); d.setAttribute('fill', '#555'); g.appendChild(d); continue; }
+      const len = Math.min(30, 9 * L), ex = px + fx / L * len, ey = py - fy / L * len;
+      const a = document.createElementNS(NS, 'line');
+      a.setAttribute('x1', px); a.setAttribute('y1', py); a.setAttribute('x2', ex.toFixed(1)); a.setAttribute('y2', ey.toFixed(1));
+      a.setAttribute('stroke', '#777'); a.setAttribute('stroke-width', 1.5); a.setAttribute('marker-end', 'url(#dvHead)');
+      g.appendChild(a);
+    }
+    const d = 3 * c;
+    t1.textContent = 'c = ' + c.toFixed(1);
+    t2.textContent = 'div F = 3c = ' + d.toFixed(1).replace('-', '−');
+    t3.textContent = d > 1e-9 ? '점선 상자 밖으로 나감' : d < -1e-9 ? '점선 상자 안으로 모임' : '들어온 만큼 나감 (비압축)';
+  }
+  s.addEventListener('input', draw); draw();
+})();
+</script>
+
+<h2>발산 정리</h2>
+
+<h3>발산 정리(divergence theorem)</h3>
+
+$$\iint_{\partial R}\mathbf F\cdot d\mathbf S=\iiint_R \operatorname{div}\mathbf F\,dV$$
+
+<p class="cond">조건: $R$은 <mark>유계인 닫힌 영역</mark>, $\partial R$은 조각적으로 매끄러운 곡면, 향은 <mark>$R$의 바깥쪽</mark>, $\mathbf F$는 <mark>$R$ 전체에서 일급</mark>(성분의 편도함수가 모두 존재·연속).</p>
+<ul class="sym">
+<li>$R$, $\partial R$: 공간의 영역과 그 경계 곡면</li>
+<li>$\mathbf F$: 벡터장, $dV$: 부피 요소</li>
+</ul>
+<ul>
+<li><mark>경계 바깥 방향 플럭스 = 내부 발산의 삼중적분</mark></li>
+<li>$R$에서 $\operatorname{div}\mathbf F=0$ → $\partial R$ 플럭스 $0$</li>
+<li>영역을 조각으로 나누면 이웃 조각의 공유면은 법벡터가 반대 → 플럭스 상쇄, 바깥 경계만 남음</li>
+<li>$R$ 안에 $\mathbf F$가 정의되지 않는 점이 있으면 바로 적용 불가 → 구멍 파내기</li>
+</ul>
+
+<h3>부피 변화율</h3>
+
+$$\left.\frac{d}{dt}\operatorname{vol}(R_t)\right|_{t=0}=\iint_{\partial R}\mathbf F\cdot d\mathbf S$$
+
+<ul class="sym">
+<li>$R_t$: $R$의 모든 점이 속도 $\mathbf F$를 따라 시간 $t$ 동안 흘러간 영역</li>
+<li>$\operatorname{vol}$: 부피 (m³), $t$: 시간 (s)</li>
+</ul>
+<ul>
+<li><mark>경계의 플럭스 = 영역의 순간 부피 변화율</mark></li>
+<li>$\Delta t$ 동안 경계 조각 $dS$가 쓸고 가는 부피 $\approx(\mathbf F\cdot\mathbf n)\,dS\,\Delta t$</li>
+</ul>
+
+<figure>
+<svg viewBox="0 0 640 290">
+<defs><marker id="rtHead" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker></defs>
+<ellipse cx="300" cy="145" rx="185" ry="115" fill="none" stroke="#666" stroke-width="1.5" stroke-dasharray="7 5"/>
+<ellipse cx="300" cy="145" rx="150" ry="90" fill="none" stroke="#000" stroke-width="2.5"/>
+<g stroke="#000" stroke-width="2" marker-end="url(#rtHead)">
+<line x1="450" y1="145" x2="492" y2="145"/>
+<line x1="150" y1="145" x2="108" y2="145"/>
+<line x1="300" y1="55" x2="300" y2="14"/>
+<line x1="300" y1="235" x2="300" y2="276"/>
+<line x1="406" y1="209" x2="427" y2="243"/>
+<line x1="194" y1="209" x2="173" y2="243"/>
+<line x1="406" y1="81" x2="427" y2="47"/>
+<line x1="194" y1="81" x2="173" y2="47"/>
+</g>
+<text x="270" y="150" font-size="18">R</text>
+<text x="370" y="190" font-size="16">∂R</text>
+<text x="436" y="44" font-size="16" font-weight="bold">F</text>
+<text x="515" y="215" font-size="15">실선: R</text>
+<text x="515" y="240" font-size="15">점선: R<tspan baseline-shift="sub" font-size="75%">Δt</tspan></text>
+</svg>
+<figcaption>경계가 $\mathbf F$를 따라 움직여 늘어난 얇은 껍질의 부피 $\approx$ 플럭스 $\times\Delta t$.</figcaption>
+</figure>
+
+<h3>직육면체 경계</h3>
+
+<p class="cond">조건: $R=[x_0,x_1]\times[y_0,y_1]\times[z_0,z_1]$, 향은 바깥쪽.</p>
+
+<table>
+<thead><tr><th>면</th><th>위치</th><th>바깥 법벡터 $\mathbf n$</th><th>$\mathbf F\cdot\mathbf n$</th></tr></thead>
+<tbody>
+<tr><td>$S_1^-$, $S_1^+$</td><td>$x=x_0$, $x=x_1$</td><td>$-\mathbf i$, $+\mathbf i$</td><td>$-F_1$, $+F_1$</td></tr>
+<tr><td>$S_2^-$, $S_2^+$</td><td>$y=y_0$, $y=y_1$</td><td>$-\mathbf j$, $+\mathbf j$</td><td>$-F_2$, $+F_2$</td></tr>
+<tr><td>$S_3^-$, $S_3^+$</td><td>$z=z_0$, $z=z_1$</td><td>$-\mathbf k$, $+\mathbf k$</td><td>$-F_3$, $+F_3$</td></tr>
+</tbody>
+</table>
+
+$$\iint_{S_1^+\cup S_1^-}\mathbf F\cdot d\mathbf S=\iiint_R\frac{\partial F_1}{\partial x}dV,\quad \iint_{S_2^+\cup S_2^-}\mathbf F\cdot d\mathbf S=\iiint_R\frac{\partial F_2}{\partial y}dV,\quad \iint_{S_3^+\cup S_3^-}\mathbf F\cdot d\mathbf S=\iiint_R\frac{\partial F_3}{\partial z}dV$$
+
+<ul>
+<li><mark>마주 보는 두 면은 법벡터가 반대</mark></li>
+<li>마주 보는 면 한 쌍의 플럭스 = 해당 편도함수의 삼중적분, 세 쌍의 합 = 발산 정리</li>
+</ul>
+
+<h3>부피 공식</h3>
+
+$$\begin{aligned}\operatorname{vol}(R)&=\iint_{\partial R}x\,\mathbf i\cdot d\mathbf S=\iint_{\partial R}y\,\mathbf j\cdot d\mathbf S=\iint_{\partial R}z\,\mathbf k\cdot d\mathbf S\\&=\frac13\iint_{\partial R}(x\mathbf i+y\mathbf j+z\mathbf k)\cdot d\mathbf S\end{aligned}$$
+
+<p class="cond">조건: $R$과 $\partial R$의 조건·향은 발산 정리와 같다.</p>
+<ul class="sym">
+<li>$\operatorname{vol}(R)$: 영역 $R$의 부피</li>
+</ul>
+<ul>
+<li>$\operatorname{div}(x\mathbf i)=\operatorname{div}(y\mathbf j)=\operatorname{div}(z\mathbf k)=1$, $\operatorname{div}(x\mathbf i+y\mathbf j+z\mathbf k)=3$</li>
+<li><mark>발산이 1인 장의 경계 플럭스 = 부피</mark></li>
+<li>$\operatorname{div}\mathbf F=c$ (상수) → $\partial R$ 플럭스 $=c\cdot\operatorname{vol}(R)$</li>
+</ul>
+
+<h2>입체각 벡터장</h2>
+
+<h3>원점 중심 입체각 벡터장(solid angle vector field)</h3>
+
+$$\mathbf A=\frac{\mathbf r}{|\mathbf r|^3}=\frac{x\mathbf i+y\mathbf j+z\mathbf k}{(x^2+y^2+z^2)^{3/2}}=\frac1{r^3}(x,y,z)$$
+
+<p class="cond">조건: <mark>$\mathbf r\ne\mathbf 0$</mark>.</p>
+<ul class="sym">
+<li>$\mathbf r=(x,y,z)$: 원점에서 점까지의 위치벡터, $r=|\mathbf r|=\sqrt{x^2+y^2+z^2}$</li>
+</ul>
+<ul>
+<li>방향: 원점에서 바깥쪽, 크기: $|\mathbf A|=1/r^2$</li>
+<li><mark>$\operatorname{div}\mathbf A=0$</mark> ($\mathbf r\ne\mathbf 0$): 원점 밖 모든 점에서 비압축장</li>
+<li>편미분 계산: $\dfrac{\partial r}{\partial x}=\dfrac xr$, $\dfrac{\partial}{\partial x}\!\left(\dfrac x{r^3}\right)=\dfrac1{r^3}-\dfrac{3x^2}{r^5}$ ($y,z$도 같은 꼴)</li>
+<li>원점 중심 반지름 $\varepsilon$ 구면(바깥 향): $\mathbf n=\mathbf r/\varepsilon$, <mark>$\mathbf A\cdot\mathbf n=1/\varepsilon^2$ 일정</mark>, 넓이 $4\pi\varepsilon^2$ → 플럭스 $4\pi$ ($\varepsilon$와 무관)</li>
+</ul>
+
+<h3>원점 기준 닫힌 곡면 플럭스</h3>
+
+$$\iint_{\partial R}\mathbf A\cdot d\mathbf S=\begin{cases}4\pi&(\mathbf 0\in\operatorname{int}\partial R)\\0&(\mathbf 0\in\operatorname{ext}\partial R)\end{cases}$$
+
+<p class="cond">조건: $R$은 유계인 닫힌 영역, $\partial R$의 향은 바깥쪽, <mark>원점은 $\partial R$ 위에 없다</mark>.</p>
+<ul class="sym">
+<li>$\mathbf 0\in\operatorname{int}\partial R$: 원점이 $\partial R$의 안쪽, $\mathbf 0\in\operatorname{ext}\partial R$: 바깥쪽</li>
+</ul>
+<ul>
+<li><mark>원점을 둘러싸면 모양·크기와 무관하게 $4\pi$, 아니면 $0$</mark></li>
+<li>$4\pi$: 모든 방향을 덮는 온입체각 = 단위구의 겉넓이</li>
+<li>원점 밖: $\mathbf A$가 $R$ 전체에서 일급, $\operatorname{div}\mathbf A=0$ → 발산 정리로 $0$</li>
+<li>원점 안: 원점에서 정의되지 않아 발산 정리 직접 적용 불가 → 구멍 파내기로 작은 구면 플럭스 $4\pi$와 같음</li>
+</ul>
+
+<h3>구멍 파내기</h3>
+
+$$0=\iiint_{R-B}\operatorname{div}\mathbf F\,dV=\iint_{\partial R}\mathbf F\cdot d\mathbf S-\iint_{\partial B}\mathbf F\cdot d\mathbf S\quad\Longrightarrow\quad\iint_{\partial R}\mathbf F\cdot d\mathbf S=\iint_{\partial B}\mathbf F\cdot d\mathbf S$$
+
+<p class="cond">조건: $B$는 $R$ 내부에 들어가는 작은 공, $R-B$에서 <mark>$\mathbf F$가 일급이고 $\operatorname{div}\mathbf F=0$</mark>, $\partial R$과 $\partial B$는 각각 $R$, $B$의 바깥 향.</p>
+<ul class="sym">
+<li>$B=\{(x,y,z):x^2+y^2+z^2\lt\varepsilon^2\}$: $\mathbf F$가 정의되지 않는 점(원점) 중심의 작은 공, $\partial B$: 그 구면</li>
+</ul>
+<ul>
+<li><mark>$R-B$의 바깥 방향: $\partial R$에서는 밖, $\partial B$에서는 구멍 쪽</mark> → $\partial B$ 항 부호 $-$</li>
+<li>복잡한 곡면 플럭스 → 작은 구면 플럭스로 교체</li>
+<li>정의되지 않는 점이 여러 개면 점마다 서로·경계와 겹치지 않는 작은 공을 파내고 합산</li>
+</ul>
+
+<figure>
+<svg viewBox="0 0 640 300">
+<defs><marker id="exHead" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker></defs>
+<ellipse cx="300" cy="150" rx="190" ry="110" fill="none" stroke="#000" stroke-width="2.5"/>
+<circle cx="240" cy="150" r="45" fill="none" stroke="#000" stroke-width="2" stroke-dasharray="6 4"/>
+<circle cx="240" cy="150" r="4" fill="#000"/>
+<g stroke="#000" stroke-width="2" marker-end="url(#exHead)">
+<line x1="490" y1="150" x2="532" y2="150"/>
+<line x1="110" y1="150" x2="68" y2="150"/>
+<line x1="300" y1="40" x2="300" y2="8"/>
+<line x1="195" y1="150" x2="216" y2="150"/>
+<line x1="285" y1="150" x2="264" y2="150"/>
+<line x1="240" y1="105" x2="240" y2="126"/>
+<line x1="240" y1="195" x2="240" y2="174"/>
+</g>
+<text x="245" y="144" font-size="14">0</text>
+<text x="282" y="108" font-size="16">∂B</text>
+<text x="350" y="160" font-size="18">R − B</text>
+<text x="465" y="62" font-size="16">∂R</text>
+</svg>
+<figcaption>$R-B$의 바깥 방향: $\partial R$에서는 밖, 안쪽 구면 $\partial B$에서는 구멍(원점) 쪽.</figcaption>
+</figure>
+
+<h3>중심이 $P$인 입체각 벡터장</h3>
+
+$$\mathbf A_P(X)=\frac{X-P}{|X-P|^3}$$
+
+<p class="cond">조건: <mark>$X\ne P$</mark>.</p>
+<ul class="sym">
+<li>$P$: 벡터장의 중심, $X$: 값을 재는 점</li>
+</ul>
+<ul>
+<li>원점 중심 $\mathbf A$를 $P$로 평행이동한 장, $\mathbf A=\mathbf A_{\mathbf 0}$</li>
+<li><mark>$\operatorname{div}\mathbf A_P=0$</mark> ($X\ne P$)</li>
+</ul>
+
+$$\iint_S\mathbf A_P\cdot d\mathbf S=\begin{cases}4\pi&(P\in\operatorname{int}S)\\0&(P\in\operatorname{ext}S)\end{cases}$$
+
+<p class="cond">조건: $S$는 조각적으로 매끄러운 닫힌 곡면, 향은 바깥쪽, <mark>$P\notin S$</mark>.</p>
+<ul class="sym">
+<li>$S$: 닫힌 곡면(closed surface), 구면처럼 가장자리 없이 안과 밖을 나누는 곡면</li>
+<li>$\operatorname{int}S$, $\operatorname{ext}S$: $S$의 안쪽과 바깥쪽</li>
+</ul>
+<ul>
+<li><mark>플럭스는 $P$가 $S$ 안에 있는지만으로 결정</mark></li>
+</ul>
+
+<h2>입체각</h2>
+
+<h3>입체각(solid angle)과 플럭스</h3>
+
+$$\iint_S\mathbf A_P\cdot d\mathbf S=\Omega$$
+
+<p class="cond">조건: <mark>$P\notin S$</mark>. $S$는 닫히지 않은 곡면이어도 된다.</p>
+<ul class="sym">
+<li>$\Omega$: 점 $P$에서 본 $S$의 부호 있는 입체각 (sr). $S$를 <mark>$P$ 중심 단위구면에 방사형으로 비춘 그림자의 넓이</mark></li>
+</ul>
+<ul>
+<li>평면각 = 단위원의 호 길이 ↔ 입체각 = 단위구면의 넓이</li>
+<li>모든 방향: $4\pi$, 반쪽(반구): $2\pi$</li>
+<li>부호: $(X-P)\cdot\mathbf n\gt 0$ ($\mathbf n$이 $P$에서 멀어지는 쪽)이면 양, $\mathbf n$이 $P$ 쪽이면 음</li>
+<li><mark>같은 방향들을 같은 부호로 덮는 곡면은 모양·거리와 무관하게 같은 $\Omega$</mark> (구면 조각이든 원뿔면이든)</li>
+<li>$\mathbf n$ 반전 → $\Omega$ 부호 반전</li>
+<li>$P$에서 나간 반직선으로 이루어진 면(뿔의 옆면): $\mathbf A_P$가 면에 접함 → 플럭스 $0$</li>
+<li>$P$ 중심 반지름 $\varepsilon$ 구면 위 조각: $|\mathbf A_P|=1/\varepsilon^2$, 넓이 $\Omega\varepsilon^2$</li>
+<li>닫힌 곡면: $P$가 안이면 모든 방향을 덮어 $4\pi$, 밖이면 들어가는 면($-$)과 나오는 면($+$)의 그림자가 겹쳐 상쇄 → $0$</li>
+</ul>
+
+<figure>
+<svg viewBox="0 0 640 320">
+<defs><clipPath id="saClip"><rect x="0" y="0" width="640" height="282"/></clipPath></defs>
+<g id="saRays" clip-path="url(#saClip)"></g>
+<circle cx="420" cy="145" r="100" fill="none" stroke="#000" stroke-width="2.5"/>
+<text x="500" y="38" font-size="16">S</text>
+<circle id="saUnit" cx="130" cy="145" r="28" fill="none" stroke="#777" stroke-width="1.5" stroke-dasharray="4 3"/>
+<g id="saMarks"></g>
+<circle id="saP" cx="130" cy="145" r="5" fill="#000"/>
+<text id="saPl" x="120" y="128" font-size="16" font-weight="bold">P</text>
+<line x1="0" y1="283" x2="640" y2="283" stroke="#ccc"/>
+<text id="saT" x="320" y="308" font-size="16" text-anchor="middle">P가 밖: +와 −가 상쇄 → 0</text>
+</svg>
+<figcaption>단면. 실선 원은 닫힌 곡면 $S$, 점선은 $P$ 중심 단위구면. 검은 점: 반직선이 나감(+), 흰 점: 들어감(−).</figcaption>
+<div class="controls"><label>P의 위치 <input type="range" id="saX" min="40" max="600" step="5" value="130"></label></div>
+</figure>
+<script>
+(() => {
+  const NS = 'http://www.w3.org/2000/svg', C = [420, 145], R = 100, py = 145;
+  const rays = document.getElementById('saRays'), marks = document.getElementById('saMarks');
+  const P = document.getElementById('saP'), Pl = document.getElementById('saPl'), U = document.getElementById('saUnit');
+  const T = document.getElementById('saT'), s = document.getElementById('saX');
+  function el(tag, at) { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); return e; }
+  function draw() {
+    const px = parseFloat(s.value);
+    rays.innerHTML = ''; marks.innerHTML = '';
+    P.setAttribute('cx', px); U.setAttribute('cx', px);
+    Pl.setAttribute('x', px - 10);
+    const dist = Math.abs(px - C[0]);
+    if (Math.abs(dist - R) < 4) { T.textContent = 'P가 S 위: 정의되지 않음'; return; }
+    for (let k = 0; k < 24; k++) {
+      const th = k * Math.PI / 12, dx = Math.cos(th), dy = Math.sin(th);
+      rays.appendChild(el('line', { x1: px, y1: py, x2: px + 800 * dx, y2: py + 800 * dy, stroke: '#bbb', 'stroke-width': 1.2 }));
+      const fx = px - C[0], fy = py - C[1];
+      const b = fx * dx + fy * dy, c = fx * fx + fy * fy - R * R, D = b * b - c;
+      if (D <= 0) continue;
+      for (const t of [-b - Math.sqrt(D), -b + Math.sqrt(D)]) {
+        if (t <= 0) continue;
+        const X = px + t * dx, Y = py + t * dy;
+        const out = dx * (X - C[0]) + dy * (Y - C[1]) > 0;
+        marks.appendChild(el('circle', { cx: X.toFixed(1), cy: Y.toFixed(1), r: 6, fill: out ? '#000' : '#fff', stroke: '#000', 'stroke-width': 1.8 }));
+      }
+    }
+    T.textContent = dist < R ? 'P가 안: 모든 반직선이 한 번씩 나감(+) → 4π' : 'P가 밖: +와 −가 상쇄 → 0';
+  }
+  s.addEventListener('input', draw); draw();
+})();
+</script>
+
+<h2>가우스 정리</h2>
+
+<h3>점전하의 전기장</h3>
+
+$$\mathbf E_i(X)=\frac{q_i}{4\pi}\mathbf A_{P_i}(X)\quad(i=1,\dots,n),\qquad \mathbf E=\mathbf E_1+\cdots+\mathbf E_n$$
+
+<p class="cond">조건: $X\ne P_i$, <mark>유전율 $\varepsilon_0=1$인 단위계</mark> (SI에서는 $4\pi$ 자리에 $4\pi\varepsilon_0$).</p>
+<ul class="sym">
+<li>$P_1,\dots,P_n$: 서로 다른 전하의 위치, $q_i$: 점 $P_i$의 전하 (C)</li>
+<li>$\mathbf E_i$: $q_i$ 하나의 전기장, $\mathbf E$: 전체 전기장 (N/C)</li>
+<li>$X$: 전기장을 재는 점</li>
+</ul>
+<ul>
+<li>$q_i\gt 0$: $\mathbf E_i$는 $P_i$에서 밀어내는 방향(척력), $q_i\lt 0$: 끌어당기는 방향(인력). 양의 시험 전하가 받는 힘의 방향</li>
+<li>크기 $|\mathbf E_i|=\dfrac{|q_i|}{4\pi|X-P_i|^2}$: 거리 제곱에 반비례 (쿨롱 법칙)</li>
+<li><mark>$\operatorname{div}\mathbf E=0$</mark> ($\mathbb R^3-\{P_1,\dots,P_n\}$에서): 발산이 선형이고 각 $\mathbf E_i$가 비압축장</li>
+</ul>
+
+<h3>가우스 정리(Gauss' theorem)</h3>
+
+$$Q=\iint_S\mathbf E\cdot d\mathbf S\qquad\left(\text{SI: }\iint_S\mathbf E\cdot d\mathbf S=\frac{Q}{\varepsilon_0}\right)$$
+
+<p class="cond">조건: $S\subset\mathbb R^3-\{P_1,\dots,P_n\}$인 닫힌 곡면(<mark>전하가 곡면 위에 없음</mark>), 향은 바깥쪽, $\varepsilon_0=1$.</p>
+<ul class="sym">
+<li>$Q$: <strong>$S$ 안쪽</strong>에 있는 전하의 총합 (C)</li>
+<li>$\mathbf E$: <strong>모든</strong> 전하(안·밖)가 만드는 전체 전기장 (N/C)</li>
+<li>$\varepsilon_0$: 진공의 유전율 (C²/(N·m²))</li>
+</ul>
+<ul>
+<li><mark>닫힌 곡면의 전기장 플럭스 = 내부 총전하</mark></li>
+<li>전하 하나의 플럭스: 안이면 $\dfrac{q_i}{4\pi}\cdot4\pi=q_i$, 밖이면 $0$</li>
+<li>바깥 전하: 곡면 위 $\mathbf E$ 값은 바꾸지만 총 플럭스 기여는 $0$</li>
+</ul>
+
+$$Q=\iint_S\mathbf E\cdot d\mathbf S=\iint_S\mathbf E\cdot\mathbf n\,dS\ne\iiint_{\operatorname{int}S}\operatorname{div}\mathbf E\,dV$$
+
+<ul>
+<li>안쪽에 전하가 있으면 $\mathbf E$가 전하 위치에서 정의되지 않아 <mark>$\operatorname{int}S$ 전체에 발산 정리 적용 불가</mark>: 우변은 $0$, $Q$는 $0$이 아닐 수 있음</li>
+</ul>
+
+$$\iint_S\mathbf E\cdot d\mathbf S=\sum_{i=1}^m\iint_{S_i}\mathbf E\cdot d\mathbf S,\qquad \iint_{S_i}\mathbf E\cdot d\mathbf S=\sum_{j=1}^n\frac{q_j}{4\pi}\iint_{S_i}\mathbf A_{P_j}\cdot d\mathbf S=q_i$$
+
+<p class="cond">조건: $P_1,\dots,P_m$은 $S$ 안쪽, $P_{m+1},\dots,P_n$은 바깥쪽. $B_i=\{X:|X-P_i|\lt r_i\}$는 서로·$S$와 겹치지 않는 작은 공, $S_i=\partial B_i$ (바깥 향).</p>
+<ul>
+<li>$\operatorname{int}S$에서 $B_1,\dots,B_m$을 뺀 영역은 전하가 없어 $\operatorname{div}\mathbf E=0$ → 구멍 파내기</li>
+<li>$S_i$ 안의 전하는 $P_i$ 하나뿐 → $\mathbf A_{P_j}$의 $S_i$ 플럭스는 $j=i$일 때만 $4\pi$</li>
+</ul>
+
+<figure>
+<svg viewBox="0 0 640 300">
+<line x1="20" y1="150" x2="620" y2="150" stroke="#bbb" stroke-width="1"/>
+<circle id="gsS" cx="140" cy="150" r="100" fill="none" stroke="#000" stroke-width="2.5"/>
+<g id="gsQ"></g>
+<text id="gsT1" x="625" y="40" font-size="16" text-anchor="end">안쪽 전하: 2, −5</text>
+<text id="gsT2" x="625" y="66" font-size="16" text-anchor="end">∬ E·dS = Q = −3</text>
+</svg>
+<figcaption>원점 중심 구면 $S$와 $x$축 위 전하 $2,-5,3$ (위치 $0,1,4$): 검은 점(안쪽)만 $Q$에 들어감.</figcaption>
+<div class="controls"><label>$S$의 반지름 <input type="range" id="gsR" min="0.3" max="5" step="0.1" value="2"></label></div>
+</figure>
+<script>
+(() => {
+  const NS = 'http://www.w3.org/2000/svg', ox = 140, oy = 150, sc = 50;
+  const qs = [[0, 2], [1, -5], [4, 3]];
+  const S = document.getElementById('gsS'), G = document.getElementById('gsQ');
+  const T1 = document.getElementById('gsT1'), T2 = document.getElementById('gsT2'), r = document.getElementById('gsR');
+  const fmt = v => String(v).replace('-', '−');
+  function draw() {
+    const R = parseFloat(r.value);
+    S.setAttribute('r', R * sc);
+    G.innerHTML = '';
+    const onS = qs.some(([x]) => Math.abs(x - R) < 0.05);
+    const ins = qs.filter(([x]) => x < R - 0.05);
+    for (const [x, q] of qs) {
+      const inside = x < R - 0.05;
+      const c = document.createElementNS(NS, 'circle');
+      c.setAttribute('cx', ox + x * sc); c.setAttribute('cy', oy); c.setAttribute('r', 7);
+      c.setAttribute('fill', inside ? '#000' : '#fff'); c.setAttribute('stroke', '#000'); c.setAttribute('stroke-width', 2);
+      G.appendChild(c);
+      const t = document.createElementNS(NS, 'text');
+      t.setAttribute('x', ox + x * sc); t.setAttribute('y', oy + 30); t.setAttribute('font-size', 15); t.setAttribute('text-anchor', 'middle');
+      t.textContent = (q > 0 ? '+' : '') + fmt(q);
+      G.appendChild(t);
+    }
+    if (onS) { T1.textContent = '전하가 S 위'; T2.textContent = '가우스 정리 적용 불가'; return; }
+    T1.textContent = '안쪽 전하: ' + (ins.length ? ins.map(([, q]) => fmt(q)).join(', ') : '없음');
+    T2.textContent = '∬ E·dS = Q = ' + fmt(ins.reduce((a, [, q]) => a + q, 0));
+  }
+  r.addEventListener('input', draw); draw();
+})();
+</script>
+
+</main>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>
+if (window.renderMathInElement) renderMathInElement(document.body, {
+  delimiters: [{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],
+  throwOnError: false
+});
+window.addEventListener('beforeprint', () => document.querySelectorAll('details').forEach(d => d.open = true));
+</script>
+</body>
+</html>

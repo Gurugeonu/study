@@ -309,7 +309,9 @@
       return;
     }
     const pathname = decodeURIComponent(w.location.pathname);
-    const rel = pathname.startsWith(BASE_PATH) ? pathname.slice(BASE_PATH.length) : null;
+    let rel = pathname.startsWith(BASE_PATH) ? pathname.slice(BASE_PATH.length) : null;
+    // Cloudflare Pages는 foo.html을 /foo로 리다이렉트하므로 확장자를 복원
+    if (rel && !byPath.has(rel) && byPath.has(`${rel}.html`)) rel = `${rel}.html`;
     v.loaded = rel;
 
     // 문서 안의 링크로 다른 문서로 이동한 경우 주소와 헤더를 맞춰줌

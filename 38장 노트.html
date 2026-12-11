@@ -1,0 +1,769 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>38장 광자와 물질파</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<style>
+:root { --ink:#1a1a1a; --sub:#5c5c5c; --line:#d6d6d6; --mark:#fff0a3; }
+* { box-sizing:border-box; }
+body { margin:0; background:#fff; color:var(--ink);
+  font-family:"Pretendard Variable",Pretendard,-apple-system,"Malgun Gothic",sans-serif;
+  font-size:17px; line-height:1.8; word-break:keep-all; overflow-wrap:anywhere; }
+main { max-width:720px; margin:0 auto; padding:64px 24px 120px; }
+h1 { font-size:2.8rem; line-height:1.3; margin:0 0 56px; letter-spacing:-.02em; }
+h2 { font-size:2.18rem; line-height:1.35; margin:104px 0 28px; padding-top:56px; border-top:1px solid var(--line); letter-spacing:-.01em; }
+h3 { font-size:1.68rem; line-height:1.4; margin:72px 0 16px; letter-spacing:-.01em; }
+h2 + h3 { margin-top:36px; }
+p { margin:0 0 16px; }
+ul,ol { margin:0 0 16px; padding-left:22px; }
+li { margin:4px 0; }
+strong { font-weight:700; }
+mark { background:linear-gradient(transparent 12%,var(--mark) 12% 92%,transparent 92%); color:inherit; padding:0 2px; }
+hr { border:0; border-top:1px solid var(--line); margin:40px 0; }
+.katex { font-size:1.07em; }
+.katex-display { margin:20px 0; overflow-x:auto; overflow-y:hidden; padding:2px 0; }
+.sym { margin:-4px 0 20px; color:var(--sub); font-size:.95rem; list-style:none; padding-left:0; }
+.cond { color:var(--sub); font-size:.95rem; }
+table { width:100%; border-collapse:collapse; margin:8px 0 24px; font-size:.95rem; }
+th,td { text-align:left; padding:9px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
+thead th { border-bottom:1.5px solid var(--ink); }
+figure { margin:28px 0 32px; }
+figure svg { display:block; width:100%; height:auto; max-height:420px; }
+figcaption { color:var(--sub); font-size:.9rem; text-align:center; margin-top:8px; }
+details { margin:12px 0 28px; border:1px solid var(--line); border-radius:6px; padding:12px 18px; }
+details > :last-child { margin-bottom:0; }
+summary { cursor:pointer; color:var(--sub); }
+details > summary + * { margin-top:12px; }
+.controls { display:flex; flex-wrap:wrap; gap:8px 20px; align-items:center; justify-content:center; font-size:.95rem; margin-top:10px; }
+input[type=range] { accent-color:#333; width:220px; max-width:60vw; }
+button { font:inherit; font-size:.92rem; background:none; border:0; border-bottom:1.5px solid var(--line); color:var(--sub); padding:2px 4px; cursor:pointer; }
+button[aria-pressed=true] { border-bottom-color:var(--ink); color:var(--ink); font-weight:600; }
+@media print {
+  body { font-size:11pt; line-height:1.7; }
+  main { max-width:none; padding:0; }
+  h2 { margin-top:48px; padding-top:28px; }
+  h3 { margin-top:36px; }
+  h2,h3 { break-after:avoid; }
+  figure,table,.katex-display,tr { break-inside:avoid; }
+  .controls, .screen-only { display:none; }
+  summary { list-style:none; }
+  * { -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+}
+</style>
+</head>
+<body>
+<main>
+<h1>38장 광자와 물질파</h1>
+
+<h2>자주 쓰는 상수</h2>
+<ul class="sym">
+<li>$h = 6.63\times10^{-34}\ \text{J·s} = 4.14\times10^{-15}\ \text{eV·s}$: 플랑크 상수(Planck constant)</li>
+<li>$\hbar = h/2\pi = 1.055\times10^{-34}\ \text{J·s}$: 환산 플랑크 상수</li>
+<li>$hc = 1240\ \text{eV·nm}$, $\hbar c = 197\ \text{eV·nm}$</li>
+<li>$m_ec^2 = 0.511\ \text{MeV} = 511\ \text{keV}$, $m_e = 9.11\times10^{-31}\ \text{kg}$</li>
+<li>$e = 1.60\times10^{-19}\ \text{C}$, $1\ \text{eV} = 1.60\times10^{-19}\ \text{J}$</li>
+<li>$k = 1.38\times10^{-23}\ \text{J/K} = 8.62\times10^{-5}\ \text{eV/K}$: 볼츠만 상수</li>
+<li>$\sigma = 5.67\times10^{-8}\ \text{W/(m}^2\text{·K}^4)$: 슈테판–볼츠만 상수</li>
+<li>$h/m_ec = 2.43\ \text{pm}$: 전자의 콤프턴 파장</li>
+<li>$e^2/\hbar c \approx 1/137$ (cgs): 미세 구조 상수</li>
+</ul>
+
+<h2>광자</h2>
+
+<h3>광자의 에너지와 운동량</h3>
+$$ E = hf = \frac{hc}{\lambda} $$
+<ul class="sym">
+<li>$E$: 광자(photon) 하나의 에너지 (J 또는 eV)</li>
+<li>$f$: 진동수 (Hz), $\lambda$: 파장 (m)</li>
+</ul>
+
+$$ p = \frac{hf}{c} = \frac{h}{\lambda} = \frac{E}{c} $$
+<p class="cond">조건: 광자 (질량 0이기에 $E^2=(pc)^2+(mc^2)^2$에서 $E=pc$)</p>
+<ul class="sym">
+<li>$p$: 광자 운동량의 크기 (kg·m/s)</li>
+</ul>
+<ul>
+<li>빛의 에너지 출입은 항상 광자 단위 $hf$</li>
+<li>$\lambda\downarrow$ → $E\uparrow$, $p\uparrow$</li>
+</ul>
+
+<h3>광자 방출률</h3>
+$$ R = \frac{P}{hf} = \frac{P\lambda}{hc} $$
+<p class="cond">조건: 단일 파장 광원</p>
+<ul class="sym">
+<li>$R$: 초당 방출(흡수)되는 광자 수 (s⁻¹)</li>
+<li>$P$: 광원의 일률 (W)</li>
+</ul>
+<ul>
+<li>모두 흡수되면 흡수율 = 방출률</li>
+</ul>
+
+<h3>확률파</h3>
+$$ (\text{광자 검출 확률/단위 시간}) \propto E_m^2 $$
+<ul class="sym">
+<li>$E_m$: 그 점에서 빛의 전기장 진폭 (V/m)</li>
+</ul>
+<ul>
+<li>진행하는 동안: <mark>확률파(probability wave)</mark>로 퍼져 간섭 / 검출될 때: 한 점에서 광자 하나로 흡수</li>
+<li>광자를 하나씩 보내도 오래 쌓이면 같은 간섭무늬 → 광자 하나의 확률파가 두 슬릿(두 경로)을 모두 지남</li>
+<li>어느 점에 검출될지는 예측 불가, 각 점의 검출 확률만 예측 (밝은 무늬 ↑, 어두운 무늬 ↓)</li>
+</ul>
+
+<h2>광전 효과</h2>
+
+<h3>정지 전압</h3>
+$$ K_\text{max} = eV_\text{stop} $$
+<ul class="sym">
+<li>$K_\text{max}$: 광전자의 최대 운동 에너지 (J 또는 eV)</li>
+<li>$V_\text{stop}$: <mark>정지 전압(stopping potential)</mark>, 광전류가 막 0이 되는 전위차 (V)</li>
+</ul>
+<ul>
+<li><mark>광전 효과(photoelectric effect)</mark>: 빛을 받은 금속 표면에서 전자(광전자) 방출</li>
+<li>장치: 표적 T → 수집컵 C. 수집컵 전위를 낮춰 $V$↑ → $V=V_\text{stop}$에서 가장 빠른 전자도 되돌아감</li>
+</ul>
+
+<h3>광전 방정식</h3>
+$$ hf = K_\text{max} + \Phi $$
+<ul class="sym">
+<li>$\Phi$: <mark>일함수(work function)</mark>, 가장 약하게 묶인 전자를 떼는 최소 에너지 (eV), 금속마다 다름</li>
+</ul>
+<ul>
+<li>광자 하나 → 전자 하나에 $hf$를 한 번에 모두 전달</li>
+<li>$hf \lt \Phi$: 전자 방출 없음</li>
+</ul>
+
+<h3>정지 전압–진동수 직선</h3>
+$$ V_\text{stop} = \frac{h}{e}f - \frac{\Phi}{e} $$
+<p class="cond">조건: <mark>$f \gt f_0$</mark> (그 아래는 광전자 없음)</p>
+
+$$ hf_0 = \Phi, \qquad \lambda_0 = \frac{c}{f_0} = \frac{hc}{\Phi} $$
+<ul class="sym">
+<li>$f_0$: <mark>차단 진동수(cutoff frequency)</mark> (Hz), $\lambda_0$: 차단 파장 (m)</li>
+</ul>
+<ul>
+<li>기울기 $h/e$: <mark>금속 종류와 무관</mark>. 금속마다 다른 것은 가로축 절편 $f_0$뿐</li>
+<li>$\Phi\uparrow$ → 직선이 오른쪽으로 평행 이동, $f_0\uparrow$</li>
+<li>$f \lt f_0$ 또는 $\lambda \gt \lambda_0$: 세기와 무관하게 광전 효과 없음</li>
+<li>세기↑ → 초당 광자 수↑ → 광전류↑. $K_\text{max}$, $f_0$는 세기와 무관</li>
+<li>나트륨: $f_0\approx5.5\times10^{14}$ Hz, $\Phi\approx2.3$ eV</li>
+</ul>
+
+<figure>
+<svg id="pe-svg" viewBox="0 0 640 310"></svg>
+<figcaption>정지 전압–진동수 직선, 일함수를 바꾸면 기울기는 그대로 평행 이동.</figcaption>
+<div class="controls">
+<label>일함수 Φ <input id="pe-phi" type="range" min="1.5" max="5" step="0.1" value="2.3"> <span id="pe-phi-v"></span></label>
+<label>진동수 f <input id="pe-f" type="range" min="1" max="15" step="0.1" value="8"> <span id="pe-f-v"></span></label>
+</div>
+</figure>
+
+<table>
+<thead><tr><th>관찰 항목</th><th>고전 파동 이론의 예측</th><th>실험 (광자 설명)</th></tr></thead>
+<tbody>
+<tr><td>$K_\text{max}$와 세기</td><td>세기↑ → $K_\text{max}$↑</td><td>세기와 무관</td></tr>
+<tr><td>차단 진동수</td><td>없음 (세기만 크면 방출)</td><td>존재 ($hf_0=\Phi$)</td></tr>
+<tr><td>방출 시간</td><td>약한 빛이면 늦어짐</td><td>즉시 방출</td></tr>
+</tbody>
+</table>
+
+<h2>콤프턴 산란</h2>
+
+<h3>보존 식</h3>
+$$ hf = hf' + K, \qquad K = mc^2(\gamma - 1), \qquad \gamma = \frac{1}{\sqrt{1-(v/c)^2}} $$
+$$ \frac{h}{\lambda} = \frac{h}{\lambda'}\cos\phi + \gamma m v\cos\theta \ \ (x), \qquad 0 = \frac{h}{\lambda'}\sin\phi - \gamma m v\sin\theta \ \ (y) $$
+<p class="cond">조건: 처음 정지한 자유 전자와 광자의 충돌, 전자는 상대론적으로 다룸</p>
+<ul class="sym">
+<li>$\lambda, f$: 입사 X선 파장·진동수, $\lambda', f'$: 산란 X선 파장·진동수</li>
+<li>$\phi$: X선 <strong>산란각(scattering angle)</strong>, $\theta$: 되튄 전자의 각 (반대쪽)</li>
+<li>$K$, $v$: 되튄 전자의 운동 에너지 (J), 속력 (m/s), $m$: 전자 질량 (kg)</li>
+</ul>
+
+<h3>콤프턴 이동</h3>
+$$ \Delta\lambda = \lambda' - \lambda = \frac{h}{mc}(1-\cos\phi) $$
+<ul class="sym">
+<li>$\Delta\lambda$: <mark>콤프턴 이동(Compton shift)</mark> (m)</li>
+<li>$h/mc$: <strong>콤프턴 파장(Compton wavelength)</strong>, 전자는 2.43 pm</li>
+</ul>
+<ul>
+<li><mark>$\Delta\lambda$는 입사 파장 $\lambda$와 무관</mark>, 산란각 $\phi$만의 함수</li>
+<li>$\phi=0^\circ$: $\Delta\lambda=0$ / $\phi=90^\circ$: $\Delta\lambda=h/mc$ / $\phi=180^\circ$ (후방): 최대 $2h/mc = 4.85$ pm</li>
+<li>$\phi\uparrow$ → $\lambda'\uparrow$, 산란 광자의 에너지·운동량↓, 전자가 받는 에너지↑</li>
+<li>산란 X선의 두 봉우리: $\lambda'$ (자유 전자에서 산란) + $\lambda$ 그대로 (원자에 단단히 묶인 전자 → $m$ 자리에 원자 질량 → 이동 무시)</li>
+</ul>
+
+<figure>
+<svg id="cp-svg" viewBox="0 0 640 300"></svg>
+<figcaption>왼쪽: 운동량 벡터(실선 입사, 점선 산란 X선, 굵은 선 전자). 오른쪽: 산란각에 따른 콤프턴 이동.</figcaption>
+<div class="controls">
+<label>산란각 φ <input id="cp-phi" type="range" min="0" max="180" step="1" value="90"> <span id="cp-phi-v"></span></label>
+</div>
+</figure>
+
+<h3>광자 에너지의 손실 비율</h3>
+$$ \text{frac} = \frac{E-E'}{E} = \frac{\lambda'-\lambda}{\lambda'} = \frac{\Delta\lambda}{\lambda+\Delta\lambda} $$
+<ul class="sym">
+<li>$E, E'$: 입사·산란 광자 에너지</li>
+</ul>
+<ul>
+<li>$\lambda\downarrow$ → 손실 비율↑: 콤프턴 효과는 X선·감마선에서 뚜렷, 가시광에서는 거의 없음</li>
+</ul>
+
+<h2>흑체 복사</h2>
+
+<h3>분광 복사도</h3>
+$$ S(\lambda) = \frac{\text{일률}}{(\text{방출면 넓이})(\text{파장 간격})}, \qquad P = S(\lambda)\,\Delta\lambda\,A $$
+<p class="cond">조건: $\Delta\lambda$가 좁은 구간</p>
+<ul class="sym">
+<li>$S(\lambda)$: <mark>분광 복사도(spectral radiancy)</mark> (W/m³)</li>
+<li>$P$: 넓이 $A$인 방출면이 $\lambda$ 근처 $\Delta\lambda$ 구간에서 내는 일률 (W), $S(\lambda)\Delta\lambda$는 그 구간의 세기 (W/m²)</li>
+</ul>
+<ul>
+<li><mark>이상적 흑체 복사체(ideal blackbody radiator)</mark>: 복사가 물질·표면과 무관하게 온도에만 의존. 일정 온도 공동(cavity)의 작은 구멍이 근사</li>
+</ul>
+
+<h3>고전 식과 플랑크 식</h3>
+$$ S(\lambda) = \frac{2\pi ckT}{\lambda^4} \quad (\text{고전}) $$
+$$ S(\lambda) = \frac{2\pi c^2 h}{\lambda^5}\,\frac{1}{e^{hc/\lambda kT}-1} \quad (\text{플랑크}) $$
+<ul class="sym">
+<li>$T$: 절대 온도 (K), $k$: 볼츠만 상수</li>
+</ul>
+<ul>
+<li>긴 파장 ($\lambda\to\infty$): 플랑크 식 → 고전 식</li>
+<li>짧은 파장: 고전 식은 한없이 커짐 (실험과 불일치), 플랑크 식은 $S\to0$</li>
+<li>플랑크 식 = 원자가 빛을 광자 단위 $hf$로 방출·흡수한다는 가정의 결과</li>
+</ul>
+
+<h3>빈 법칙</h3>
+$$ \lambda_\text{max} T = 2898\ \mu\text{m·K} $$
+<ul class="sym">
+<li>$\lambda_\text{max}$: $S(\lambda)$가 최대인 파장 (μm)</li>
+<li>$T$: 이상적 흑체 표면의 절대 온도 (K)</li>
+</ul>
+<ul>
+<li><strong>빈 법칙(Wien's law)</strong>: <mark>$\lambda_\text{max} \propto 1/T$</mark></li>
+<li>$T\uparrow$ → 봉우리 높아지고 짧은 파장 쪽으로 이동</li>
+</ul>
+
+<h3>복사 일률</h3>
+$$ P = \sigma\varepsilon A T^4 $$
+<ul class="sym">
+<li>$P$: 복사 일률 (W), $A$: 표면 넓이 (m²)</li>
+<li>$\varepsilon$: 방출률 (0~1, 이상적 흑체는 1)</li>
+</ul>
+<ul>
+<li><mark>$P \propto T^4$</mark>: 온도 2배 → 일률 16배</li>
+</ul>
+
+<figure>
+<svg id="bb-svg" viewBox="0 0 640 310"></svg>
+<figcaption>이상적 흑체의 분광 복사도, 실선은 플랑크 식·점선은 고전 식.</figcaption>
+<div class="controls">
+<label>온도 T <input id="bb-T" type="range" min="1500" max="3000" step="50" value="2000"> <span id="bb-T-v"></span></label>
+</div>
+</figure>
+
+<h2>물질파</h2>
+
+<h3>드브로이 파장</h3>
+$$ \lambda = \frac{h}{p}, \qquad p = \hbar k, \qquad k = \frac{2\pi}{\lambda} $$
+<ul class="sym">
+<li>$\lambda$: <mark>드브로이 파장(de Broglie wavelength)</mark> (m)</li>
+<li>$p$: 입자 운동량의 크기 (kg·m/s), $k$: <strong>각파수(angular wave number)</strong> (rad/m)</li>
+</ul>
+<ul>
+<li>전자·양성자 등 <mark>움직이는 모든 입자가 물질파(matter wave)</mark></li>
+<li>$p\uparrow$ → $\lambda\downarrow$</li>
+</ul>
+
+<h3>운동량과 운동 에너지</h3>
+$$ (pc)^2 = K^2 + 2Kmc^2 $$
+<ul class="sym">
+<li>$K$: 운동 에너지, $mc^2$: 정지 에너지 (전자 0.511 MeV)</li>
+</ul>
+$$ p = \sqrt{2mK}, \qquad \lambda = \frac{h}{\sqrt{2mK}} = \frac{hc}{\sqrt{2mc^2K}} $$
+<p class="cond">조건: <mark>$K \ll mc^2$</mark> (비상대론적)</p>
+<ul>
+<li>전자: $\lambda\,(\text{nm}) \approx 1.226/\sqrt{K\,(\text{eV})}$</li>
+<li>120 eV 전자의 $\lambda\approx112$ pm: 원자 크기 정도</li>
+</ul>
+
+<h3>전자의 간섭과 회절</h3>
+$$ d\sin\theta = m\lambda \ \ (\text{이중 슬릿, 밝은 무늬}), \qquad a\sin\theta = m\lambda \ \ (\text{단일 슬릿, 어두운 무늬}), \qquad \lambda = \frac{h}{p} $$
+<ul class="sym">
+<li>$d$: 슬릿 간격, $a$: 슬릿 폭 (m), $m$: 정수</li>
+</ul>
+<ul>
+<li>광학의 간섭·회절식에 $\lambda$ 대신 드브로이 파장을 넣으면 그대로 성립</li>
+<li>전자를 하나씩 보내도 점들이 쌓여 간섭무늬: 각 전자는 확률만 정해짐 (통계적 해석)</li>
+<li>같은 파장의 X선·전자 빔 회절 고리는 기하학적으로 같음</li>
+</ul>
+
+<h2>파동함수와 슈뢰딩거 방정식</h2>
+
+<h3>파동함수와 확률 밀도</h3>
+$$ \Psi(x,y,z,t) = \psi(x,y,z)\,e^{-i\omega t}, \qquad |\Psi|^2 = |\psi|^2 = \psi\psi^* $$
+<p class="cond">조건: 에너지가 일정</p>
+<ul class="sym">
+<li>$\Psi$: <mark>파동함수(wave function)</mark>, $\psi$: 공간 의존 부분</li>
+<li>$\omega = 2\pi f$: 각진동수 (rad/s), $\psi^*$: 켤레복소수 ($i\to-i$)</li>
+</ul>
+<ul>
+<li>$|\psi|^2$: <mark>확률 밀도(probability density)</mark>. 한 점 주위 작은 부피에서 검출될 확률 ∝ $|\psi|^2$</li>
+<li>$|e^{-i\omega t}|^2=1$ → 시간 부분은 확률 밀도에 영향 없음</li>
+<li>가능한 결과의 통계적 정보만 얻음 (비결정성)</li>
+</ul>
+
+<h3>슈뢰딩거 방정식</h3>
+$$ \frac{d^2\psi}{dx^2} + \frac{8\pi^2 m}{h^2}\big[E - U(x)\big]\psi = 0 \iff -\frac{\hbar^2}{2m}\frac{d^2\psi}{dx^2} + U(x)\psi = E\psi $$
+<p class="cond">조건: <mark>비상대론적 입자, 1차원 운동, 전체 에너지 $E$ 일정</mark></p>
+<ul class="sym">
+<li>$m$: 입자 질량 (kg), $E$: 전체 역학적 에너지 (J), $U(x)$: 퍼텐셜 에너지 (J)</li>
+</ul>
+<ul>
+<li>$8\pi^2m/h^2 = 2m/\hbar^2$. 오른쪽 형태 = $E = \dfrac{p^2}{2m}+U$를 파동으로 쓴 것</li>
+</ul>
+
+<h3>시간 의존 슈뢰딩거 방정식</h3>
+$$ i\hbar\frac{\partial}{\partial t}\psi(x,t) = -\frac{\hbar^2}{2m}\frac{\partial^2}{\partial x^2}\psi(x,t) + V(x)\psi(x,t) $$
+<ul class="sym">
+<li>$V(x)$: 퍼텐셜 에너지 (J)</li>
+</ul>
+<ul>
+<li>평면파 $e^{i(kx-\omega t)}$, $p=\hbar k$, $E=\hbar\omega$ 대입 → $E = p^2/2m + V$</li>
+<li>$\psi(x,t) = \psi(x)e^{-iEt/\hbar}$ 대입 → 시간과 무관한 방정식</li>
+</ul>
+
+<h3>일정한 퍼텐셜, 자유 입자</h3>
+$$ \frac{d^2\psi}{dx^2} + k^2\psi = 0, \qquad k = \frac{\sqrt{2m(E-U)}}{\hbar} $$
+$$ \psi(x) = Ae^{ikx} + Be^{-ikx} $$
+<p class="cond">조건: <mark>$U$가 일정하고 $E \gt U$</mark> (<strong>자유 입자(free particle)</strong>는 $U=0$)</p>
+<ul class="sym">
+<li>$A, B$: 임의의 상수 (복소수 가능), $k$: 각파수 (rad/m)</li>
+</ul>
+<ul>
+<li>$Ae^{i(kx-\omega t)}$: $+x$ 방향 / $Be^{-i(kx+\omega t)}$: $-x$ 방향 진행파</li>
+<li>$+x$로만 가는 자유 입자: $B=0$, $|\psi|^2 = |A|^2$ (상수) → 모든 $x$에서 발견 확률 같음, 위치 정해지지 않음</li>
+</ul>
+
+<h2>불확정성 원리</h2>
+
+<h3>파동의 퍼짐</h3>
+$$ \Delta x\,\Delta k \ge \frac{1}{2}, \qquad \Delta x\,\Delta p \ge \frac{\hbar}{2} $$
+<p class="cond">조건: 퍼짐을 표준편차로 정의</p>
+<ul>
+<li>사인파(긴 파동): 파수 분명, 위치 불분명 / 짧은 펄스: 위치 분명, 파수 불분명</li>
+<li><mark>위치가 정확할수록 파장(운동량)은 부정확</mark></li>
+</ul>
+
+<figure>
+<svg id="un-svg" viewBox="0 0 640 260"></svg>
+<figcaption>왼쪽: 파속 ψ(x). 오른쪽: 파수 분포. 폭의 곱 ΔxΔk = 1/2.</figcaption>
+<div class="controls">
+<label>위치 퍼짐 Δx <input id="un-dx" type="range" min="0.4" max="5" step="0.1" value="1.5"> <span id="un-dx-v"></span></label>
+</div>
+</figure>
+
+<h3>하이젠베르크 불확정성 원리</h3>
+$$ \Delta x\cdot\Delta p_x \ge \hbar, \qquad \Delta y\cdot\Delta p_y \ge \hbar, \qquad \Delta z\cdot\Delta p_z \ge \hbar $$
+<ul class="sym">
+<li>$\Delta x, \Delta p_x$: 위치·운동량 $x$ 성분의 불확정성</li>
+</ul>
+<ul>
+<li><mark>위치와 운동량을 동시에 무한히 정밀하게 측정 불가</mark></li>
+<li>측정 장치의 한계가 아닌 물질파의 본질적 한계</li>
+<li>$\ge\hbar$: 크기 정도 표시 / $\ge\hbar/2$: 표준편차로 엄밀히 정의한 하한</li>
+</ul>
+
+<h3>운동량 연산자와 교환자</h3>
+$$ p = -i\hbar\frac{\partial}{\partial x}, \qquad [x, p] = xp - px = i\hbar $$
+<ul class="sym">
+<li>$p$: 운동량 <mark>연산자(operator)</mark>, $[x,p]$: <strong>교환자(commutator)</strong></li>
+</ul>
+<ul>
+<li>평면파 $e^{ikx}$에 $p$ 작용 → $\hbar k\,e^{ikx}$</li>
+<li>$[x,p]\ne0$: 위치·운동량 연산자가 교환되지 않음 = 불확정성의 근원</li>
+</ul>
+
+<h2>퍼텐셜 계단</h2>
+
+<h3>계단과 파동함수</h3>
+$$ U = \begin{cases} 0 & (x\lt0) \\ U_b = qV_b & (x\gt0) \end{cases} $$
+<ul class="sym">
+<li>$U_b$: 계단 높이, 전자는 $q=-e$, $V_b\lt0$ → $U_b\gt0$</li>
+</ul>
+
+$$ \psi_1 = Ae^{ikx} + Be^{-ikx}\ (x\lt0), \qquad \psi_2 = Ce^{ik_bx}\ (x\gt0) $$
+$$ k = \frac{\sqrt{2mE}}{\hbar}, \qquad k_b = \frac{\sqrt{2m(E-U_b)}}{\hbar} $$
+<ul class="sym">
+<li>$A$: 입사파, $B$: 반사파, $C$: 투과파의 진폭</li>
+<li>$k, k_b$: 영역 1, 2의 각파수 (rad/m), $E$: 전자의 전체 에너지</li>
+</ul>
+<ul>
+<li>영역 2에 $-x$ 방향 파동 없음: 오른쪽에서 오는 전자 없음</li>
+<li>경계 $x=0$: $\psi$의 값과 기울기가 연속 → $A+B=C$, $Ak-Bk=Ck_b$</li>
+</ul>
+
+<h3>반사 계수와 투과 계수</h3>
+$$ R = \frac{|B|^2}{|A|^2} = \left(\frac{k-k_b}{k+k_b}\right)^2 = \left(\frac{1-\sqrt{1-U_b/E}}{1+\sqrt{1-U_b/E}}\right)^2, \qquad T = 1-R = \frac{4kk_b}{(k+k_b)^2} $$
+<p class="cond">조건: <mark>$E \gt U_b$</mark></p>
+<ul class="sym">
+<li>$R$: <mark>반사 계수(reflection coefficient)</mark>, $T$: <strong>투과 계수(transmission coefficient)</strong></li>
+</ul>
+<ul>
+<li>고전: $E\gt U_b$면 모두 통과 / 양자: 일부 반사</li>
+<li>$R$은 $E/U_b$만의 함수</li>
+<li>$E\to U_b$: $k_b\to0$, $R\to1$ / $E\gg U_b$: $k_b\approx k$, $R\to0$</li>
+<li>$T = \dfrac{k_b}{k}\dfrac{|C|^2}{|A|^2}$ (투과 쪽 속력 ∝ $k_b$), $|C|^2/|A|^2$ 아님</li>
+<li>$R$: 전자 하나가 반사될 확률 = 많은 전자 중 반사되는 비율</li>
+</ul>
+
+<figure>
+<svg id="st-svg" viewBox="0 0 640 300"></svg>
+<figcaption>왼쪽: 퍼텐셜 계단의 에너지 그림. 오른쪽: E/U<sub>b</sub>에 따른 반사 계수 R.</figcaption>
+<div class="controls">
+<label>E/U<sub>b</sub> <input id="st-e" type="range" min="1.02" max="4" step="0.02" value="1.3"> <span id="st-e-v"></span></label>
+</div>
+</figure>
+
+<h2>장벽 터널링</h2>
+
+<h3>퍼텐셜 장벽</h3>
+$$ U = \begin{cases} U_b = qV_b & (0\lt x\lt L) \\ 0 & (\text{그 밖}) \end{cases} $$
+<ul class="sym">
+<li>$U_b$: 장벽 높이, $L$: 장벽 두께 (m)</li>
+</ul>
+<ul>
+<li>고전: $E\gt U_b$면 통과, $E\lt U_b$면 통과 불가</li>
+<li>양자: $E\lt U_b$여도 유한한 확률로 반대편에 나타남 = <mark>장벽 터널링(barrier tunneling)</mark>, 나온 전자의 에너지는 그대로 $E$</li>
+<li>세 영역 해를 $x=0$, $x=L$에서 $\psi$, $d\psi/dx$가 매끄럽게 이어지도록 연결</li>
+<li>장벽 왼쪽: 입사파+반사파 간섭으로 진동 / 장벽 안: $e^{\pm bx}$ 꼴로 지수 감소 / 오른쪽: 진폭 작지만 일정, 0 아님</li>
+</ul>
+
+<h3>투과 계수</h3>
+$$ T \approx e^{-2bL}, \qquad b = \sqrt{\frac{2m(U_b-E)}{\hbar^2}} $$
+<p class="cond">조건: <mark>$E \lt U_b$, $T\ll1$</mark> ($bL\gg1$, 장벽이 충분히 두껍거나 높음)</p>
+<ul class="sym">
+<li>$T$: 투과 계수 (터널링 확률)</li>
+<li>$b$: 장벽 안 감쇠 상수 (m⁻¹), $\hbar^2b^2/2m = U_b - E$</li>
+<li>$m$: 입자 질량 (kg), $E$: 입자 에너지 (J)</li>
+</ul>
+<ul>
+<li>정확한 식: 지수 앞에 $16\dfrac{E}{U_b}\left(1-\dfrac{E}{U_b}\right)$ 정도의 계수, $T$를 지배하는 것은 지수 항</li>
+<li><mark>$T$는 $L$, $U_b-E$, $m$에 지수적으로 민감</mark>: $L\uparrow$ 조금만 → $T\downarrow$ 크게</li>
+<li>$L\uparrow$, $U_b-E\uparrow$, $m\uparrow$ → $T\downarrow$</li>
+</ul>
+
+<figure>
+<svg id="tn-svg" viewBox="0 0 640 300"></svg>
+<figcaption>전자가 높이 2 eV 장벽(회색)을 만날 때의 확률 밀도 |ψ|², 입사파 진폭 1.</figcaption>
+<div class="controls">
+<label>두께 L <input id="tn-L" type="range" min="0.1" max="1" step="0.02" value="0.3"> <span id="tn-L-v"></span></label>
+<label>에너지 E <input id="tn-E" type="range" min="0.2" max="1.9" step="0.05" value="1"> <span id="tn-E-v"></span></label>
+<span id="tn-T"></span>
+</div>
+</figure>
+
+<h3>주사 터널링 현미경</h3>
+<ul>
+<li><mark>주사 터널링 현미경(STM)</mark>: 탐침–표면 틈이 장벽, 전압을 걸면 <strong>터널링 전류</strong></li>
+<li>전류는 탐침–표면 거리에 매우 민감 (지수적)</li>
+<li>석영 막대 세 개($x, y, z$)로 탐침을 표면 위에서 훑음</li>
+<li><strong>정전류 모드</strong>: 전류 일정하게 높이 조절, 높이 변화 기록 = 표면 영상</li>
+<li><strong>정높이 모드</strong>: 높이 고정, 전류 변화 기록. 빠르지만 평평한 표면에 적합</li>
+</ul>
+
+<script>
+(() => {
+  const NS = 'http://www.w3.org/2000/svg';
+  window.__mk = (svg, tag, attrs, text) => {
+    const e = document.createElementNS(NS, tag);
+    for (const k in attrs) e.setAttribute(k, attrs[k]);
+    if (text !== undefined) { if (String(text).includes('<')) e.innerHTML = text; else e.textContent = text; }
+    svg.appendChild(e); return e;
+  };
+  window.__path = pts => pts.map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' ');
+})();
+</script>
+
+<script>
+(() => {
+  const svg = document.getElementById('pe-svg'), mk = window.__mk, path = window.__path;
+  const sPhi = document.getElementById('pe-phi'), sF = document.getElementById('pe-f');
+  const x0 = 70, y0 = 250, xs = 530 / 15, ys = 200 / 5;
+  const X = f => x0 + f * xs, Y = v => y0 - v * ys;
+  function draw() {
+    svg.innerHTML = '';
+    const phi = +sPhi.value, f = +sF.value, he = 0.414;
+    const f0 = phi / he;
+    mk(svg, 'line', {x1: x0, y1: y0, x2: 610, y2: y0, stroke: '#222'});
+    mk(svg, 'line', {x1: x0, y1: y0, x2: x0, y2: 35, stroke: '#222'});
+    for (let t = 0; t <= 15; t += 3) {
+      mk(svg, 'line', {x1: X(t), y1: y0, x2: X(t), y2: y0 + 5, stroke: '#222'});
+      mk(svg, 'text', {x: X(t), y: y0 + 22, 'font-size': 14, 'text-anchor': 'middle'}, t);
+    }
+    for (let v = 0; v <= 5; v++) {
+      mk(svg, 'line', {x1: x0 - 5, y1: Y(v), x2: x0, y2: Y(v), stroke: '#222'});
+      mk(svg, 'text', {x: x0 - 10, y: Y(v) + 5, 'font-size': 14, 'text-anchor': 'end'}, v);
+    }
+    mk(svg, 'text', {x: 340, y: 298, 'font-size': 14, 'text-anchor': 'middle'}, '진동수 f (10¹⁴ Hz)');
+    mk(svg, 'text', {x: x0 + 8, y: 30, 'font-size': 14}, 'V<tspan baseline-shift="sub" font-size="75%">stop</tspan> (V)');
+    const fEnd = Math.min(15, (5 + phi) / he);
+    mk(svg, 'path', {d: path([[X(f0), Y(0)], [X(fEnd), Y(he * fEnd - phi)]]), stroke: '#111', 'stroke-width': 2.5, fill: 'none'});
+    mk(svg, 'circle', {cx: X(f0), cy: Y(0), r: 4, fill: '#111'});
+    mk(svg, 'text', {x: X(f0), y: Y(0) - 10, 'font-size': 14, 'text-anchor': 'middle'}, 'f₀');
+    const v = he * f - phi;
+    if (v > 0) {
+      mk(svg, 'line', {x1: X(f), y1: y0, x2: X(f), y2: Y(v), stroke: '#777', 'stroke-dasharray': '4 3'});
+      mk(svg, 'line', {x1: x0, y1: Y(v), x2: X(f), y2: Y(v), stroke: '#777', 'stroke-dasharray': '4 3'});
+      mk(svg, 'circle', {cx: X(f), cy: Y(v), r: 5, fill: '#fff', stroke: '#111', 'stroke-width': 2});
+    } else {
+      mk(svg, 'circle', {cx: X(f), cy: Y(0), r: 5, fill: '#fff', stroke: '#111', 'stroke-width': 2});
+    }
+    mk(svg, 'text', {x: 100, y: 60, 'font-size': 14}, 'f₀ = ' + f0.toFixed(2) + ' ×10¹⁴ Hz,  λ₀ = ' + (1240 / phi).toFixed(0) + ' nm');
+    mk(svg, 'text', {x: 100, y: 82, 'font-size': 14}, v > 0 ? 'K<tspan baseline-shift="sub" font-size="75%">max</tspan> = eV<tspan baseline-shift="sub" font-size="75%">stop</tspan> = ' + v.toFixed(2) + ' eV' : 'f < f₀: 광전자 없음');
+    mk(svg, 'text', {x: 100, y: 104, 'font-size': 14, fill: '#555'}, '기울기 h/e = 0.414 V/(10¹⁴ Hz)');
+    document.getElementById('pe-phi-v').textContent = phi.toFixed(1) + ' eV';
+    document.getElementById('pe-f-v').textContent = f.toFixed(1) + ' ×10¹⁴ Hz';
+  }
+  sPhi.addEventListener('input', draw); sF.addEventListener('input', draw); draw();
+})();
+</script>
+
+<script>
+(() => {
+  const svg = document.getElementById('cp-svg'), mk = window.__mk, path = window.__path;
+  const s = document.getElementById('cp-phi');
+  const lam = 71.1, lc = 2.426;
+  function arrow(x1, y1, x2, y2, w, dash) {
+    const a = Math.atan2(y2 - y1, x2 - x1), L = Math.hypot(x2 - x1, y2 - y1);
+    if (L < 2) return;
+    const hl = 9 + w * 2;
+    const bx = x2 - hl * Math.cos(a), by = y2 - hl * Math.sin(a);
+    const o = {x1, y1, x2: bx, y2: by, stroke: '#111', 'stroke-width': w};
+    if (dash) o['stroke-dasharray'] = '6 4';
+    mk(svg, 'line', o);
+    const p1 = [bx + (hl / 2) * Math.sin(a), by - (hl / 2) * Math.cos(a)], p2 = [bx - (hl / 2) * Math.sin(a), by + (hl / 2) * Math.cos(a)];
+    mk(svg, 'path', {d: path([[x2, y2], p1, p2]) + 'Z', fill: '#111'});
+  }
+  function draw() {
+    svg.innerHTML = '';
+    const phi = +s.value, r = phi * Math.PI / 180;
+    const dl = lc * (1 - Math.cos(r)), lp = lam + dl;
+    const cx = 130, cy = 140, S = 80;
+    const p = 1 / lam, pp = 1 / lp;
+    arrow(cx - S, cy, cx, cy, 2, false);
+    mk(svg, 'text', {x: cx - S, y: cy - 10, 'font-size': 14}, '입사 X선');
+    const sx = cx + S * (pp / p) * Math.cos(r), sy = cy - S * (pp / p) * Math.sin(r);
+    arrow(cx, cy, sx, sy, 2, true);
+    mk(svg, 'text', {x: sx + (Math.cos(r) >= 0 ? 6 : -6), y: sy - 8, 'font-size': 14, 'text-anchor': Math.cos(r) >= 0 ? 'start' : 'end'}, '산란 X선');
+    const ex = p - pp * Math.cos(r), ey = -pp * Math.sin(r);
+    const exx = cx + ex * S / p, eyy = cy - ey * S / p;
+    arrow(cx, cy, exx, eyy, 4, false);
+    if (phi > 3) mk(svg, 'text', {x: exx + 8, y: eyy + 16, 'font-size': 14}, '전자');
+    mk(svg, 'circle', {cx, cy, r: 4, fill: '#111'});
+    const th = Math.atan2(-ey, ex) * 180 / Math.PI;
+    mk(svg, 'text', {x: 20, y: 285, 'font-size': 14, fill: '#555'}, phi > 0 ? 'θ = ' + th.toFixed(0) + '° (전자)' : '전달 없음');
+    // graph
+    const gx = 360, gy = 240, gw = 250, gh = 180, ymax = 5;
+    const X = a => gx + a / 180 * gw, Y = v => gy - v / ymax * gh;
+    mk(svg, 'line', {x1: gx, y1: gy, x2: gx + gw + 10, y2: gy, stroke: '#222'});
+    mk(svg, 'line', {x1: gx, y1: gy, x2: gx, y2: gy - gh - 15, stroke: '#222'});
+    [0, 90, 180].forEach(a => { mk(svg, 'line', {x1: X(a), y1: gy, x2: X(a), y2: gy + 5, stroke: '#222'}); mk(svg, 'text', {x: X(a), y: gy + 22, 'font-size': 14, 'text-anchor': 'middle'}, a + '°'); });
+    [[0, '0'], [2.43, '2.43'], [4.85, '4.85']].forEach(([v, t]) => { mk(svg, 'line', {x1: gx - 5, y1: Y(v), x2: gx, y2: Y(v), stroke: '#222'}); mk(svg, 'text', {x: gx - 9, y: Y(v) + 5, 'font-size': 14, 'text-anchor': 'end'}, t); });
+    mk(svg, 'text', {x: gx + gw / 2, y: gy + 44, 'font-size': 14, 'text-anchor': 'middle'}, '산란각 φ');
+    mk(svg, 'text', {x: gx + 8, y: gy - gh - 18, 'font-size': 14}, 'Δλ (pm)');
+    const pts = []; for (let a = 0; a <= 180; a += 2) pts.push([X(a), Y(lc * (1 - Math.cos(a * Math.PI / 180)))]);
+    mk(svg, 'path', {d: path(pts), stroke: '#111', 'stroke-width': 2, fill: 'none'});
+    mk(svg, 'circle', {cx: X(phi), cy: Y(dl), r: 5, fill: '#fff', stroke: '#111', 'stroke-width': 2});
+    mk(svg, 'text', {x: X(phi) > gx + 150 ? X(phi) - 10 : X(phi) + 10, y: Y(dl) - 10 < 30 ? Y(dl) + 22 : Y(dl) - 10, 'font-size': 14, 'text-anchor': X(phi) > gx + 150 ? 'end' : 'start'}, dl.toFixed(2) + ' pm');
+    document.getElementById('cp-phi-v').textContent = phi + '°';
+  }
+  s.addEventListener('input', draw); draw();
+})();
+</script>
+
+<script>
+(() => {
+  const svg = document.getElementById('bb-svg'), mk = window.__mk, path = window.__path;
+  const s = document.getElementById('bb-T');
+  const h = 6.626e-34, c = 2.998e8, k = 1.381e-23;
+  const x0 = 70, y0 = 250, xw = 540, lmax = 4, ymax = 320, yh = 210;
+  const X = l => x0 + l / lmax * xw, Y = v => y0 - v / ymax * yh;
+  const planck = (l, T) => { const L = l * 1e-6; return 2 * Math.PI * c * c * h / Math.pow(L, 5) / (Math.exp(h * c / (L * k * T)) - 1) * 1e-10; };
+  const classical = (l, T) => { const L = l * 1e-6; return 2 * Math.PI * c * k * T / Math.pow(L, 4) * 1e-10; };
+  function draw() {
+    svg.innerHTML = '';
+    const T = +s.value;
+    mk(svg, 'rect', {x: X(0.4), y: Y(ymax), width: X(0.7) - X(0.4), height: y0 - Y(ymax), fill: '#e6e6e6'});
+    mk(svg, 'text', {x: X(0.55), y: Y(ymax) + 18, 'font-size': 14, 'text-anchor': 'middle', fill: '#555'}, '가시광');
+    mk(svg, 'line', {x1: x0, y1: y0, x2: x0 + xw + 10, y2: y0, stroke: '#222'});
+    mk(svg, 'line', {x1: x0, y1: y0, x2: x0, y2: Y(ymax) - 5, stroke: '#222'});
+    for (let l = 0; l <= 4; l++) { mk(svg, 'line', {x1: X(l), y1: y0, x2: X(l), y2: y0 + 5, stroke: '#222'}); mk(svg, 'text', {x: X(l), y: y0 + 22, 'font-size': 14, 'text-anchor': 'middle'}, l); }
+    for (let v = 0; v <= 300; v += 100) { mk(svg, 'line', {x1: x0 - 5, y1: Y(v), x2: x0, y2: Y(v), stroke: '#222'}); mk(svg, 'text', {x: x0 - 9, y: Y(v) + 5, 'font-size': 14, 'text-anchor': 'end'}, v); }
+    mk(svg, 'text', {x: x0 + xw / 2, y: 298, 'font-size': 14, 'text-anchor': 'middle'}, '파장 λ (μm)');
+    mk(svg, 'text', {x: x0 + 130, y: 30, 'font-size': 14}, 'S(λ) W/(cm²·μm)');
+    const pts = [], cl = [];
+    for (let l = 0.05; l <= lmax; l += 0.01) {
+      pts.push([X(l), Y(Math.min(planck(l, T), ymax * 1.05))]);
+      const v = classical(l, T); if (v < ymax) cl.push([X(l), Y(v)]);
+    }
+    mk(svg, 'path', {d: path(cl), stroke: '#444', 'stroke-width': 1.8, 'stroke-dasharray': '6 4', fill: 'none'});
+    mk(svg, 'path', {d: path(pts), stroke: '#111', 'stroke-width': 2.5, fill: 'none'});
+    const lm = 2898 / T, sm = planck(lm, T);
+    mk(svg, 'line', {x1: X(lm), y1: y0, x2: X(lm), y2: Y(sm), stroke: '#777', 'stroke-dasharray': '3 3'});
+    mk(svg, 'text', {x: X(lm) + 8, y: Y(sm) - 8, 'font-size': 14}, 'λmax = ' + lm.toFixed(2) + ' μm');
+    mk(svg, 'text', {x: 420, y: 70, 'font-size': 14}, '실선: 플랑크 식');
+    mk(svg, 'text', {x: 420, y: 92, 'font-size': 14}, '점선: 고전 식');
+    mk(svg, 'text', {x: 420, y: 114, 'font-size': 14, fill: '#555'}, 'σT⁴ = ' + (5.67e-8 * Math.pow(T, 4) / 1e6).toFixed(2) + ' MW/m²');
+    document.getElementById('bb-T-v').textContent = T + ' K';
+  }
+  s.addEventListener('input', draw); draw();
+})();
+</script>
+
+<script>
+(() => {
+  const svg = document.getElementById('un-svg'), mk = window.__mk, path = window.__path;
+  const s = document.getElementById('un-dx');
+  const k0 = 4;
+  function draw() {
+    svg.innerHTML = '';
+    const dx = +s.value, dk = 1 / (2 * dx);
+    // left: packet
+    const lx = 20, lw = 330, cy = 120, A = 80, xr = 10;
+    const X = x => lx + (x + xr) / (2 * xr) * lw;
+    mk(svg, 'line', {x1: lx, y1: cy, x2: lx + lw, y2: cy, stroke: '#bbb'});
+    const env = [], envn = [], w = [];
+    for (let x = -xr; x <= xr; x += 0.02) {
+      const e = Math.exp(-x * x / (4 * dx * dx));
+      w.push([X(x), cy - A * e * Math.cos(k0 * x)]); env.push([X(x), cy - A * e]); envn.push([X(x), cy + A * e]);
+    }
+    mk(svg, 'path', {d: path(env), stroke: '#999', 'stroke-dasharray': '4 3', fill: 'none'});
+    mk(svg, 'path', {d: path(envn), stroke: '#999', 'stroke-dasharray': '4 3', fill: 'none'});
+    mk(svg, 'path', {d: path(w), stroke: '#111', 'stroke-width': 1.8, fill: 'none'});
+    mk(svg, 'text', {x: lx + lw / 2, y: 235, 'font-size': 14, 'text-anchor': 'middle'}, 'ψ(x),  Δx = ' + dx.toFixed(1));
+    // right: spectrum
+    const rx = 390, rw = 230, by = 200, H = 150, kr = 8;
+    const K = k => rx + k / kr * rw;
+    mk(svg, 'line', {x1: rx, y1: by, x2: rx + rw, y2: by, stroke: '#222'});
+    const sp = [];
+    for (let k = 0; k <= kr; k += 0.02) sp.push([K(k), by - H * Math.exp(-(k - k0) * (k - k0) / (4 * dk * dk))]);
+    mk(svg, 'path', {d: path(sp), stroke: '#111', 'stroke-width': 2, fill: 'none'});
+    mk(svg, 'line', {x1: K(k0), y1: by, x2: K(k0), y2: by + 5, stroke: '#222'});
+    mk(svg, 'text', {x: K(k0), y: by + 20, 'font-size': 14, 'text-anchor': 'middle'}, 'k₀');
+    mk(svg, 'text', {x: rx + rw / 2, y: 235, 'font-size': 14, 'text-anchor': 'middle'}, '파수 분포,  Δk = ' + dk.toFixed(2));
+    document.getElementById('un-dx-v').textContent = dx.toFixed(1);
+  }
+  s.addEventListener('input', draw); draw();
+})();
+</script>
+
+<script>
+(() => {
+  const svg = document.getElementById('st-svg'), mk = window.__mk, path = window.__path;
+  const s = document.getElementById('st-e');
+  const Rf = r => { const q = Math.sqrt(1 - 1 / r); return Math.pow((1 - q) / (1 + q), 2); };
+  function draw() {
+    svg.innerHTML = '';
+    const r = +s.value, R = Rf(r);
+    // left: energy diagram
+    const base = 240, ub = 45, xL = 30, xM = 170, xR = 300;
+    mk(svg, 'rect', {x: xM, y: base - ub, width: xR - xM, height: ub, fill: '#e6e6e6'});
+    mk(svg, 'path', {d: path([[xL, base], [xM, base], [xM, base - ub], [xR, base - ub]]), stroke: '#111', 'stroke-width': 2.5, fill: 'none'});
+    const ey = base - ub * r;
+    mk(svg, 'line', {x1: xL, y1: ey, x2: xR, y2: ey, stroke: '#111', 'stroke-dasharray': '6 4'});
+    mk(svg, 'text', {x: xL, y: ey - 8, 'font-size': 14}, 'E');
+    mk(svg, 'text', {x: xL + 6, y: base - 8, 'font-size': 14}, 'U = 0');
+    mk(svg, 'text', {x: xM + 8, y: base - ub + 20, 'font-size': 14}, 'U<tspan baseline-shift="sub" font-size="75%">b</tspan>');
+    mk(svg, 'text', {x: xM, y: base + 20, 'font-size': 14, 'text-anchor': 'middle'}, 'x = 0');
+    mk(svg, 'text', {x: (xL + xM) / 2 + 20, y: base - 12, 'font-size': 14, 'text-anchor': 'middle'}, 'k');
+    mk(svg, 'text', {x: (xM + xR) / 2 + 30, y: base - 14, 'font-size': 14, 'text-anchor': 'middle'}, 'k<tspan baseline-shift="sub" font-size="75%">b</tspan>');
+    // right: R graph
+    const gx = 380, gy = 240, gw = 230, gh = 190;
+    const X = v => gx + (v - 1) / 3 * gw, Y = v => gy - v * gh;
+    mk(svg, 'line', {x1: gx, y1: gy, x2: gx + gw + 8, y2: gy, stroke: '#222'});
+    mk(svg, 'line', {x1: gx, y1: gy, x2: gx, y2: gy - gh - 15, stroke: '#222'});
+    [1, 2, 3, 4].forEach(v => { mk(svg, 'line', {x1: X(v), y1: gy, x2: X(v), y2: gy + 5, stroke: '#222'}); mk(svg, 'text', {x: X(v), y: gy + 22, 'font-size': 14, 'text-anchor': 'middle'}, v); });
+    [0, 0.5, 1].forEach(v => { mk(svg, 'line', {x1: gx - 5, y1: Y(v), x2: gx, y2: Y(v), stroke: '#222'}); mk(svg, 'text', {x: gx - 9, y: Y(v) + 5, 'font-size': 14, 'text-anchor': 'end'}, v); });
+    mk(svg, 'text', {x: gx + gw / 2, y: gy + 44, 'font-size': 14, 'text-anchor': 'middle'}, 'E / U<tspan baseline-shift="sub" font-size="75%">b</tspan>');
+    mk(svg, 'text', {x: gx + 10, y: gy - gh - 12, 'font-size': 14}, 'R');
+    const pts = []; for (let v = 1.0005; v <= 4; v += 0.005) pts.push([X(v), Y(Rf(v))]);
+    mk(svg, 'path', {d: path(pts), stroke: '#111', 'stroke-width': 2, fill: 'none'});
+    mk(svg, 'circle', {cx: X(r), cy: Y(R), r: 5, fill: '#fff', stroke: '#111', 'stroke-width': 2});
+    mk(svg, 'text', {x: gx + gw, y: gy - gh + 20, 'font-size': 14, 'text-anchor': 'end'}, 'R = ' + R.toFixed(3) + ',  T = ' + (1 - R).toFixed(3));
+    document.getElementById('st-e-v').textContent = r.toFixed(2);
+  }
+  s.addEventListener('input', draw); draw();
+})();
+</script>
+
+<script>
+(() => {
+  const svg = document.getElementById('tn-svg'), mk = window.__mk, path = window.__path;
+  const sL = document.getElementById('tn-L'), sE = document.getElementById('tn-E');
+  const Ub = 2, c2m = 0.0381; // hbar^2/2m (eV nm^2)
+  const C = (re, im) => ({re, im});
+  const add = (a, b) => C(a.re + b.re, a.im + b.im), sub = (a, b) => C(a.re - b.re, a.im - b.im);
+  const mul = (a, b) => C(a.re * b.re - a.im * b.im, a.re * b.im + a.im * b.re);
+  const div = (a, b) => { const d = b.re * b.re + b.im * b.im; return C((a.re * b.re + a.im * b.im) / d, (a.im * b.re - a.re * b.im) / d); };
+  const sc = (a, s) => C(a.re * s, a.im * s), ab2 = a => a.re * a.re + a.im * a.im;
+  const cexp = t => C(Math.cos(t), Math.sin(t));
+  function solve(E, L) {
+    const k = Math.sqrt(E / c2m), b = Math.sqrt((Ub - E) / c2m);
+    const ikb = C(0, k / b), ik = C(0, k);
+    const ep = Math.exp(b * L), em = Math.exp(-b * L);
+    const one = C(1, 0);
+    const alpha = sc(add(sc(sub(one, ikb), ep), sc(add(one, ikb), em)), 0.5);
+    const beta = sc(sub(sc(add(one, ikb), em), sc(sub(one, ikb), ep)), 0.5 * b);
+    const tau = div(C(2, 0), add(alpha, div(beta, ik)));
+    const r = sub(mul(tau, alpha), one);
+    const G = sc(mul(tau, add(one, ikb)), 0.5 * em), F = sc(mul(tau, sub(one, ikb)), 0.5 * ep);
+    return {k, b, r, F, G, T: ab2(tau)};
+  }
+  function draw() {
+    svg.innerHTML = '';
+    const L = +sL.value, E = +sE.value, s = solve(E, L);
+    const x0 = 60, xw = 560, xa = -2.5, xb = 2.5, y0 = 250, ymax = 4.2, yh = 210;
+    const X = x => x0 + (x - xa) / (xb - xa) * xw, Y = v => y0 - Math.min(v, ymax) / ymax * yh;
+    mk(svg, 'rect', {x: X(0), y: Y(ymax), width: X(L) - X(0), height: y0 - Y(ymax), fill: '#e6e6e6'});
+    mk(svg, 'text', {x: X(L) + 6, y: Y(ymax) + 14, 'font-size': 14, fill: '#555'}, '장벽');
+    mk(svg, 'line', {x1: x0, y1: y0, x2: x0 + xw, y2: y0, stroke: '#222'});
+    mk(svg, 'line', {x1: x0, y1: y0, x2: x0, y2: Y(ymax) - 5, stroke: '#222'});
+    for (let x = -2; x <= 2; x++) { mk(svg, 'line', {x1: X(x), y1: y0, x2: X(x), y2: y0 + 5, stroke: '#222'}); mk(svg, 'text', {x: X(x), y: y0 + 22, 'font-size': 14, 'text-anchor': 'middle'}, x); }
+    for (let v = 0; v <= 4; v++) { mk(svg, 'line', {x1: x0 - 5, y1: Y(v), x2: x0, y2: Y(v), stroke: '#222'}); mk(svg, 'text', {x: x0 - 9, y: Y(v) + 5, 'font-size': 14, 'text-anchor': 'end'}, v); }
+    mk(svg, 'text', {x: x0 + xw / 2, y: 296, 'font-size': 14, 'text-anchor': 'middle'}, 'x (nm)');
+    mk(svg, 'text', {x: x0 + 8, y: 26, 'font-size': 14}, '|ψ|²');
+    const pts = [];
+    for (let x = xa; x <= xb; x += 0.005) {
+      let v;
+      if (x < 0) v = ab2(add(cexp(s.k * x), mul(s.r, cexp(-s.k * x))));
+      else if (x <= L) v = ab2(add(sc(s.F, Math.exp(-s.b * x)), sc(s.G, Math.exp(s.b * x))));
+      else v = s.T;
+      pts.push([X(x), Y(v)]);
+    }
+    mk(svg, 'path', {d: path(pts), stroke: '#111', 'stroke-width': 2, fill: 'none'});
+    const approx = Math.exp(-2 * s.b * L);
+    mk(svg, 'text', {x: X(1.0), y: Y(s.T) - 12 < 40 ? Y(s.T) + 24 : Y(s.T) - 12, 'font-size': 14}, 'T = ' + s.T.toFixed(3));
+    document.getElementById('tn-L-v').textContent = L.toFixed(2) + ' nm';
+    document.getElementById('tn-E-v').textContent = E.toFixed(2) + ' eV';
+    document.getElementById('tn-T').textContent = '근사 e^(−2bL) = ' + approx.toFixed(3);
+  }
+  sL.addEventListener('input', draw); sE.addEventListener('input', draw); draw();
+})();
+</script>
+
+</main>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>
+if (window.renderMathInElement) renderMathInElement(document.body, {
+  delimiters: [{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],
+  throwOnError: false
+});
+window.addEventListener('beforeprint', () => document.querySelectorAll('details').forEach(d => d.open = true));
+</script>
+</body>
+</html>

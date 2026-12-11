@@ -1,0 +1,917 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>40장 노트</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<style>
+:root { --ink:#1a1a1a; --sub:#5c5c5c; --line:#d6d6d6; --mark:#fff0a3; }
+* { box-sizing:border-box; }
+body { margin:0; background:#fff; color:var(--ink);
+  font-family:"Pretendard Variable",Pretendard,-apple-system,"Malgun Gothic",sans-serif;
+  font-size:17px; line-height:1.8; word-break:keep-all; overflow-wrap:anywhere; }
+main { max-width:720px; margin:0 auto; padding:64px 24px 120px; }
+h1 { font-size:2.8rem; line-height:1.3; margin:0 0 56px; letter-spacing:-.02em; }
+h2 { font-size:2.18rem; line-height:1.35; margin:104px 0 28px; padding-top:56px; border-top:1px solid var(--line); letter-spacing:-.01em; }
+h3 { font-size:1.68rem; line-height:1.4; margin:72px 0 16px; letter-spacing:-.01em; }
+h2 + h3 { margin-top:36px; }
+p { margin:0 0 16px; }
+ul,ol { margin:0 0 16px; padding-left:22px; }
+li { margin:4px 0; }
+strong { font-weight:700; }
+mark { background:linear-gradient(transparent 12%,var(--mark) 12% 92%,transparent 92%); color:inherit; padding:0 2px; }
+hr { border:0; border-top:1px solid var(--line); margin:40px 0; }
+.katex { font-size:1.07em; }
+.katex-display { margin:20px 0; overflow-x:auto; overflow-y:hidden; padding:2px 0; }
+.sym { margin:-4px 0 20px; color:var(--sub); font-size:.95rem; list-style:none; padding-left:0; }
+.cond { color:var(--sub); font-size:.95rem; }
+table { width:100%; border-collapse:collapse; margin:8px 0 24px; font-size:.95rem; }
+th,td { text-align:left; padding:9px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
+thead th { border-bottom:1.5px solid var(--ink); }
+figure { margin:28px 0 32px; }
+figure svg { display:block; width:100%; height:auto; max-height:420px; }
+figcaption { color:var(--sub); font-size:.9rem; text-align:center; margin-top:8px; }
+details { margin:12px 0 28px; border:1px solid var(--line); border-radius:6px; padding:12px 18px; }
+details > :last-child { margin-bottom:0; }
+summary { cursor:pointer; color:var(--sub); }
+details > summary + * { margin-top:12px; }
+.controls { display:flex; flex-wrap:wrap; gap:8px 20px; align-items:center; justify-content:center; font-size:.95rem; margin-top:10px; }
+input[type=range] { accent-color:#333; width:220px; max-width:60vw; }
+button { font:inherit; font-size:.92rem; background:none; border:0; border-bottom:1.5px solid var(--line); color:var(--sub); padding:2px 4px; cursor:pointer; }
+button[aria-pressed=true] { border-bottom-color:var(--ink); color:var(--ink); font-weight:600; }
+@media print {
+  body { font-size:11pt; line-height:1.7; }
+  main { max-width:none; padding:0; }
+  h2 { margin-top:48px; padding-top:28px; }
+  h3 { margin-top:36px; }
+  h2,h3 { break-after:avoid; }
+  figure,table,.katex-display,tr { break-inside:avoid; }
+  .controls, .screen-only { display:none; }
+  summary { list-style:none; }
+  * { -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+}
+</style>
+</head>
+<body>
+<main>
+<h1>40장 원자의 모든 것</h1>
+
+<h2>원자의 에너지 준위와 빛</h2>
+
+<h3>전이와 광자</h3>
+
+$$hf = E_{\text{high}} - E_{\text{low}}$$
+<ul class="sym">
+<li>$h$: 플랑크 상수 $6.63\times10^{-34}$ J·s, $\hbar = h/2\pi$</li>
+<li>$f$: 방출·흡수되는 빛의 진동수 (Hz)</li>
+<li>$E_{\text{high}}, E_{\text{low}}$: 전이하는 두 준위의 에너지 (J)</li>
+</ul>
+<ul>
+<li><mark>전이</mark>(transition): 높은 준위 → 낮은 준위 = <strong>방출</strong>, 낮은 준위 → 높은 준위 = <strong>흡수</strong></li>
+<li>빛의 진동수 구하기 = 원자 양자 상태 에너지 구하기</li>
+</ul>
+
+<h3>주기율표의 주기성</h3>
+<ul>
+<li>주기별 원소 수: 2, 8, 8, 18, 18, 32</li>
+<li><mark>이온화 에너지</mark>(전자 하나를 떼어 내는 에너지): 비활성 기체(He, Ne, Ar, Kr, Xe, Rn)에서 <mark>봉우리</mark>, 바로 다음 알칼리 금속(Li, Na, K, Rb, Cs)에서 <mark>골</mark></li>
+</ul>
+
+<h2>궤도 각운동량과 궤도 자기 모멘트</h2>
+
+<h3>고리 모형</h3>
+
+$$i = \frac{e}{2\pi r/v},\qquad \mu_{\text{orb}} = iA = \frac{e}{2\pi r/v}\,\pi r^2 = \frac{evr}{2},\qquad L_{\text{orb}} = mvr$$
+$$\vec\mu_{\text{orb}} = -\frac{e}{2m}\vec L_{\text{orb}}$$
+<p class="cond">조건: <mark>고리 모형</mark>(전자가 반지름 $r$인 원 궤도를 일정한 속력 $v$로 돔)</p>
+<ul class="sym">
+<li>$\vec\mu_{\text{orb}}$: 궤도 자기 쌍극자 모멘트 (J/T), $\vec L_{\text{orb}}$: 궤도 각운동량 (J·s)</li>
+<li>$i$: 고리 전류 (A), $A = \pi r^2$: 고리 넓이 (m²)</li>
+<li>$e$: 기본 전하 $1.60\times10^{-19}$ C, $m$: 전자 질량 $9.11\times10^{-31}$ kg</li>
+</ul>
+<ul>
+<li>전자 전하 음 → 전류는 전자 운동과 반대 → <mark>$\vec\mu_{\text{orb}}$와 $\vec L_{\text{orb}}$는 반대 방향</mark></li>
+<li>고전 결과 = 양자 결과. 이후 $\vec L_{\text{orb}}$를 $\vec L$로 씀</li>
+</ul>
+
+<figure>
+<svg viewBox="0 0 640 300">
+  <defs>
+    <marker id="ahB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker>
+    <marker id="ahG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#777"/></marker>
+  </defs>
+  <line x1="320" y1="290" x2="320" y2="15" stroke="#bbb" stroke-width="1"/>
+  <text x="330" y="22" font-size="15">z</text>
+  <ellipse cx="320" cy="170" rx="180" ry="50" fill="#eee" stroke="#000" stroke-width="1.5"/>
+  <line x1="320" y1="170" x2="320" y2="40" stroke="#000" stroke-width="4" marker-end="url(#ahB)"/>
+  <text x="330" y="50" font-size="15">L<tspan baseline-shift="sub" font-size="75%">orb</tspan></text>
+  <line x1="320" y1="222" x2="320" y2="280" stroke="#777" stroke-width="3" stroke-dasharray="6 4" marker-end="url(#ahG)"/>
+  <text x="330" y="275" font-size="15" fill="#555">μ<tspan baseline-shift="sub" font-size="75%">orb</tspan></text>
+  <line x1="320" y1="170" x2="207" y2="207" stroke="#555" stroke-width="1"/>
+  <text x="262" y="180" font-size="15">r</text>
+  <text x="440" y="155" font-size="15">A</text>
+  <line x1="204" y1="208" x2="258" y2="221" stroke="#000" stroke-width="2.5" marker-end="url(#ahB)"/>
+  <circle cx="204" cy="208" r="8" fill="#fff" stroke="#000" stroke-width="2"/>
+  <text x="180" y="240" font-size="15">−e</text>
+  <text x="262" y="243" font-size="15">v</text>
+  <line x1="140" y1="182" x2="140" y2="150" stroke="#777" stroke-width="2.5" marker-end="url(#ahG)"/>
+  <text x="122" y="170" font-size="15" fill="#555">i</text>
+</svg>
+<figcaption>위에서 볼 때 전자가 반시계 방향 → $\vec L$ 위, 전류 $i$ 시계 방향 → $\vec\mu_{\text{orb}}$ 아래.</figcaption>
+</figure>
+
+<h3>궤도 각운동량의 양자화</h3>
+
+$$L = \sqrt{\ell(\ell+1)}\,\hbar,\qquad \mu_{\text{orb}} = \frac{e}{2m}\sqrt{\ell(\ell+1)}\,\hbar$$
+<p class="cond">조건: $\ell = 0, 1, 2, \dots, (n-1)$</p>
+<ul class="sym">
+<li>$\ell$: <mark>궤도 양자수</mark>(orbital quantum number), $n$: 주양자수</li>
+<li>$L$: 궤도 각운동량 크기 (J·s), $\mu_{\text{orb}}$: 궤도 자기 쌍극자 모멘트 크기 (J/T)</li>
+</ul>
+
+$$L_z = m_\ell\hbar,\qquad \mu_{\text{orb},z} = -\frac{e}{2m}L_z = -m_\ell\,\mu_B$$
+<p class="cond">조건: $m_\ell = 0, \pm1, \pm2, \dots, \pm\ell$</p>
+<ul class="sym">
+<li>$m_\ell$: <mark>궤도 자기 양자수</mark>(orbital magnetic quantum number)</li>
+<li>$L_z$: 궤도 각운동량의 $z$ 성분 (J·s), $\mu_{\text{orb},z}$: 궤도 자기 쌍극자 모멘트의 $z$ 성분 (J/T)</li>
+</ul>
+
+$$\mu_B = \frac{eh}{4\pi m} = \frac{e\hbar}{2m} = 9.274\times10^{-24}\ \text{J/T}$$
+<ul class="sym">
+<li>$\mu_B$: <mark>보어 마그네톤</mark>(Bohr magneton)</li>
+</ul>
+
+$$\cos\theta = \frac{L_z}{L} = \frac{m_\ell}{\sqrt{\ell(\ell+1)}}$$
+<ul class="sym">
+<li>$\theta$: <strong>준고전적 각(semiclassical angle)</strong>, $\vec L$과 $z$축 사이 각</li>
+</ul>
+<ul>
+<li>$\vec L$, $\vec\mu_{\text{orb}}$ 벡터 자체는 측정 불가, <mark>측정 축 위의 성분만 측정 가능</mark></li>
+<li>$z$축 = 측정 축. 자기장 $\vec B$ 속이면 그 위치의 자기력선 방향</li>
+<li>가능한 $\vec L$ 방향: $2\ell+1$개</li>
+<li>$L_z$ 최댓값 $\ell\hbar \lt L$ → <mark>$\vec L$은 $z$축과 완전히 나란할 수 없음</mark></li>
+<li>각 $\vec L$마다 $\vec\mu_{\text{orb}}$는 반대 방향</li>
+</ul>
+
+<figure>
+<svg id="sqSvg" viewBox="0 0 640 320">
+  <defs>
+    <marker id="ahSq" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker>
+  </defs>
+  <g id="sqG"></g>
+</svg>
+<figcaption>궤도 양자수 $\ell$일 때 허용되는 $\vec L$ 방향 $2\ell+1$개와 각 방향의 $\theta$.</figcaption>
+<div class="controls">
+  <label>$\ell$ = <span id="sqVal">2</span> <input id="sqL" type="range" min="0" max="4" step="1" value="2"></label>
+</div>
+</figure>
+<script>
+(() => {
+  const g = document.getElementById('sqG');
+  const inp = document.getElementById('sqL');
+  const val = document.getElementById('sqVal');
+  const NS = 'http://www.w3.org/2000/svg';
+  const el = (tag, attrs, text) => {
+    const e = document.createElementNS(NS, tag);
+    for (const k in attrs) e.setAttribute(k, attrs[k]);
+    if (text !== undefined) e.textContent = text;
+    g.appendChild(e);
+    return e;
+  };
+  const cx = 160, cy = 160;
+  function draw() {
+    const l = +inp.value;
+    val.textContent = l;
+    g.innerHTML = '';
+    el('line', {x1: cx, y1: 305, x2: cx, y2: 15, stroke: '#000', 'stroke-width': 1.5});
+    el('text', {x: cx + 10, y: 25, 'font-size': 15}, 'z');
+    const tx = 400;
+    if (l === 0) {
+      el('circle', {cx: cx, cy: cy, r: 5, fill: '#000'});
+      el('text', {x: tx, y: 60, 'font-size': 16, 'font-weight': 700}, 'ℓ = 0, L = 0');
+      el('text', {x: tx, y: 86, 'font-size': 15, fill: '#555'}, 'm = 0 하나뿐, 방향 없음');
+      return;
+    }
+    const L = Math.sqrt(l * (l + 1));
+    const s = 125 / L;
+    el('path', {d: `M ${cx} ${cy - L * s} A ${L * s} ${L * s} 0 0 1 ${cx} ${cy + L * s}`,
+      fill: 'none', stroke: '#bbb', 'stroke-dasharray': '4 4'});
+    el('text', {x: tx, y: 40, 'font-size': 16, 'font-weight': 700},
+      `ℓ = ${l}, L = √${l * (l + 1)} ħ ≈ ${L.toFixed(2)} ħ`);
+    el('text', {x: tx, y: 64, 'font-size': 15, fill: '#555'}, `가능한 방향 ${2 * l + 1}개`);
+    for (let m = l; m >= -l; m--) {
+      const y = cy - m * s;
+      const x = cx + Math.sqrt(L * L - m * m) * s;
+      el('line', {x1: cx, y1: y, x2: 380, y2: y, stroke: '#ccc', 'stroke-dasharray': '3 3'});
+      el('text', {x: cx - 8, y: y + 5, 'font-size': 14, 'text-anchor': 'end'},
+        (m > 0 ? '+' : m < 0 ? '−' : '') + (m === 0 ? '0' : Math.abs(m) + 'ħ'));
+      el('line', {x1: cx, y1: cy, x2: x, y2: y, stroke: '#000', 'stroke-width': 2.5, 'marker-end': 'url(#ahSq)'});
+      const th = Math.acos(m / L) * 180 / Math.PI;
+      el('text', {x: tx, y: 92 + (l - m) * 23, 'font-size': 15},
+        `m = ${m > 0 ? '+' : m < 0 ? '−' : ''}${Math.abs(m)} : θ = ${th.toFixed(1)}°`);
+    }
+  }
+  inp.addEventListener('input', draw);
+  draw();
+})();
+</script>
+
+<h3>아인슈타인-드하스 실험</h3>
+<ul>
+<li>배치: 가는 실에 매단 철 원통 + 둘레의 솔레노이드</li>
+<li>$B = 0$: 원자 $\vec\mu$ 제멋대로 → 원통 알짜 각운동량 0</li>
+<li>$\vec B$ 걸면: $\vec\mu$가 $\vec B$와 정렬 → 원자 각운동량도 한 방향 정렬 → 보존 위해 원통 전체가 회전</li>
+<li>결론: <mark>원자의 각운동량과 자기 모멘트는 결합</mark>(coupled)</li>
+</ul>
+
+<h2>스핀</h2>
+
+<h3>스핀 각운동량과 스핀 자기 모멘트</h3>
+
+$$S = \sqrt{s(s+1)}\,\hbar,\qquad S_z = m_s\hbar$$
+<p class="cond">조건: <mark>$s = \tfrac12$</mark>, $m_s = \pm s = \pm\tfrac12$</p>
+<ul class="sym">
+<li>$S$: <mark>스핀 각운동량</mark>(spin angular momentum) 크기 (J·s), $S_z$: 그 $z$ 성분 (J·s)</li>
+<li>$s$: <strong>스핀 양자수(spin quantum number)</strong>, $m_s$: <strong>스핀 자기 양자수(spin magnetic quantum number)</strong></li>
+</ul>
+
+$$\vec\mu_s = -\frac{e}{m}\vec S,\qquad \mu_s = \frac{e}{m}\sqrt{s(s+1)}\,\hbar,\qquad \mu_{s,z} = -\frac{e}{m}m_s\hbar = -2m_s\mu_B = \mp\mu_B$$
+<ul class="sym">
+<li>$\vec\mu_s$: 스핀 자기 쌍극자 모멘트 (J/T), $\mu_{s,z}$: 그 $z$ 성분 (J/T)</li>
+</ul>
+<ul>
+<li>스핀: 궤도 운동과 무관한 <strong>고유 성질</strong>. 전자·양성자·중성자 모두 $s = \tfrac12$</li>
+<li>$m_s = +\tfrac12$: <mark>스핀 업</mark>(spin up), $m_s = -\tfrac12$: <mark>스핀 다운</mark>(spin down)</li>
+<li>$S = \tfrac{\sqrt3}{2}\hbar$, $S_z = \pm\tfrac12\hbar$ → $\cos\theta = \pm1/\sqrt3$, $\theta = 54.7°$ 또는 $125.3°$</li>
+<li>전자: <mark>$\vec\mu_s$와 $\vec S$ 반대 방향</mark></li>
+<li>비례 계수 $e/m$ = 궤도($e/2m$)의 2배 → <mark>$\vert\mu_{s,z}\vert = \mu_B$</mark> 정확히</li>
+</ul>
+
+<h3>전자의 양자수</h3>
+<table>
+<thead><tr><th>양자수</th><th>기호</th><th>허용값</th><th>관련 물리량</th></tr></thead>
+<tbody>
+<tr><td>주양자수</td><td>$n$</td><td>$1, 2, 3, \dots$</td><td>핵으로부터의 거리(에너지)</td></tr>
+<tr><td>궤도 양자수</td><td>$\ell$</td><td>$0, 1, \dots, n-1$</td><td>궤도 각운동량 크기</td></tr>
+<tr><td>궤도 자기 양자수</td><td>$m_\ell$</td><td>$0, \pm1, \dots, \pm\ell$</td><td>궤도 각운동량의 $z$ 성분</td></tr>
+<tr><td>스핀 양자수</td><td>$s$</td><td>$\tfrac12$</td><td>스핀 각운동량 크기</td></tr>
+<tr><td>스핀 자기 양자수</td><td>$m_s$</td><td>$\pm\tfrac12$</td><td>스핀 각운동량의 $z$ 성분</td></tr>
+</tbody>
+</table>
+<ul>
+<li>$s$는 항상 $\tfrac12$ → <mark>상태 구별은 $n, \ell, m_\ell, m_s$ 넷</mark></li>
+</ul>
+
+<h3>다전자 원자의 전체 각운동량</h3>
+
+$$\vec J = (\vec L_1 + \vec L_2 + \cdots + \vec L_Z) + (\vec S_1 + \vec S_2 + \cdots + \vec S_Z)$$
+<ul class="sym">
+<li>$\vec J$: <mark>전체 각운동량</mark>(total angular momentum) (J·s), $Z$: 원자 번호(중성 원자의 전자 수)</li>
+</ul>
+<ul>
+<li><mark>유효 자기 쌍극자 모멘트</mark>(effective magnetic dipole moment) $\vec\mu_{\text{eff}}$: 전자 자기 모멘트 벡터합의 $-\vec J$ 방향 성분</li>
+<li>$\vec\mu_{\text{eff}}$는 $\vec J$와 반대 방향</li>
+</ul>
+
+<h2>슈테른-게를라흐 실험</h2>
+
+<h3>불균일 자기장 속 자기 쌍극자에 작용하는 힘</h3>
+
+$$U = -\vec\mu\cdot\vec B,\qquad \vec F = -\nabla U = \nabla(\vec\mu\cdot\vec B)$$
+$$F_z = \mu_z\frac{\partial B_z}{\partial z}$$
+<p class="cond">조건: <mark>중성</mark> 원자, $z$ 방향으로 세기가 변하는 <mark>불균일</mark> 자기장($\vec\mu\cdot\vec B \approx \mu_z B_z$)</p>
+<ul class="sym">
+<li>$F_z$: 원자가 받는 힘의 $z$ 성분 (N), $\mu_z$: 원자 자기 쌍극자 모멘트의 $z$ 성분 (J/T)</li>
+<li>$\partial B_z/\partial z$: 자기장의 $z$ 방향 기울기 (T/m), $U$: 퍼텐셜 에너지 (J)</li>
+</ul>
+<ul>
+<li>균일 자기장: $\nabla(\vec\mu\cdot\vec B) = 0$ → 돌림힘만, <mark>알짜 힘 0</mark></li>
+<li>원자가 전하를 띠면 로렌츠 힘 $q\vec v\times\vec B$가 압도 → 중성 원자 사용</li>
+<li>$\partial B_z/\partial z \gt 0$: $\mu_z \gt 0$ → $F_z \gt 0$(위), $\mu_z \lt 0$ → $F_z \lt 0$(아래)</li>
+<li>휘는 정도 → $\mu_z$ 측정. $\vec\mu \propto \vec S$면 곧 스핀의 $z$ 성분 측정</li>
+</ul>
+
+<h3>실험 결과</h3>
+<ul>
+<li>은 원자 빔: 오븐 → 슬릿 → 전자석 극 사이(불균일 $\vec B$) → 검출판</li>
+<li>고전 예상: $\mu_z$ 연속($-\mu \lt \mu_z \lt \mu$) → <strong>연속적인 띠</strong></li>
+<li>관측: <mark>두 갈래로 갈라진 빔</mark> → <mark>전자 스핀 각운동량은 양자화</mark></li>
+<li>은 $[\text{Kr}]4d^{10}5s$: 닫힌 버금껍질(알짜 각운동량 0) + $5s$ 전자($\ell = 0$) → 각운동량이 오직 스핀($s = \tfrac12$)에서 나옴</li>
+<li>전자석 끄면 <strong>한 줄</strong>, 켜면 <strong>두 줄</strong>: 두 줄 = $\vec\mu$가 외부 자기장과 평행·반평행</li>
+</ul>
+
+<figure>
+<svg viewBox="0 0 640 260">
+  <defs>
+    <marker id="ahSG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker>
+  </defs>
+  <line x1="30" y1="70" x2="30" y2="22" stroke="#000" stroke-width="2" marker-end="url(#ahSG)"/>
+  <text x="40" y="30" font-size="15">z</text>
+  <rect x="20" y="115" width="60" height="50" fill="#eee" stroke="#000"/>
+  <text x="50" y="190" font-size="15" text-anchor="middle">오븐</text>
+  <line x1="125" y1="105" x2="125" y2="132" stroke="#000" stroke-width="3"/>
+  <line x1="125" y1="148" x2="125" y2="175" stroke="#000" stroke-width="3"/>
+  <text x="125" y="200" font-size="15" text-anchor="middle">슬릿</text>
+  <polygon points="300,60 470,60 470,100 385,125 300,100" fill="#bbb" stroke="#000"/>
+  <rect x="300" y="170" width="170" height="50" fill="#bbb" stroke="#000"/>
+  <text x="385" y="48" font-size="15" text-anchor="middle">전자석: ∂B<tspan baseline-shift="sub" font-size="75%">z</tspan>/∂z ≠ 0</text>
+  <line x1="80" y1="140" x2="300" y2="140" stroke="#000" stroke-width="2"/>
+  <path d="M300,140 Q470,140 590,62" fill="none" stroke="#000" stroke-width="2"/>
+  <path d="M300,140 Q470,140 590,218" fill="none" stroke="#000" stroke-width="2"/>
+  <rect x="585" y="30" width="10" height="210" fill="#eee" stroke="#000"/>
+  <circle cx="590" cy="62" r="6" fill="#000"/>
+  <circle cx="590" cy="218" r="6" fill="#000"/>
+  <text x="520" y="70" font-size="15" text-anchor="end">μ<tspan baseline-shift="sub" font-size="75%">z</tspan> &gt; 0</text>
+  <text x="520" y="222" font-size="15" text-anchor="end">μ<tspan baseline-shift="sub" font-size="75%">z</tspan> &lt; 0</text>
+  <text x="590" y="256" font-size="15" text-anchor="middle">검출판</text>
+</svg>
+<figcaption>슈테른-게를라흐 장치: 은 원자 빔이 $\mu_z$ 부호에 따라 두 점으로 갈라짐.</figcaption>
+</figure>
+
+<h2>자기 공명</h2>
+
+$$U = -\vec\mu\cdot\vec B:\qquad U_{\text{업}} = -\mu_z B,\qquad U_{\text{다운}} = +\mu_z B,\qquad \Delta E = 2\mu_z B$$
+$$hf = 2\mu_z B$$
+<p class="cond">조건: 양성자가 $+z$ 방향 자기장 $B$ 속에 있음</p>
+<ul class="sym">
+<li>$f$: 흡수되는 광자의 진동수 (Hz), 파장 $\lambda = c/f$</li>
+<li>$\mu_z$: 양성자 자기 모멘트의 $z$ 성분 크기 (J/T), $B$: 양성자가 느끼는 자기장 (T)</li>
+</ul>
+<ul>
+<li>양성자는 양전하 → <mark>$\vec\mu$가 $\vec S$와 같은 방향</mark></li>
+<li>$\vec\mu \parallel \vec B$(스핀 업): 에너지 최소, 반평행(스핀 다운): 최대</li>
+<li>$B\uparrow$ → $\Delta E\uparrow$ → 흡수 $f\uparrow$ ($\Delta E \propto B$)</li>
+<li><mark>자기 공명</mark>(magnetic resonance) = <strong>핵자기 공명(NMR)</strong>: $hf = \Delta E$인 광자 흡수 → $S_z$ 뒤집힘 = <mark>스핀 뒤집기</mark>(spin-flipping)</li>
+</ul>
+
+$$hf = 2\mu_z(B_{\text{ext}} + B_{\text{loc}})$$
+<ul class="sym">
+<li>$B_{\text{ext}}$: 외부 자기장 (T), $B_{\text{loc}}$: 주변 원자·핵의 자기 모멘트가 만드는 국소 자기장 (T)</li>
+</ul>
+<ul>
+<li>NMR 측정: $f$ 고정, $B_{\text{ext}}$ 변화 → 흡수 봉우리 그래프 = <mark>NMR 스펙트럼</mark></li>
+<li>봉우리 위치 ← $B_{\text{loc}}$ ← 양성자 주변 환경 → 물질 식별</li>
+</ul>
+
+<figure>
+<svg viewBox="0 0 640 320">
+  <defs>
+    <marker id="ahNm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker>
+  </defs>
+  <line x1="80" y1="295" x2="80" y2="20" stroke="#000" stroke-width="1.5" marker-end="url(#ahNm)"/>
+  <line x1="80" y1="295" x2="440" y2="295" stroke="#000" stroke-width="1.5" marker-end="url(#ahNm)"/>
+  <text x="65" y="30" font-size="15" text-anchor="end">E</text>
+  <text x="440" y="315" font-size="15" text-anchor="middle">B</text>
+  <text x="74" y="165" font-size="14" text-anchor="end">B = 0</text>
+  <line x1="80" y1="160" x2="420" y2="160" stroke="#ccc" stroke-dasharray="3 3"/>
+  <line x1="80" y1="160" x2="420" y2="40" stroke="#000" stroke-width="2" stroke-dasharray="7 4"/>
+  <line x1="80" y1="160" x2="420" y2="280" stroke="#000" stroke-width="2"/>
+  <text x="428" y="45" font-size="15">스핀 다운: U = +μ<tspan baseline-shift="sub" font-size="75%">z</tspan>B</text>
+  <text x="428" y="285" font-size="15">스핀 업: U = −μ<tspan baseline-shift="sub" font-size="75%">z</tspan>B</text>
+  <line id="nmB" x1="250" y1="104" x2="250" y2="216" stroke="#000" stroke-width="2" marker-start="url(#ahNm)" marker-end="url(#ahNm)"/>
+  <text id="nmDE" x="260" y="165" font-size="15">ΔE = 2μ<tspan baseline-shift="sub" font-size="75%">z</tspan>B</text>
+  <text id="nmT1" x="100" y="40" font-size="15">B = 1.00 T</text>
+  <text id="nmT2" x="100" y="64" font-size="15">f = 42.5 MHz</text>
+</svg>
+<figcaption>자기장 속 양성자의 두 스핀 상태: 간격 $2\mu_z B$는 $B$에 비례 ($\mu_z = 1.41\times10^{-26}$ J/T).</figcaption>
+<div class="controls">
+  <label>B = <span id="nmVal">1.00</span> T <input id="nmIn" type="range" min="0.2" max="2" step="0.05" value="1"></label>
+</div>
+</figure>
+<script>
+(() => {
+  const inp = document.getElementById('nmIn');
+  const val = document.getElementById('nmVal');
+  const ln = document.getElementById('nmB');
+  const de = document.getElementById('nmDE');
+  const t1 = document.getElementById('nmT1');
+  const t2 = document.getElementById('nmT2');
+  function draw() {
+    const B = +inp.value;
+    const x = 80 + B * 170;
+    const d = B * 60;
+    ln.setAttribute('x1', x); ln.setAttribute('x2', x);
+    ln.setAttribute('y1', 160 - d); ln.setAttribute('y2', 160 + d);
+    de.setAttribute('x', x + 10);
+    de.style.display = d < 20 ? 'none' : '';
+    const f = 2 * 1.41e-26 * B / 6.63e-34;
+    val.textContent = B.toFixed(2);
+    t1.textContent = `B = ${B.toFixed(2)} T`;
+    t2.textContent = `f = ${(f / 1e6).toFixed(1)} MHz, λ = ${(3e8 / f).toFixed(2)} m`;
+  }
+  inp.addEventListener('input', draw);
+  draw();
+})();
+</script>
+
+<h2>파울리 배타 원리와 동일 입자</h2>
+
+<h3>파울리 배타 원리</h3>
+<ul>
+<li><mark>파울리 배타 원리</mark>(Pauli exclusion principle): <mark>같은 덫에 갇힌 두 전자는 같은 양자수 조합 불가</mark></li>
+<li>적용 대상: 전자, 양성자, 중성자 등 $s = \tfrac12$ 입자</li>
+</ul>
+
+<h3>교환 대칭</h3>
+
+$$\hat P_{12}f(x_1, x_2) = f(x_2, x_1),\qquad [\hat P_{12}, \hat H] = \hat P_{12}\hat H - \hat H\hat P_{12} = 0,\qquad \hat P_{12}^2 = 1$$
+$$\hat P_{12}\psi(x_1,x_2) = \psi(x_2,x_1) = \begin{cases} +\psi(x_1,x_2) & \text{보존(boson)} \\ -\psi(x_1,x_2) & \text{페르미온(fermion)} \end{cases}$$
+<p class="cond">조건: 두 입자가 <mark>동일 입자</mark>($V(x_1,x_2) = V(x_2,x_1)$)</p>
+<ul class="sym">
+<li>$\hat P_{12}$: <mark>교환 연산자</mark>(exchange operator), 두 입자의 좌표를 맞바꿈</li>
+<li>$\hat H$: 해밀토니안, $x_1, x_2$: 입자 1, 2의 좌표</li>
+</ul>
+<ul>
+<li>양자역학의 동일 입자: <mark>구별 불가능</mark>(indistinguishable), 맞바꿔도 슈뢰딩거 방정식 불변</li>
+<li>$\hat P_{12}$와 $\hat H$ 교환 가능 → 동시 고유상태 존재, 고윳값 $\pm1$</li>
+</ul>
+
+<table>
+<thead><tr><th>입자</th><th>교환 대칭</th><th>두 입자 파동함수 (상태 $a$, $b$)</th></tr></thead>
+<tbody>
+<tr><td>고전 입자</td><td>제약 없음</td><td>$\psi_a(x_1)\psi_b(x_2)$ 또는 $\psi_b(x_1)\psi_a(x_2)$</td></tr>
+<tr><td>보존</td><td>대칭</td><td>$\psi_+ = A[\psi_a(x_1)\psi_b(x_2) + \psi_b(x_1)\psi_a(x_2)]$</td></tr>
+<tr><td>페르미온</td><td>반대칭</td><td>$\psi_- = A[\psi_a(x_1)\psi_b(x_2) - \psi_b(x_1)\psi_a(x_2)]$</td></tr>
+</tbody>
+</table>
+<ul>
+<li>$A$: 규격화 상수. $\psi_a, \psi_b$ 정규직교면 $A = 1/\sqrt2$</li>
+<li>$\psi_a = \psi_b$면 $\psi_- = 0$ → <mark>동일한 페르미온 둘은 같은 상태 불가</mark> (배타 원리)</li>
+<li><mark>반정수 스핀 = 페르미온, 정수 스핀 = 보존</mark>. 전자·양성자·중성자는 페르미온</li>
+</ul>
+
+<h2>덫에 갇힌 여러 전자</h2>
+
+$$E_{n} = \frac{h^2}{8mL^2}n^2\quad(\text{1차원 우물}),\qquad E_{n_x,n_y} = \frac{h^2}{8mL^2}(n_x^2+n_y^2) = \frac{\hbar^2\pi^2}{2mL^2}(n_x^2+n_y^2)\quad(\text{2차원 정사각형})$$
+$$E_{n_x,n_y,n_z} = \frac{h^2}{8mL^2}(n_x^2+n_y^2+n_z^2)\quad(\text{3차원 정육면체})$$
+<p class="cond">조건: 무한 퍼텐셜 우물, 전자끼리 상호작용 무시, $n_x, n_y, n_z = 1, 2, 3, \dots$</p>
+<ul class="sym">
+<li>$L$: 우물 한 변 길이 (m), $m$: 전자 질량 (kg)</li>
+</ul>
+<ul>
+<li>각 전자: 한 전자일 때의 준위 그대로 사용</li>
+<li>공간 양자수가 같은 상태: $m_s = \pm\tfrac12$ → <mark>스핀이 반대인 전자 둘까지만</mark></li>
+<li><mark>축퇴</mark>(degenerate): 서로 다른 양자수 조합이 같은 에너지 → 상태 수만큼 전자 더 수용</li>
+<li><strong>꽉 참(full)</strong>: 전자 더 못 들어감, <strong>빔(empty)</strong>: 전자 없음, <strong>부분적으로 참(partially occupied)</strong>: 그 사이</li>
+<li><mark>전자 배치</mark>(electron configuration): 전자가 차지한 준위·양자수 조합의 나열</li>
+<li>바닥상태: 가장 낮은 준위부터 채움, 에너지 = 모든 전자 에너지의 합</li>
+<li>2차원 정사각형($h^2/8mL^2$ 단위): $E_{1,1} = 2$, $E_{1,2} = E_{2,1} = 5$, $E_{2,2} = 8$, $E_{1,3} = E_{3,1} = 10$, $E_{2,3} = E_{3,2} = 13$</li>
+<li>정사각형: <mark>$n_x \ne n_y$인 준위는 2중 축퇴</mark> → 전자 4개</li>
+</ul>
+
+<figure>
+<svg viewBox="0 0 640 310">
+  <g id="wlG"></g>
+</svg>
+<figcaption>상호작용 없는 전자 $N$개를 2차원 정사각형 우물에 넣은 바닥상태 (에너지 단위 $h^2/8mL^2$).</figcaption>
+<div class="controls">
+  <label>전자 수 $N$ = <span id="wlVal">7</span> <input id="wlIn" type="range" min="1" max="16" step="1" value="7"></label>
+</div>
+</figure>
+<script>
+(() => {
+  const g = document.getElementById('wlG');
+  const inp = document.getElementById('wlIn');
+  const val = document.getElementById('wlVal');
+  const NS = 'http://www.w3.org/2000/svg';
+  const el = (tag, attrs, text) => {
+    const e = document.createElementNS(NS, tag);
+    for (const k in attrs) e.setAttribute(k, attrs[k]);
+    if (text !== undefined) e.textContent = text;
+    g.appendChild(e);
+    return e;
+  };
+  const levels = [
+    {E: 2, deg: 1, lab: 'E₁,₁'},
+    {E: 5, deg: 2, lab: 'E₁,₂ = E₂,₁'},
+    {E: 8, deg: 1, lab: 'E₂,₂'},
+    {E: 10, deg: 2, lab: 'E₁,₃ = E₃,₁'},
+    {E: 13, deg: 2, lab: 'E₂,₃ = E₃,₂'}
+  ];
+  const yOf = E => 290 - E * 18.5;
+  const arrow = (x, y, up) => {
+    const y1 = up ? y + 12 : y - 12, y2 = up ? y - 12 : y + 12;
+    el('line', {x1: x, y1: y1, x2: x, y2: y2, stroke: '#000', 'stroke-width': 2});
+    const t = up ? y2 : y2, s = up ? 1 : -1;
+    el('polygon', {points: `${x},${t} ${x - 5},${t + 8 * s} ${x + 5},${t + 8 * s}`, fill: '#000'});
+  };
+  function draw() {
+    const N = +inp.value;
+    val.textContent = N;
+    g.innerHTML = '';
+    el('line', {x1: 90, y1: 295, x2: 90, y2: 20, stroke: '#000', 'stroke-width': 1.5});
+    el('text', {x: 98, y: 22, 'font-size': 15}, 'E (h²/8mL²)');
+    let left = N, total = 0;
+    const status = [];
+    for (const lv of levels) {
+      const y = yOf(lv.E);
+      el('text', {x: 80, y: y + 5, 'font-size': 14, 'text-anchor': 'end'}, lv.E);
+      el('text', {x: 285, y: y + 5, 'font-size': 14}, lv.lab);
+      const cap = 2 * lv.deg;
+      const n = Math.min(left, cap);
+      left -= n; total += n * lv.E;
+      for (let k = 0; k < lv.deg; k++) {
+        const x0 = 115 + k * 85;
+        el('line', {x1: x0, y1: y, x2: x0 + 65, y2: y, stroke: n > 0 ? '#000' : '#aaa', 'stroke-width': 2});
+        const inThis = Math.max(0, Math.min(2, n - 2 * k));
+        if (inThis >= 1) arrow(x0 + 25, y, true);
+        if (inThis >= 2) arrow(x0 + 41, y, false);
+      }
+      status.push(`E = ${lv.E} : ` + (n === 0 ? '빔' : n === cap ? '꽉 참' : '부분적으로 참'));
+    }
+    el('text', {x: 470, y: 50, 'font-size': 16, 'font-weight': 700}, `전자 ${N}개`);
+    el('text', {x: 470, y: 76, 'font-size': 15}, '바닥상태 에너지');
+    el('text', {x: 470, y: 100, 'font-size': 15}, `= ${total} h²/8mL²`);
+    status.forEach((s, i) => el('text', {x: 470, y: 140 + i * 24, 'font-size': 15, fill: '#555'}, s));
+  }
+  inp.addEventListener('input', draw);
+  draw();
+})();
+</script>
+
+<h2>주기율표</h2>
+
+<h3>껍질과 버금껍질</h3>
+
+$$N_{\text{버금껍질}} = 2(2\ell+1),\qquad N_{\text{껍질}} = \sum_{\ell=0}^{n-1}2(2\ell+1) = 2n^2$$
+<ul class="sym">
+<li>$N$: 들어갈 수 있는 상태(전자) 수. $m_\ell$ $2\ell+1$개 × $m_s$ 2개</li>
+</ul>
+<ul>
+<li>다전자 원자: 상태는 $n, \ell, m_\ell, m_s$로 구별. 퍼텐셜이 핵 전하와 <strong>다른 모든 전자의 전하·위치</strong>에 의존 → 수소와 다른 파동함수, 슈뢰딩거 방정식은 컴퓨터로 수치 해</li>
+<li><mark>껍질</mark>(shell): $n$이 같은 상태들. <mark>버금껍질</mark>(subshell): $n$과 $\ell$이 같은 상태들</li>
+<li>버금껍질 안 상태들은 거의 같은 에너지. <mark>에너지는 주로 $n$, 약하게 $\ell$에 의존</mark></li>
+<li>예: $n = 2$ → $\ell = 0$(1개) + $\ell = 1$(3개) = 공간 상태 4개, 스핀까지 8개</li>
+<li>표기 $2p^6$: $n = 2$, $\ell = 1$ 버금껍질에 전자 6개</li>
+<li>주기율표: 원자 번호 순으로, 낮은 에너지 버금껍질부터 배타 원리가 허용하는 만큼 채움</li>
+<li><mark>닫힌 껍질</mark>(closed shell)·<mark>닫힌 버금껍질</mark>: 최대 개수로 꽉 참 → $m_\ell, m_s$ 상쇄 → 알짜 각운동량·자기 모멘트 0</li>
+</ul>
+
+<table>
+<thead><tr><th>$\ell$</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr></thead>
+<tbody><tr><td>문자</td><td>s</td><td>p</td><td>d</td><td>f</td><td>g</td><td>h</td></tr></tbody>
+</table>
+
+<h3>원소의 종류별 전자 배치</h3>
+<table>
+<thead><tr><th>원소</th><th>전자 배치</th><th>구조</th><th>성질</th></tr></thead>
+<tbody>
+<tr><td>네온(비활성 기체)</td><td>$1s^2\,2s^2\,2p^6$</td><td>세 버금껍질 모두 닫힘</td><td>반응 거의 없음, 알짜 각운동량 0, 이온화 에너지 높음</td></tr>
+<tr><td>소듐(알칼리 금속)</td><td>$[\text{Ne}]\,3s^1$</td><td>닫힌 네온형 핵심(core) + <mark>원자가 전자</mark>(valence electron) 하나($\ell = 0$)</td><td>각운동량·자기 모멘트가 이 한 전자의 스핀에서만 나옴, 화학적으로 활발</td></tr>
+<tr><td>염소(할로젠)</td><td>$[\text{Ne}]\,3s^2\,3p^5$</td><td>$3p$가 하나 모자란 "구멍"</td><td>전자를 쉽게 받음, 화학적으로 활발</td></tr>
+<tr><td>철(전이 금속)</td><td>$[\text{Ar}]\,3d^6\,4s^2$</td><td>18개는 아르곤형, 8개 중 6개 $3d$, 2개 $4s$</td><td>$3d$ 덜 찼어도 $4s$에 들어감: <mark>$3d^6 4s^2$가 $3d^8$보다 에너지 낮음</mark></td></tr>
+</tbody>
+</table>
+
+<h2>X선</h2>
+
+<h3>연속 X선과 차단 파장</h3>
+
+$$K_0 = hf_{\max} = \frac{hc}{\lambda_{\min}}\quad\Longrightarrow\quad \lambda_{\min} = \frac{hc}{K_0}$$
+<p class="cond">조건: 입사 전자가 <mark>한 번의 충돌에서 운동 에너지를 모두 잃을 때</mark></p>
+<ul class="sym">
+<li>$\lambda_{\min}$: <mark>차단 파장</mark>(cutoff wavelength) (m)</li>
+<li>$K_0$: 입사 전자의 운동 에너지 (J 또는 eV), $hc = 1240$ eV·nm $= 1240$ keV·pm</li>
+</ul>
+<ul>
+<li>X선: 파장 약 0.01–10 nm, 진동수 $3\times10^{16}$–$3\times10^{19}$ Hz, 광자 에너지 0.1–100 keV</li>
+<li>환산: 300 nm ↔ $10^{15}$ Hz ↔ 4.13 eV, 300 pm ↔ $10^{18}$ Hz ↔ 4.13 keV</li>
+<li>발생: 수십 keV로 가속한 전자를 고체 표적에 충돌</li>
+<li><mark>연속 X선 스펙트럼</mark>: 전자가 표적 원자 근처에서 휘며 운동 에너지 일부 $\Delta K$를 잃고 광자 방출, $hf = \Delta K$ (표적 원자 반동 무시)</li>
+<li><mark>차단 파장은 표적 물질과 무관</mark>, $K_0$만으로 결정. $K_0\uparrow$ → $\lambda_{\min}\downarrow$</li>
+<li>$\lambda \lt \lambda_{\min}$: X선 없음</li>
+</ul>
+
+<figure>
+<svg viewBox="0 0 640 300">
+  <g id="xrG"></g>
+</svg>
+<figcaption>몰리브데넘 표적의 X선 스펙트럼 개형: $K_0$를 바꾸면 $\lambda_{\min}$만 움직이고 $K_\alpha$·$K_\beta$ 위치는 고정.</figcaption>
+<div class="controls">
+  <label>$K_0$ = <span id="xrVal">35</span> keV <input id="xrIn" type="range" min="15" max="50" step="1" value="35"></label>
+</div>
+</figure>
+<script>
+(() => {
+  const g = document.getElementById('xrG');
+  const inp = document.getElementById('xrIn');
+  const val = document.getElementById('xrVal');
+  const NS = 'http://www.w3.org/2000/svg';
+  const el = (tag, attrs, text) => {
+    const e = document.createElementNS(NS, tag);
+    for (const k in attrs) e.setAttribute(k, attrs[k]);
+    if (text !== undefined) e.textContent = text;
+    g.appendChild(e);
+    return e;
+  };
+  const X = l => 60 + (l - 20) * 6.75;
+  const Y0 = 250;
+  function draw() {
+    const K0 = +inp.value;
+    val.textContent = K0;
+    const lmin = 1240 / K0;
+    const peaks = K0 >= 20;
+    g.innerHTML = '';
+    el('line', {x1: 60, y1: Y0, x2: 600, y2: Y0, stroke: '#000', 'stroke-width': 1.5});
+    el('line', {x1: 60, y1: Y0, x2: 60, y2: 40, stroke: '#000', 'stroke-width': 1.5});
+    el('text', {x: 68, y: 52, 'font-size': 15}, '세기');
+    for (const t of [20, 40, 60, 80, 100]) {
+      el('line', {x1: X(t), y1: Y0, x2: X(t), y2: Y0 + 5, stroke: '#000'});
+      el('text', {x: X(t), y: Y0 + 21, 'font-size': 14, 'text-anchor': 'middle'}, t);
+    }
+    el('text', {x: 330, y: 294, 'font-size': 15, 'text-anchor': 'middle'}, '파장 (pm)');
+    let d = '';
+    for (let l = 20; l <= 100; l += 0.2) {
+      let I = 0;
+      if (l > lmin) { const r = l / lmin; I = 360 * (r - 1) / (r * r); }
+      if (peaks) {
+        I += 110 * Math.exp(-((l - 71) ** 2) / 1.2);
+        I += 60 * Math.exp(-((l - 63) ** 2) / 1.2);
+      }
+      d += (d ? ' L' : 'M') + X(l).toFixed(1) + ',' + (Y0 - I).toFixed(1);
+    }
+    el('path', {d: d, fill: 'none', stroke: '#000', 'stroke-width': 2});
+    el('line', {x1: X(lmin), y1: Y0, x2: X(lmin), y2: 70, stroke: '#777', 'stroke-dasharray': '5 4'});
+    el('text', {x: X(lmin), y: 64, 'font-size': 15, 'text-anchor': 'middle', fill: '#555'}, 'λmin');
+    el('text', {x: 340, y: 24, 'font-size': 16, 'font-weight': 700, 'text-anchor': 'middle'},
+      `K₀ = ${K0} keV, λmin = ${lmin.toFixed(1)} pm`);
+    if (peaks) {
+      let yA = 0, yB = 0;
+      {
+        const r = 71 / lmin; yA = Y0 - (71 > lmin ? 360 * (r - 1) / (r * r) : 0) - 110;
+        const r2 = 63 / lmin; yB = Y0 - (63 > lmin ? 360 * (r2 - 1) / (r2 * r2) : 0) - 60;
+      }
+      el('text', {x: X(71) + 10, y: yA + 20, 'font-size': 15}, 'Kα');
+      el('text', {x: X(63) - 10, y: yB + 18, 'font-size': 15, 'text-anchor': 'end'}, 'Kβ');
+    } else {
+      el('text', {x: 440, y: 130, 'font-size': 15, 'text-anchor': 'middle', fill: '#555'}, 'K₀ < 20 keV: 특성 봉우리 없음');
+    }
+  }
+  inp.addEventListener('input', draw);
+  draw();
+})();
+</script>
+
+<h3>특성 X선</h3>
+
+$$\lambda = \frac{hc}{\Delta E}$$
+<ul class="sym">
+<li>$\Delta E$: 구멍이 옮겨 가는 두 껍질 준위의 에너지 차 (J 또는 eV)</li>
+</ul>
+<ul>
+<li><mark>특성 X선</mark>(characteristic x-ray): 연속 스펙트럼 위 봉우리 $K_\alpha, K_\beta$, 표적 원소마다 고유한 파장</li>
+<li>발생: 입사 전자가 깊은 껍질(예: $K$ 껍질, $n = 1$) 전자를 튕겨 <strong>구멍(hole)</strong> 생성 → 위 껍질 전자가 구멍으로 떨어지며 X선 방출</li>
+<li>구멍의 에너지: $K$ 구멍이 가장 높음(몰리브데넘 약 20 keV). <mark>구멍의 전이</mark>로 표현</li>
+<li>$K_\alpha$: 구멍 $K\to L$, $K_\beta$: $K\to M$, $L_\alpha$: $L\to M$, $L_\beta$: $L\to N$</li>
+<li>$K_0 \lt$ $K$ 껍질 결합 에너지 → $K$ 구멍 못 만듦 → 특성 봉우리 없음</li>
+</ul>
+
+<figure>
+<svg viewBox="0 0 640 290">
+  <defs>
+    <marker id="ahKx" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker>
+  </defs>
+  <line x1="110" y1="280" x2="110" y2="20" stroke="#000" stroke-width="1.5" marker-end="url(#ahKx)"/>
+  <text x="100" y="30" font-size="15" text-anchor="end">구멍</text>
+  <text x="100" y="50" font-size="15" text-anchor="end">에너지</text>
+  <line x1="150" y1="40" x2="470" y2="40" stroke="#000" stroke-width="2"/>
+  <line x1="150" y1="190" x2="470" y2="190" stroke="#000" stroke-width="2"/>
+  <line x1="150" y1="225" x2="470" y2="225" stroke="#000" stroke-width="2"/>
+  <line x1="150" y1="260" x2="470" y2="260" stroke="#000" stroke-width="2"/>
+  <text x="480" y="45" font-size="15">K (n = 1)</text>
+  <text x="480" y="195" font-size="15">L (n = 2)</text>
+  <text x="480" y="230" font-size="15">M (n = 3)</text>
+  <text x="480" y="265" font-size="15">N (n = 4)</text>
+  <line x1="200" y1="40" x2="200" y2="188" stroke="#000" stroke-width="2" marker-end="url(#ahKx)"/>
+  <text x="210" y="120" font-size="15">Kα</text>
+  <line x1="270" y1="40" x2="270" y2="223" stroke="#000" stroke-width="2" marker-end="url(#ahKx)"/>
+  <text x="280" y="120" font-size="15">Kβ</text>
+  <line x1="350" y1="190" x2="350" y2="223" stroke="#555" stroke-width="2" marker-end="url(#ahKx)"/>
+  <text x="358" y="215" font-size="14" fill="#555">Lα</text>
+  <line x1="420" y1="190" x2="420" y2="258" stroke="#555" stroke-width="2" marker-end="url(#ahKx)"/>
+  <text x="428" y="215" font-size="14" fill="#555">Lβ</text>
+</svg>
+<figcaption>구멍의 에너지 준위와 특성 X선 전이 (화살표 = 구멍이 옮겨 가는 방향, 세로 눈금 비균일).</figcaption>
+</figure>
+
+<h3>모즐리 그래프</h3>
+
+$$E_n = -\frac{\text{Ry}}{n^2}Z^2,\qquad \text{Ry} = \frac{\hbar^2}{2m_e a_B^2} = \frac{e^2}{8\pi\varepsilon_0 a_B} = \frac{m_e e^4}{8\varepsilon_0^2 h^2} \approx 13.6\ \text{eV},\qquad a_B = \frac{\varepsilon_0 h^2}{\pi m_e e^2} \approx 0.529\ \text{Å}$$
+<p class="cond">조건: 핵 전하 $Ze$, 전자 하나(보어 모형), $n = 1, 2, 3, \dots$</p>
+<ul class="sym">
+<li>$E_n$: 준위 에너지 (J), Ry: 뤼드베리 에너지, $a_B$: 보어 반지름 (m)</li>
+<li>$m_e$: 전자 질량 (kg), $\varepsilon_0$: 진공의 유전율 (F/m)</li>
+</ul>
+
+$$hf_{K_\alpha} = \text{Ry}(Z-1)^2\left(\frac{1}{1^2} - \frac{1}{2^2}\right) = \frac34\text{Ry}(Z-1)^2$$
+$$\sqrt f = c\,(Z-1),\qquad c = \sqrt{\frac{3\,\text{Ry}}{4h}} \approx 4.97\times10^{7}\ \text{Hz}^{1/2}$$
+<p class="cond">조건: $K_\alpha$ 선($n = 2\to n = 1$), $Z_{\text{eff}} \approx Z - 1$</p>
+<ul class="sym">
+<li>$f$: $K_\alpha$ X선의 진동수 (Hz), $Z$: 표적 원소의 원자 번호</li>
+<li>$\text{Ry}/h \approx 3.29\times10^{15}$ Hz</li>
+</ul>
+<ul>
+<li>$E_n \propto Z^2$: <mark>에너지는 핵 전하의 제곱에 비례</mark></li>
+<li><mark>가림 효과</mark>(screening effect): 다른 전자들이 핵 양전하를 일부 상쇄 → <mark>유효 핵전하 $Z_{\text{eff}} \lt Z$</mark></li>
+<li>$K_\alpha$: $K$ 껍질에 전자 하나 남아 핵 전하 $e$만큼 가림 → $Z_{\text{eff}} \approx Z - 1$</li>
+<li><mark>모즐리 그래프</mark>: $\sqrt f$ 대 $Z$ → <mark>직선</mark>(일차 관계), $Z = 1$에서 0</li>
+<li>결론: <mark>원자 번호 $Z$ = 핵의 전하 수</mark>, 원소 순서는 원자량이 아니라 $Z$. 특성 X선으로 시료의 $Z$ 측정</li>
+</ul>
+
+<figure>
+<svg viewBox="0 0 640 310">
+  <line x1="70" y1="265" x2="610" y2="265" stroke="#000" stroke-width="1.5"/>
+  <line x1="70" y1="265" x2="70" y2="25" stroke="#000" stroke-width="1.5"/>
+  <text x="78" y="22" font-size="15">√f (10⁹ Hz<tspan baseline-shift="super" font-size="75%">1/2</tspan>)</text>
+  <g font-size="14" text-anchor="end">
+    <text x="62" y="270">0</text><text x="62" y="224">0.5</text><text x="62" y="178">1.0</text>
+    <text x="62" y="132">1.5</text><text x="62" y="86">2.0</text><text x="62" y="40">2.5</text>
+  </g>
+  <g stroke="#000">
+    <line x1="66" y1="219" x2="70" y2="219"/><line x1="66" y1="173" x2="70" y2="173"/>
+    <line x1="66" y1="127" x2="70" y2="127"/><line x1="66" y1="81" x2="70" y2="81"/><line x1="66" y1="35" x2="70" y2="35"/>
+  </g>
+  <g font-size="14" text-anchor="middle">
+    <text x="176" y="284">10</text><text x="282" y="284">20</text><text x="388" y="284">30</text>
+    <text x="494" y="284">40</text><text x="600" y="284">50</text>
+  </g>
+  <text x="340" y="304" font-size="15" text-anchor="middle">원자 번호 Z</text>
+  <line x1="80.6" y1="265" x2="600" y2="41" stroke="#777" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <g fill="#000">
+    <circle cx="207.8" cy="210.2" r="5"/><circle cx="282" cy="178.1" r="5"/>
+    <circle cx="345.6" cy="150.9" r="5"/><circle cx="377.4" cy="137.2" r="5"/>
+    <circle cx="494" cy="86.8" r="5"/><circle cx="568.2" cy="54.6" r="5"/>
+  </g>
+  <g font-size="14" text-anchor="end">
+    <text x="200" y="200">Al</text><text x="274" y="168">Ca</text><text x="338" y="141">Fe</text>
+    <text x="370" y="127">Cu</text><text x="486" y="77">Zr</text><text x="560" y="45">Ag</text>
+  </g>
+</svg>
+<figcaption>$K_\alpha$ 선의 모즐리 그래프: 점선 $\sqrt f = c(Z-1)$.</figcaption>
+</figure>
+
+<h2>레이저</h2>
+
+<h3>레이저 빛의 특징</h3>
+<ul>
+<li><mark>레이저</mark>(laser): light amplification by the stimulated emission of radiation, 복사의 유도 방출에 의한 빛의 증폭</li>
+<li>전구: 원자들의 방출이 시간·방향 모두 제멋대로. 레이저: 같은 시간, 같은 방향으로 맞춰짐</li>
+<li>매우 <strong>단색</strong>(파장 폭 좁음), 매우 <strong>결맞음</strong>(위상 고름), 매우 <strong>방향성</strong> 강함(잘 안 퍼짐), <strong>날카롭게 초점</strong> 가능</li>
+</ul>
+
+<h3>빛과 물질의 세 가지 상호작용</h3>
+
+$$hf = E_x - E_0$$
+<ul class="sym">
+<li>$E_0$: 낮은 상태 에너지, $E_x$: 높은 상태 에너지 (J)</li>
+</ul>
+<table>
+<thead><tr><th>과정</th><th>전</th><th>후</th></tr></thead>
+<tbody>
+<tr><td><mark>흡수</mark>(absorption)</td><td>$E_0$ 원자 + 지나가는 광자 $hf$</td><td>$E_x$ 원자, 광자 없음</td></tr>
+<tr><td><mark>자발 방출</mark>(spontaneous emission)</td><td>$E_x$ 원자</td><td>$E_0$ 원자 + 광자 $hf$ (외부 원인 없이)</td></tr>
+<tr><td><mark>유도 방출</mark>(stimulated emission)</td><td>$E_x$ 원자 + 지나가는 광자 $hf$</td><td>$E_0$ 원자 + 광자 $hf$ 두 개</td></tr>
+</tbody>
+</table>
+<ul>
+<li>유도 방출의 새 광자: <mark>원래 광자와 에너지·위상·방향 같음</mark> → 빛 증폭 = 레이저 작용의 바탕</li>
+</ul>
+
+<h3>밀도 반전</h3>
+
+$$N_x = N_0\,e^{-(E_x - E_0)/k_BT}$$
+<p class="cond">조건: <mark>열평형</mark> (볼츠만 분포)</p>
+<ul class="sym">
+<li>$N_x, N_0$: 상태 $E_x$, $E_0$에 있는 원자 수</li>
+<li>$k_B$: 볼츠만 상수 $1.38\times10^{-23}$ J/K, $T$: 온도 (K)</li>
+</ul>
+<ul>
+<li>$E_x \gt E_0$ → 평형에서는 항상 $N_x \lt N_0$ → <strong>흡수가 우세</strong></li>
+<li>$T\uparrow$ 또는 $E_x - E_0\downarrow$ → $N_x/N_0\uparrow$ (그래도 1 미만)</li>
+<li><mark>밀도 반전</mark>(population inversion): <mark>들뜬 상태 원자 수 > 바닥상태 원자 수</mark> → 유도 방출 우세. 레이저 작용에 <strong>필수</strong>, 평형으로는 불가</li>
+</ul>
+
+$$P = Rhf,\qquad I = \frac{P}{A},\qquad E = Pt$$
+<ul class="sym">
+<li>$P$: 빔의 일률 (W), $R$: 초당 방출 광자 수 (1/s), $f$: 진동수 (Hz)</li>
+<li>$I$: 세기 (W/m²), $A$: 빔 단면적 (m²), $E$: 시간 $t$ 동안 낸 에너지 (J)</li>
+</ul>
+
+<h3>3준위 레이저와 4준위 레이저</h3>
+<ul>
+<li><mark>준안정 상태</mark>(metastable state): 수명 μs–ms (보통 들뜬 상태는 10–100 ns) → 원자가 머물며 쌓임</li>
+<li><strong>광 펌핑</strong>: 빛으로 원자를 높은 준위로 올리는 것</li>
+</ul>
+
+<table>
+<thead><tr><th></th><th>3준위 레이저</th><th>4준위 레이저</th></tr></thead>
+<tbody>
+<tr><td>펌핑</td><td>$E_1 \to E_3$</td><td>$E_0 \to E_3$</td></tr>
+<tr><td>빠른 붕괴</td><td>$E_3 \to E_2$ (결맞지 않음)</td><td>$E_3 \to E_2$, $E_1 \to E_0$</td></tr>
+<tr><td>준안정 상태</td><td>$E_2$</td><td>$E_2$</td></tr>
+<tr><td>레이저 전이</td><td>$E_2 \to E_1$ (유도 방출)</td><td>$E_2 \to E_1$ (유도 방출)</td></tr>
+<tr><td>레이저 아래 준위</td><td>바닥 상태 $E_1$ (원자로 가득)</td><td>$E_1$ (거의 늘 빔)</td></tr>
+<tr><td>밀도 반전 조건</td><td>원자 절반 이상을 $E_2$로</td><td>$E_2$에 조금만 쌓여도 반전</td></tr>
+</tbody>
+</table>
+
+<figure>
+<svg viewBox="0 0 640 300">
+  <defs>
+    <marker id="ahLz" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker>
+    <marker id="ahLzG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#777"/></marker>
+  </defs>
+  <text x="170" y="22" font-size="16" font-weight="700" text-anchor="middle">3준위 레이저</text>
+  <line x1="50" y1="50" x2="300" y2="50" stroke="#000" stroke-width="2"/>
+  <line x1="50" y1="120" x2="300" y2="120" stroke="#000" stroke-width="2"/>
+  <line x1="50" y1="250" x2="300" y2="250" stroke="#000" stroke-width="2"/>
+  <text x="42" y="55" font-size="15" text-anchor="end">E₃</text>
+  <text x="42" y="125" font-size="15" text-anchor="end">E₂</text>
+  <text x="42" y="255" font-size="15" text-anchor="end">E₁</text>
+  <text x="300" y="113" font-size="14" text-anchor="end">준안정</text>
+  <text x="175" y="275" font-size="14" text-anchor="middle">바닥 상태</text>
+  <line x1="85" y1="250" x2="85" y2="56" stroke="#000" stroke-width="5" marker-end="url(#ahLz)"/>
+  <text x="97" y="190" font-size="15">펌핑</text>
+  <line x1="190" y1="52" x2="190" y2="114" stroke="#777" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#ahLzG)"/>
+  <text x="198" y="88" font-size="14" fill="#555">빠른 붕괴</text>
+  <line x1="245" y1="122" x2="245" y2="244" stroke="#000" stroke-width="4" marker-end="url(#ahLz)"/>
+  <text x="237" y="190" font-size="15" text-anchor="end">레이저</text>
+
+  <text x="475" y="22" font-size="16" font-weight="700" text-anchor="middle">4준위 레이저</text>
+  <line x1="355" y1="50" x2="610" y2="50" stroke="#000" stroke-width="2"/>
+  <line x1="355" y1="110" x2="610" y2="110" stroke="#000" stroke-width="2"/>
+  <line x1="355" y1="190" x2="610" y2="190" stroke="#000" stroke-width="2"/>
+  <line x1="355" y1="250" x2="610" y2="250" stroke="#000" stroke-width="2"/>
+  <text x="348" y="55" font-size="15" text-anchor="end">E₃</text>
+  <text x="348" y="115" font-size="15" text-anchor="end">E₂</text>
+  <text x="348" y="195" font-size="15" text-anchor="end">E₁</text>
+  <text x="348" y="255" font-size="15" text-anchor="end">E₀</text>
+  <text x="610" y="103" font-size="14" text-anchor="end">준안정</text>
+  <text x="482" y="275" font-size="14" text-anchor="middle">바닥 상태</text>
+  <line x1="385" y1="250" x2="385" y2="56" stroke="#000" stroke-width="5" marker-end="url(#ahLz)"/>
+  <text x="397" y="160" font-size="15">펌핑</text>
+  <line x1="480" y1="52" x2="480" y2="104" stroke="#777" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#ahLzG)"/>
+  <text x="488" y="84" font-size="14" fill="#555">빠른 붕괴</text>
+  <line x1="530" y1="112" x2="530" y2="184" stroke="#000" stroke-width="4" marker-end="url(#ahLz)"/>
+  <text x="538" y="155" font-size="15">레이저</text>
+  <line x1="580" y1="192" x2="580" y2="244" stroke="#777" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#ahLzG)"/>
+</svg>
+<figcaption>3준위·4준위 레이저의 준위: 굵은 실선 = 펌핑·레이저 전이, 점선 = 빠른 자발 붕괴.</figcaption>
+</figure>
+
+<h3>헬륨-네온 레이저</h3>
+<ul>
+<li>장치: 헬륨·네온 혼합 기체 방전관 + 거울 $M_1$, $M_2$ + 투명한 창 W</li>
+<li>동작: 전위차 $V_{\text{dc}}$로 전자 흘림 → 전자가 헬륨을 들뜨게 함 → 들뜬 헬륨이 충돌로 네온에 에너지 전달 → 네온이 관을 따라 빛 방출</li>
+<li>빛이 $M_1$, $M_2$ 사이 왕복 → 네온의 유도 방출 추가 유발 → 일부가 살짝 새는(leaky) 거울 $M_2$를 통과해 레이저 빔</li>
+<li>헬륨 준안정 $E_3$ ≈ 네온 $E_2$ (약 20.6 eV) → 충돌로 네온 $E_2$ 채움</li>
+<li>네온 $E_2$ 수명 170 ns, $E_1$ 수명 10 ns → <mark>$E_2$가 $E_1$보다 더 많이 채워짐</mark>(밀도 반전)</li>
+<li>레이저 전이: 네온 $E_2\to E_1$, 파장 632.8 nm</li>
+<li>빛을 내는 것은 네온. 헬륨은 네온의 위 레이저 준위를 효율적으로 채우는 역할</li>
+</ul>
+
+<figure>
+<svg viewBox="0 0 640 300">
+  <defs>
+    <marker id="ahHn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker>
+    <marker id="ahHnG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#777"/></marker>
+  </defs>
+  <line x1="60" y1="255" x2="240" y2="255" stroke="#000" stroke-width="2"/>
+  <line x1="60" y1="50" x2="240" y2="50" stroke="#000" stroke-width="2"/>
+  <text x="52" y="55" font-size="15" text-anchor="end">E₃</text>
+  <text x="52" y="260" font-size="15" text-anchor="end">바닥</text>
+  <text x="190" y="40" font-size="14" text-anchor="middle">준안정</text>
+  <text x="150" y="282" font-size="15" font-weight="700" text-anchor="middle">헬륨</text>
+  <line x1="110" y1="255" x2="110" y2="56" stroke="#000" stroke-width="5" marker-end="url(#ahHn)"/>
+  <text x="122" y="160" font-size="15">충돌로 들뜸</text>
+  <line x1="245" y1="50" x2="352" y2="50" stroke="#777" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#ahHnG)"/>
+  <text x="298" y="38" font-size="14" text-anchor="middle" fill="#555">He−Ne 충돌</text>
+  <line x1="360" y1="48" x2="520" y2="48" stroke="#000" stroke-width="2"/>
+  <line x1="360" y1="75" x2="520" y2="75" stroke="#000" stroke-width="2"/>
+  <line x1="360" y1="255" x2="520" y2="255" stroke="#000" stroke-width="2"/>
+  <text x="528" y="53" font-size="14">E₂ (170 ns)</text>
+  <text x="528" y="80" font-size="14">E₁ (10 ns)</text>
+  <text x="528" y="260" font-size="14">E₀</text>
+  <text x="440" y="282" font-size="15" font-weight="700" text-anchor="middle">네온</text>
+  <line x1="470" y1="50" x2="470" y2="71" stroke="#000" stroke-width="3" marker-end="url(#ahHn)"/>
+  <text x="478" y="100" font-size="14">레이저 632.8 nm</text>
+  <line x1="400" y1="77" x2="400" y2="249" stroke="#777" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#ahHnG)"/>
+  <text x="408" y="170" font-size="14" fill="#555">빠른 붕괴</text>
+</svg>
+<figcaption>헬륨-네온 레이저의 주요 준위: 헬륨 $E_3$ ≈ 네온 $E_2$ (약 20.6 eV).</figcaption>
+</figure>
+
+</main>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>
+if (window.renderMathInElement) renderMathInElement(document.body, {
+  delimiters: [{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],
+  throwOnError: false
+});
+window.addEventListener('beforeprint', () => document.querySelectorAll('details').forEach(d => d.open = true));
+</script>
+</body>
+</html>

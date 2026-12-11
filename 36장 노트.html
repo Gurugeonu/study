@@ -1,0 +1,670 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>36장 회절</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<style>
+:root { --ink:#1a1a1a; --sub:#5c5c5c; --line:#d6d6d6; --mark:#fff0a3; }
+* { box-sizing:border-box; }
+body { margin:0; background:#fff; color:var(--ink);
+  font-family:"Pretendard Variable",Pretendard,-apple-system,"Malgun Gothic",sans-serif;
+  font-size:17px; line-height:1.8; word-break:keep-all; overflow-wrap:anywhere; }
+main { max-width:720px; margin:0 auto; padding:64px 24px 120px; }
+h1 { font-size:2.8rem; line-height:1.3; margin:0 0 56px; letter-spacing:-.02em; }
+h2 { font-size:2.18rem; line-height:1.35; margin:104px 0 28px; padding-top:56px; border-top:1px solid var(--line); letter-spacing:-.01em; }
+h3 { font-size:1.68rem; line-height:1.4; margin:72px 0 16px; letter-spacing:-.01em; }
+h2 + h3 { margin-top:36px; }
+p { margin:0 0 16px; }
+ul,ol { margin:0 0 16px; padding-left:22px; }
+li { margin:4px 0; }
+strong { font-weight:700; }
+mark { background:linear-gradient(transparent 12%,var(--mark) 12% 92%,transparent 92%); color:inherit; padding:0 2px; }
+hr { border:0; border-top:1px solid var(--line); margin:40px 0; }
+.katex { font-size:1.07em; }
+.katex-display { margin:20px 0; overflow-x:auto; overflow-y:hidden; padding:2px 0; }
+.sym { margin:-4px 0 20px; color:var(--sub); font-size:.95rem; list-style:none; padding-left:0; }
+.cond { color:var(--sub); font-size:.95rem; }
+table { width:100%; border-collapse:collapse; margin:8px 0 24px; font-size:.95rem; }
+th,td { text-align:left; padding:9px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
+thead th { border-bottom:1.5px solid var(--ink); }
+figure { margin:28px 0 32px; }
+figure svg { display:block; width:100%; height:auto; max-height:420px; }
+figcaption { color:var(--sub); font-size:.9rem; text-align:center; margin-top:8px; }
+details { margin:12px 0 28px; border:1px solid var(--line); border-radius:6px; padding:12px 18px; }
+details > :last-child { margin-bottom:0; }
+summary { cursor:pointer; color:var(--sub); }
+details > summary + * { margin-top:12px; }
+.controls { display:flex; flex-wrap:wrap; gap:8px 20px; align-items:center; justify-content:center; font-size:.95rem; margin-top:10px; }
+input[type=range] { accent-color:#333; width:220px; max-width:60vw; }
+button { font:inherit; font-size:.92rem; background:none; border:0; border-bottom:1.5px solid var(--line); color:var(--sub); padding:2px 4px; cursor:pointer; }
+button[aria-pressed=true] { border-bottom-color:var(--ink); color:var(--ink); font-weight:600; }
+@media print {
+  body { font-size:11pt; line-height:1.7; }
+  main { max-width:none; padding:0; }
+  h2 { margin-top:48px; padding-top:28px; }
+  h3 { margin-top:36px; }
+  h2,h3 { break-after:avoid; }
+  figure,table,.katex-display,tr { break-inside:avoid; }
+  .controls, .screen-only { display:none; }
+  summary { list-style:none; }
+  * { -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+}
+</style>
+</head>
+<body>
+<main>
+<h1>36장 회절</h1>
+
+<h2>단일 슬릿 회절</h2>
+
+<h3>회절</h3>
+
+<ul>
+<li><mark>회절(diffraction)</mark>: 파장과 비슷한 크기의 모서리·장애물·틈을 만난 파동이 퍼져 나가 서로 간섭.</li>
+<li><strong>회절 무늬(diffraction pattern)</strong>: 틈 모양 그대로가 아닌 밝고 어두운 무늬.</li>
+<li>영의 이중 슬릿: $S_0$에서 회절 → 점광원, $S_1$·$S_2$에서 다시 회절 → 두 점광원의 간섭.</li>
+<li>프레넬 밝은 점(Fresnel bright spot): 불투명 원판 그림자 중심의 밝은 점. 가장자리를 돈 파동이 같은 거리 → 보강. 빛이 파동인 증거.</li>
+</ul>
+
+<h3>극소 위치</h3>
+
+$$ a\sin\theta = m\lambda, \qquad m = 1, 2, 3, \dots \quad (\text{극소, 어두운 무늬}) $$
+
+<p class="cond">조건: <mark>$D\gg a$</mark> (슬릿–스크린 거리가 커서 광선들이 평행)</p>
+<ul class="sym">
+<li>$a$: 슬릿 폭 (m)</li>
+<li>$\theta$: 중심축에서 잰 각</li>
+<li>$\lambda$: 빛의 파장 (m) · $m$: 극소의 차수 (첫째 극소 $m=1$)</li>
+</ul>
+
+<ul>
+<li>슬릿을 $2m$개 구역으로 나눠 짝지은 광선의 경로차 $\frac{a}{2m}\sin\theta = \frac{\lambda}{2}$ → 모든 짝 상쇄.</li>
+<li>$m=0$은 극소 아님: $\theta=0$에서 모든 광선이 같은 위상 → <strong>중앙 극대(central maximum)</strong>.</li>
+<li>중앙 극대 양옆: 극소와 훨씬 약한 <strong>부극대(secondary maximum)</strong>가 번갈아.</li>
+<li><mark>$a\downarrow$, $\lambda\uparrow$ → 무늬 넓어짐</mark>.</li>
+<li>$a=\lambda$ → 첫째 극소 $\theta=90^\circ$, 중앙 극대가 스크린 전체를 덮음.</li>
+</ul>
+
+<figure>
+<svg viewBox="0 0 640 280">
+  <g stroke="#555" stroke-width="2">
+    <line x1="10" y1="145" x2="70" y2="145"/><line x1="10" y1="180" x2="70" y2="180"/><line x1="10" y1="215" x2="70" y2="215"/>
+  </g>
+  <g fill="#555"><path d="M70 139 L80 145 L70 151Z"/><path d="M70 174 L80 180 L70 186Z"/><path d="M70 209 L80 215 L70 221Z"/></g>
+  <text x="10" y="122" font-size="15" fill="#333">입사파</text>
+  <rect x="146" y="20" width="8" height="110" fill="#111"/>
+  <rect x="146" y="230" width="8" height="45" fill="#111"/>
+  <line x1="122" y1="130" x2="122" y2="230" stroke="#777" stroke-width="1.2"/>
+  <g stroke="#777" stroke-width="1.2"><line x1="116" y1="130" x2="128" y2="130"/><line x1="116" y1="180" x2="128" y2="180"/><line x1="116" y1="230" x2="128" y2="230"/></g>
+  <text x="114" y="160" font-size="15" text-anchor="end" fill="#333">a/2</text>
+  <text x="114" y="210" font-size="15" text-anchor="end" fill="#333">a/2</text>
+  <line x1="150" y1="180" x2="625" y2="180" stroke="#999" stroke-dasharray="6 5" stroke-width="1.2"/>
+  <text x="625" y="200" font-size="14" text-anchor="end" fill="#555">중심축</text>
+  <line x1="150" y1="130" x2="600" y2="34.3" stroke="#111" stroke-width="2"/>
+  <line x1="150" y1="180" x2="600" y2="84.3" stroke="#111" stroke-width="2"/>
+  <text x="400" y="62" font-size="16" fill="#111">r<tspan baseline-shift="sub" font-size="75%">1</tspan></text>
+  <text x="450" y="140" font-size="16" fill="#111">r<tspan baseline-shift="sub" font-size="75%">2</tspan></text>
+  <line x1="150" y1="130" x2="160.2" y2="177.8" stroke="#555" stroke-dasharray="4 3" stroke-width="1.2"/>
+  <line x1="150" y1="180" x2="160.2" y2="177.8" stroke="#000" stroke-width="6"/>
+  <path d="M215 180 A65 65 0 0 0 213.6 166.5" fill="none" stroke="#333" stroke-width="1.4"/>
+  <text x="224" y="176" font-size="16" fill="#111">θ</text>
+  <line x1="158" y1="182" x2="196" y2="246" stroke="#777" stroke-width="1"/>
+  <text x="200" y="258" font-size="15" fill="#333">경로차 (a/2) sin θ</text>
+</svg>
+<figcaption>$D\gg a$: $r_1\parallel r_2$, 굵은 선 = 슬릿 위 끝과 가운데 광선의 경로차 $(a/2)\sin\theta$.</figcaption>
+</figure>
+
+<h3>스크린 위 극소 위치</h3>
+
+$$ y_m = D\tan\theta \approx \frac{m\lambda D}{a}, \qquad w = 2y_1 = \frac{2\lambda D}{a} $$
+
+<p class="cond">조건: <mark>$\theta$가 작음</mark> ($\sin\theta\approx\tan\theta\approx\theta$)</p>
+<ul class="sym">
+<li>$y_m$: 무늬 중심에서 $m$번째 극소까지 거리 (m)</li>
+<li>$D$: 슬릿–스크린 거리 (m)</li>
+<li>$w$: 중앙 극대의 폭 = 양쪽 첫째 극소 사이 거리 (m)</li>
+</ul>
+
+<h3>세기</h3>
+
+$$ I(\theta) = I_m\left(\frac{\sin\alpha}{\alpha}\right)^2, \qquad \alpha = \frac{\phi}{2} = \frac{\pi a}{\lambda}\sin\theta, \qquad \phi = \frac{2\pi}{\lambda}a\sin\theta $$
+
+<ul class="sym">
+<li>$I(\theta)$: 각 $\theta$에서 회절 무늬의 세기 (W/m²)</li>
+<li>$I_m$: 무늬 중심($\theta=0$)의 세기, 최댓값 (W/m²)</li>
+<li>$\phi$: 슬릿 맨 위와 맨 아래 광선의 위상차 (rad)</li>
+<li>$\alpha$: $\theta$와 $I$를 잇는 변수 (rad) · $a$: 슬릿 폭 (m) · $\lambda$: 파장 (m)</li>
+</ul>
+
+<ul>
+<li>극소: $\alpha = m\pi$ ($m\ne0$) ↔ $a\sin\theta = m\lambda$.</li>
+<li>부극대: 대략 $\alpha\approx\left(m+\tfrac12\right)\pi$, $I\approx \dfrac{I_m}{\left[\left(m+\frac12\right)\pi\right]^2}$.</li>
+<li>첫째 부극대 $\approx 0.045\,I_m$, 둘째 $\approx 0.016\,I_m$ → <mark>부극대는 중앙 극대보다 훨씬 약함</mark>.</li>
+<li><mark>무늬 모양은 $a/\lambda$ 하나로 결정</mark>. $a/\lambda\uparrow$ → 중앙 극대 좁아짐.</li>
+<li>$a\gg\lambda$ → 부극대 사라지고 극소가 중심에 모임 → 빛이 거의 직진.</li>
+<li>같은 슬릿, $\lambda\uparrow$ → 극소가 큰 각. 백색광이면 극소 자리마다 다른 색이 남음.</li>
+</ul>
+
+<figure>
+<svg id="ss-svg" viewBox="0 0 640 290"></svg>
+<figcaption>단일 슬릿 상대 세기 $I/I_m$, 점선 = 첫째 극소 $a\sin\theta=\lambda$.</figcaption>
+</figure>
+<div class="controls">
+<label>$a/\lambda$ <input id="ss-a" type="range" min="1" max="10" step="0.5" value="4"></label>
+</div>
+<script>
+(() => {
+  const svg = document.getElementById('ss-svg');
+  const inp = document.getElementById('ss-a');
+  const X0 = 50, X1 = 610, YB = 240, YT = 45;
+  const xOf = th => X0 + (th + 90) / 180 * (X1 - X0);
+  function draw() {
+    const r = parseFloat(inp.value);
+    let pts = [];
+    for (let i = 0; i <= 1800; i++) {
+      const th = -90 + i * 0.1;
+      const al = Math.PI * r * Math.sin(th * Math.PI / 180);
+      const I = Math.abs(al) < 1e-9 ? 1 : Math.pow(Math.sin(al) / al, 2);
+      pts.push(xOf(th).toFixed(1) + ',' + (YB - I * (YB - YT)).toFixed(1));
+    }
+    let s = '';
+    s += `<line x1="${X0}" y1="${YB}" x2="${X1}" y2="${YB}" stroke="#333" stroke-width="1.2"/>`;
+    s += `<line x1="${xOf(0)}" y1="${YB}" x2="${xOf(0)}" y2="${YT - 15}" stroke="#bbb" stroke-dasharray="4 4"/>`;
+    [-90, -45, 0, 45, 90].forEach(t => {
+      s += `<line x1="${xOf(t)}" y1="${YB}" x2="${xOf(t)}" y2="${YB + 6}" stroke="#333"/>`;
+      s += `<text x="${xOf(t)}" y="${YB + 24}" font-size="14" text-anchor="middle" fill="#333">${t}°</text>`;
+    });
+    s += `<text x="${X1}" y="${YB + 44}" font-size="15" text-anchor="end" fill="#333">θ</text>`;
+    s += `<text x="${xOf(0) + 8}" y="${YT - 18}" font-size="15" fill="#333">I/I<tspan baseline-shift="sub" font-size="75%">m</tspan></text>`;
+    const th1 = 1 / r <= 1 ? Math.asin(1 / r) * 180 / Math.PI : null;
+    if (th1 !== null) {
+      [th1, -th1].forEach(t => {
+        s += `<line x1="${xOf(t)}" y1="${YB}" x2="${xOf(t)}" y2="${YT}" stroke="#777" stroke-dasharray="5 4" stroke-width="1.2"/>`;
+      });
+    }
+    s += `<polyline points="${pts.join(' ')}" fill="none" stroke="#111" stroke-width="2.2"/>`;
+    s += `<text x="${X0}" y="28" font-size="15" fill="#111">a/λ = ${r.toFixed(1)},  첫째 극소 θ = ±${th1.toFixed(1)}°</text>`;
+    svg.innerHTML = s;
+  }
+  inp.addEventListener('input', draw);
+  draw();
+})();
+</script>
+
+<h3>페이저 사슬</h3>
+
+$$ \Delta\phi = \frac{2\pi}{\lambda}\,\Delta x\sin\theta, \qquad E_m = N\Delta E, \qquad I\propto E_\theta^2 $$
+
+<ul class="sym">
+<li>$\Delta x$: 슬릿을 $N$개로 나눈 한 구역의 폭 (m) · $\Delta\phi$: 이웃 구역 사이 위상차 (rad)</li>
+<li>$\Delta E$: 한 구역의 전기장 진폭 · $E_m$: 사슬 전체 길이 = 중앙 극대의 합성 진폭 (V/m)</li>
+<li>$E_\theta$: 각 $\theta$의 합성 진폭 = 사슬 꼬리에서 머리까지 (V/m)</li>
+</ul>
+
+<ul>
+<li>사슬 길이 $E_m$은 항상 일정, $\theta\uparrow$ → 사슬이 더 감김.</li>
+<li>$\theta=0$: 일직선, $E_\theta=E_m$ 최대.</li>
+<li>$\phi=2\pi$ (한 바퀴): $E_\theta=0$ → 첫째 극소. 양 끝 광선 경로차 = $\lambda$.</li>
+<li>약 1.5바퀴 ($\phi\approx3\pi$): 첫째 부극대. 두 바퀴 ($\phi=4\pi$): 둘째 극소.</li>
+</ul>
+
+<figure>
+<svg id="ph-svg" viewBox="0 0 640 230"></svg>
+<figcaption>같은 길이 $E_m$의 페이저 사슬, 굵은 점선 화살표 = 합성 진폭 $E_\theta$.</figcaption>
+</figure>
+<script>
+(() => {
+  const svg = document.getElementById('ph-svg');
+  const L = 180, N = 36;
+  const panels = [
+    { phi: 0, x0: 20, y0: 110, t1: 'φ = 0 (θ = 0)', t2: 'E<tspan baseline-shift="sub" font-size="75%">θ</tspan> = E<tspan baseline-shift="sub" font-size="75%">m</tspan>, 중앙 극대' },
+    { phi: 2 * Math.PI, x0: 290, y0: 150, t1: 'φ = 2π', t2: 'E<tspan baseline-shift="sub" font-size="75%">θ</tspan> = 0, 첫째 극소' },
+    { phi: 3 * Math.PI, x0: 510, y0: 150, t1: 'φ ≈ 3π', t2: '첫째 부극대' }
+  ];
+  let s = '<defs><marker id="ph-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#111"/></marker></defs>';
+  panels.forEach(p => {
+    let x = p.x0, y = p.y0, ang = 0;
+    const pts = [[x, y]];
+    for (let i = 0; i < N; i++) {
+      ang += (i === 0 ? p.phi / N / 2 : p.phi / N);
+      x += L / N * Math.cos(ang); y -= L / N * Math.sin(ang);
+      pts.push([x, y]);
+    }
+    s += `<polyline points="${pts.map(q => q[0].toFixed(1) + ',' + q[1].toFixed(1)).join(' ')}" fill="none" stroke="#666" stroke-width="1.6"/>`;
+    pts.forEach(q => { s += `<circle cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="1.8" fill="#666"/>`; });
+    const [ex, ey] = pts[pts.length - 1];
+    if (Math.hypot(ex - p.x0, ey - p.y0) > 3) {
+      s += `<line x1="${p.x0}" y1="${p.y0}" x2="${ex.toFixed(1)}" y2="${ey.toFixed(1)}" stroke="#111" stroke-width="2.4" stroke-dasharray="6 3" marker-end="url(#ph-ar)"/>`;
+    } else {
+      s += `<circle cx="${p.x0}" cy="${p.y0}" r="4" fill="#111"/>`;
+    }
+    const cx = p.phi === 0 ? p.x0 + L / 2 : p.x0;
+    s += `<text x="${cx}" y="196" font-size="14" text-anchor="middle" fill="#111">${p.t1}</text>`;
+    s += `<text x="${cx}" y="216" font-size="14" text-anchor="middle" fill="#333">${p.t2}</text>`;
+  });
+  svg.innerHTML = s;
+})();
+</script>
+
+<h2>원형 구멍 회절</h2>
+
+<h3>첫째 극소</h3>
+
+$$ \sin\theta = 1.22\,\frac{\lambda}{d} \quad (\text{첫째 극소, 원형 구멍}) $$
+
+<ul class="sym">
+<li>$\theta$: 중심축에서 첫째 극소까지의 각</li>
+<li>$\lambda$: 파장 (m) · $d$: 구멍(렌즈)의 지름 (m)</li>
+</ul>
+
+<ul>
+<li>무늬: 밝은 원판 모양 중앙 극대 + 동심원 극소·부극대 (부극대는 훨씬 약함).</li>
+<li>단일 슬릿 $a\sin\theta=\lambda$와 다른 점은 <mark>인자 1.22뿐</mark> (원형이기 때문).</li>
+<li>첫째 극소 고리의 반지름: $y = D\tan\theta$ ($D$: 스크린까지 거리).</li>
+</ul>
+
+<h3>레일리 기준</h3>
+
+$$ \theta_R = \sin^{-1}\frac{1.22\lambda}{d} \approx 1.22\,\frac{\lambda}{d} $$
+
+<p class="cond">조건: <mark>각이 작음</mark> ($\sin\theta_R\approx\theta_R$, $\theta_R$은 라디안)</p>
+<ul class="sym">
+<li>$\theta_R$: 두 점광원이 겨우 분해되는 각 간격 (rad)</li>
+<li>$\lambda$: 빛의 파장 (m) · $d$: 구멍(렌즈, 동공)의 지름 (m)</li>
+</ul>
+
+<ul>
+<li><strong>분해(resolve)</strong>: 두 물체를 따로 구별함.</li>
+<li><mark>레일리 기준(Rayleigh's criterion)</mark>: 한 무늬의 중앙 극대가 다른 무늬의 첫째 극소 위 → 겨우 분해.</li>
+<li>$\theta\gt\theta_R$: 분해됨, $\theta\lt\theta_R$: 분해 안 됨.</li>
+<li>거리 $L$, 간격 $s$인 두 물체: $L\gg s$일 때 $\theta\approx s/L$.</li>
+<li><mark>분해능 $\propto 1/\theta_R\propto d/\lambda$</mark>: 렌즈 클수록, 파장 짧을수록 좋음.</li>
+<li>동공 작아짐 → $d\downarrow$ → $\theta_R\uparrow$ → 분해 나빠짐.</li>
+<li>점묘화: 가까이서는 점 사이 각 $\gt\theta_R$ (점이 보임), 멀리서는 $\lt\theta_R$ (색이 섞임).</li>
+</ul>
+
+<figure>
+<svg id="ry-svg" viewBox="0 0 640 270"></svg>
+<figcaption>두 점광원의 원형 구멍 회절 무늬(점선)와 합(실선), 가로축 단위 $\theta_R$.</figcaption>
+</figure>
+<div class="controls">
+<label>각 간격 $\theta/\theta_R$ <input id="ry-s" type="range" min="0.5" max="2" step="0.05" value="1"></label>
+</div>
+<script>
+(() => {
+  const svg = document.getElementById('ry-svg');
+  const inp = document.getElementById('ry-s');
+  const X0 = 40, X1 = 600, YB = 220, YT = 50, U = 3.5;
+  const xOf = u => X0 + (u + U) / (2 * U) * (X1 - X0);
+  function J1(x) {
+    const n = 80, h = Math.PI / n; let sum = 0;
+    for (let k = 0; k <= n; k++) {
+      const t = k * h, f = Math.cos(t - x * Math.sin(t));
+      sum += (k === 0 || k === n) ? f : (k % 2 ? 4 * f : 2 * f);
+    }
+    return sum * h / 3 / Math.PI;
+  }
+  const airy = u => { const x = 3.8317 * u; return Math.abs(x) < 1e-6 ? 1 : Math.pow(2 * J1(x) / x, 2); };
+  function draw() {
+    const sep = parseFloat(inp.value);
+    const c1 = -sep / 2, c2 = sep / 2;
+    const p1 = [], p2 = [], ps = [];
+    const sc = (YB - YT) / 1.7;
+    for (let i = 0; i <= 700; i++) {
+      const u = -U + i * (2 * U) / 700;
+      const a = airy(u - c1), b = airy(u - c2);
+      const x = xOf(u).toFixed(1);
+      p1.push(x + ',' + (YB - a * sc).toFixed(1));
+      p2.push(x + ',' + (YB - b * sc).toFixed(1));
+      ps.push(x + ',' + (YB - (a + b) * sc).toFixed(1));
+    }
+    let s = `<line x1="${X0}" y1="${YB}" x2="${X1}" y2="${YB}" stroke="#333" stroke-width="1.2"/>`;
+    [-3, -2, -1, 0, 1, 2, 3].forEach(t => {
+      s += `<line x1="${xOf(t)}" y1="${YB}" x2="${xOf(t)}" y2="${YB + 6}" stroke="#333"/>`;
+      s += `<text x="${xOf(t)}" y="${YB + 24}" font-size="14" text-anchor="middle" fill="#333">${t}</text>`;
+    });
+    s += `<text x="${X1}" y="${YB + 46}" font-size="15" text-anchor="end" fill="#333">θ/θ<tspan baseline-shift="sub" font-size="75%">R</tspan></text>`;
+    s += `<polyline points="${p1.join(' ')}" fill="none" stroke="#888" stroke-width="1.4" stroke-dasharray="5 4"/>`;
+    s += `<polyline points="${p2.join(' ')}" fill="none" stroke="#888" stroke-width="1.4" stroke-dasharray="5 4"/>`;
+    s += `<polyline points="${ps.join(' ')}" fill="none" stroke="#111" stroke-width="2.4"/>`;
+    const st = Math.abs(sep - 1) < 0.025 ? '겨우 분해 (레일리 기준)' : (sep < 1 ? '분해 안 됨' : '분해됨');
+    s += `<text x="${X0}" y="28" font-size="15" fill="#111">θ = ${sep.toFixed(2)} θ<tspan baseline-shift="sub" font-size="75%">R</tspan> : ${st}</text>`;
+    svg.innerHTML = s;
+  }
+  inp.addEventListener('input', draw);
+  draw();
+})();
+</script>
+
+<h2>이중 슬릿 회절</h2>
+
+<h3>이중 슬릿 간섭 (슬릿 폭 무시)</h3>
+
+$$ \frac{I}{I_0} = 4\cos^2\beta, \qquad \beta = \frac{\phi}{2} = \frac{\pi d}{\lambda}\sin\theta $$
+
+<p class="cond">조건: 슬릿 폭 무시, 두 슬릿에서 위상 같음</p>
+<ul class="sym">
+<li>$I_0$: 슬릿 하나만 있을 때의 세기 (W/m²)</li>
+<li>$d$: 두 슬릿 중심 사이 거리 (m) · $\phi$: 두 광선의 위상차 (rad)</li>
+</ul>
+
+<ul>
+<li>합성 진폭 $E = 2E_0\cos\frac{\phi}{2}$ (길이 $E_0$인 두 페이저가 각 $\phi$).</li>
+<li>극대: $\beta = m\pi$ ↔ $d\sin\theta = m\lambda$.</li>
+</ul>
+
+<h3>회절이 더해진 이중 슬릿 세기</h3>
+
+$$ I(\theta) = I_m\,(\cos^2\beta)\left(\frac{\sin\alpha}{\alpha}\right)^2, \qquad \beta = \frac{\pi d}{\lambda}\sin\theta, \qquad \alpha = \frac{\pi a}{\lambda}\sin\theta $$
+
+<ul class="sym">
+<li>$I_m$: 무늬 중심($\theta=0$)의 세기 (W/m²)</li>
+<li>$d$: 두 슬릿 중심 사이 거리 (m) · $a$: 각 슬릿의 폭 (m)</li>
+<li>$\lambda$: 파장 (m) · $\theta$: 중심축에서 잰 각</li>
+</ul>
+
+<ul>
+<li><mark>이중 슬릿 무늬 = 두 슬릿 사이의 간섭 × 각 슬릿의 회절</mark>.</li>
+<li><strong>간섭 인자(interference factor)</strong> $\cos^2\beta$: 간격 $d$에서. <strong>회절 인자(diffraction factor)</strong> $(\sin\alpha/\alpha)^2$: 폭 $a$에서.</li>
+<li>$a\to0$ → $\sin\alpha/\alpha\to1$: 같은 세기의 간섭 무늬가 끝없이 이어짐.</li>
+<li>회절 곡선 = <strong>포락선(envelope)</strong>: 간섭 무늬 세기를 제한. 가운데 큰 봉우리 = 중앙 봉우리, 옆 = 측면 봉우리.</li>
+<li>간섭 극대 $d\sin\theta=m\lambda$가 회절 극소 $a\sin\theta=m'\lambda$와 겹치면 그 밝은 무늬는 사라짐: $m = m'(d/a)$.</li>
+<li>중앙 봉우리 안 밝은 무늬: $\vert m\vert\lt d/a$. $d/a$가 정수면 $2(d/a)-1$개, 각 측면 봉우리 안 $d/a-1$개.</li>
+<li>$d$를 바꾸면 포락선(회절)은 그대로, 그 안의 간섭 무늬 수만 바뀜.</li>
+</ul>
+
+<figure>
+<svg id="ds-svg" viewBox="0 0 640 290"></svg>
+<figcaption>폭 $a=5\lambda$인 두 슬릿의 $I/I_m$, 점선 = 회절 포락선 $(\sin\alpha/\alpha)^2$.</figcaption>
+</figure>
+<div class="controls">
+<label>$d/a$ <input id="ds-r" type="range" min="2" max="8" step="1" value="4"></label>
+</div>
+<script>
+(() => {
+  const svg = document.getElementById('ds-svg');
+  const inp = document.getElementById('ds-r');
+  const A = 5, X0 = 40, X1 = 600, YB = 240, YT = 50, TH = 30;
+  const xOf = t => X0 + (t + TH) / (2 * TH) * (X1 - X0);
+  function draw() {
+    const r = parseInt(inp.value, 10), D = r * A;
+    const pe = [], pi = [];
+    for (let i = 0; i <= 2400; i++) {
+      const t = -TH + i * 2 * TH / 2400, sn = Math.sin(t * Math.PI / 180);
+      const al = Math.PI * A * sn, be = Math.PI * D * sn;
+      const env = Math.abs(al) < 1e-9 ? 1 : Math.pow(Math.sin(al) / al, 2);
+      const I = env * Math.pow(Math.cos(be), 2);
+      const x = xOf(t).toFixed(1);
+      pe.push(x + ',' + (YB - env * (YB - YT)).toFixed(1));
+      pi.push(x + ',' + (YB - I * (YB - YT)).toFixed(1));
+    }
+    let s = `<line x1="${X0}" y1="${YB}" x2="${X1}" y2="${YB}" stroke="#333" stroke-width="1.2"/>`;
+    [-30, -15, 0, 15, 30].forEach(t => {
+      s += `<line x1="${xOf(t)}" y1="${YB}" x2="${xOf(t)}" y2="${YB + 6}" stroke="#333"/>`;
+      s += `<text x="${xOf(t)}" y="${YB + 24}" font-size="14" text-anchor="middle" fill="#333">${t}°</text>`;
+    });
+    s += `<text x="${X1}" y="${YB + 44}" font-size="15" text-anchor="end" fill="#333">θ</text>`;
+    s += `<polyline points="${pi.join(' ')}" fill="none" stroke="#111" stroke-width="1.8"/>`;
+    s += `<polyline points="${pe.join(' ')}" fill="none" stroke="#888" stroke-width="1.6" stroke-dasharray="6 4"/>`;
+    s += `<text x="${X0}" y="28" font-size="15" fill="#111">d/a = ${r}: 중앙 봉우리 밝은 무늬 ${2 * r - 1}개 (m = ±${r} 사라짐)</text>`;
+    svg.innerHTML = s;
+  }
+  inp.addEventListener('input', draw);
+  draw();
+})();
+</script>
+
+<h2>회절 격자</h2>
+
+<h3>선의 위치</h3>
+
+$$ d\sin\theta = m\lambda, \qquad m = 0, 1, 2, \dots \quad (\text{극대, 선}) $$
+
+<ul class="sym">
+<li>$d$: 눈금 간격 (m) = 격자 폭 / 눈금 수</li>
+<li>$\theta$: 격자 중심축에서 선까지의 각</li>
+<li>$m$: <strong>차수(order number)</strong> · $\lambda$: 파장 (m)</li>
+</ul>
+
+<ul>
+<li><mark>회절 격자(diffraction grating)</mark>: 이중 슬릿 배치에서 슬릿 수 $N$을 크게 늘린 장치. 슬릿 = 눈금(ruling).</li>
+<li><strong>선(line)</strong>: 격자의 좁고 밝은 극대. $m=0$ 중앙선 기준 양쪽 대칭.</li>
+<li>$\sin\theta\le1$ → <mark>$m\le d/\lambda$</mark>: 볼 수 있는 차수의 최댓값. $m = d/\lambda$ 정수이면 $\theta=90^\circ$라 스크린에 안 닿음.</li>
+<li>극대 위치 공식은 이중 슬릿과 같지만 선은 매우 좁고 사이는 넓은 어두운 영역.</li>
+<li>선 위치는 $N$과 무관, $N\uparrow$ → 선만 좁아짐.</li>
+<li>격자 분광기(grating spectroscope): 선의 각 $\theta$를 재서 $\lambda = d\sin\theta/m$.</li>
+</ul>
+
+<figure>
+<svg id="gr-svg" viewBox="0 0 640 290"></svg>
+<figcaption>눈금 간격 $d=5\lambda$인 격자의 상대 세기 (슬릿 폭의 회절 무시).</figcaption>
+</figure>
+<div class="controls">
+<label>눈금 수 $N$ <input id="gr-n" type="range" min="2" max="20" step="1" value="6"></label>
+</div>
+<script>
+(() => {
+  const svg = document.getElementById('gr-svg');
+  const inp = document.getElementById('gr-n');
+  const Dg = 5, X0 = 40, X1 = 600, YB = 240, YT = 60, TH = 40;
+  const xOf = t => X0 + (t + TH) / (2 * TH) * (X1 - X0);
+  function draw() {
+    const N = parseInt(inp.value, 10);
+    const pts = [];
+    for (let i = 0; i <= 3200; i++) {
+      const t = -TH + i * 2 * TH / 3200, be = Math.PI * Dg * Math.sin(t * Math.PI / 180);
+      const sb = Math.sin(be);
+      const I = Math.abs(sb) < 1e-9 ? 1 : Math.pow(Math.sin(N * be) / (N * sb), 2);
+      pts.push(xOf(t).toFixed(1) + ',' + (YB - I * (YB - YT)).toFixed(1));
+    }
+    let s = `<line x1="${X0}" y1="${YB}" x2="${X1}" y2="${YB}" stroke="#333" stroke-width="1.2"/>`;
+    [-40, -20, 0, 20, 40].forEach(t => {
+      s += `<line x1="${xOf(t)}" y1="${YB}" x2="${xOf(t)}" y2="${YB + 6}" stroke="#333"/>`;
+      s += `<text x="${xOf(t)}" y="${YB + 24}" font-size="14" text-anchor="middle" fill="#333">${t}°</text>`;
+    });
+    s += `<text x="${X1}" y="${YB + 44}" font-size="15" text-anchor="end" fill="#333">θ</text>`;
+    [0, 1, 2, 3].forEach(m => {
+      const t = Math.asin(m / Dg) * 180 / Math.PI;
+      s += `<text x="${xOf(t)}" y="${YT - 8}" font-size="14" text-anchor="middle" fill="#333">m=${m}</text>`;
+    });
+    s += `<polyline points="${pts.join(' ')}" fill="none" stroke="#111" stroke-width="1.8"/>`;
+    const hw = 1 / (N * Dg) * 180 / Math.PI;
+    s += `<text x="${X0}" y="26" font-size="15" fill="#111">N = ${N}: 중앙선 반폭 λ/(Nd) ≈ ${hw.toFixed(2)}°</text>`;
+    svg.innerHTML = s;
+  }
+  inp.addEventListener('input', draw);
+  draw();
+})();
+</script>
+
+<h3>선의 반폭</h3>
+
+$$ \Delta\theta_{hw} = \frac{\lambda}{Nd\cos\theta} \quad (\text{각 } \theta\text{의 선}), \qquad \Delta\theta_{hw} = \frac{\lambda}{Nd} \quad (\text{중앙선}) $$
+
+<p class="cond">조건: <mark>$\Delta\theta_{hw}$가 작음</mark></p>
+<ul class="sym">
+<li>$\Delta\theta_{hw}$: 선의 <mark>반폭(half-width)</mark>, 선 중심에서 첫 극소까지의 각 (rad)</li>
+<li>$N$: 눈금 수 · $d$: 눈금 간격 (m) · $Nd$: 격자 전체 폭 (m)</li>
+<li>$\theta$: 선의 위치 · $\lambda$: 파장 (m)</li>
+</ul>
+
+<ul>
+<li>첫 극소: 격자 양 끝 광선의 경로차가 $\lambda$만큼 더 커짐 → $N$개 광선 모두 상쇄.</li>
+<li><mark>$N\uparrow$ → 선 좁아짐</mark> → 가까운 파장의 선이 덜 겹침.</li>
+</ul>
+
+<h2>분산과 분해능</h2>
+
+<h3>분산</h3>
+
+$$ D = \frac{\Delta\theta}{\Delta\lambda} = \frac{m}{d\cos\theta} $$
+
+<ul class="sym">
+<li>$D$: 격자의 <mark>분산(dispersion)</mark> (rad/m 또는 °/m)</li>
+<li>$\Delta\theta$: 두 선의 각 간격 · $\Delta\lambda$: 두 파장의 차이 (m)</li>
+<li>$m$: 차수 · $d$: 눈금 간격 (m) · $\theta$: 선의 위치</li>
+</ul>
+
+<ul>
+<li>분산: 파장이 $\Delta\lambda$ 다른 두 선이 벌어지는 정도.</li>
+<li><mark>$d\downarrow$, $m\uparrow$ → $D\uparrow$</mark>.</li>
+<li><mark>분산은 눈금 수 $N$과 무관</mark>.</li>
+<li>CD 표면 홈(폭 약 0.5 μm)도 격자: 백색광 → 파장마다 회절각 달라 무지갯빛 띠.</li>
+</ul>
+
+<h3>분해능</h3>
+
+$$ R = \frac{\lambda_{avg}}{\Delta\lambda} = Nm $$
+
+<ul class="sym">
+<li>$R$: <mark>분해능(resolving power)</mark> (단위 없음)</li>
+<li>$\lambda_{avg}$: 두 파장의 평균 (m) · $\Delta\lambda$: 겨우 구별되는 파장 차 (m)</li>
+<li>$N$: 눈금 수 · $m$: 차수</li>
+</ul>
+
+<ul>
+<li>분해능: 아주 가까운 두 파장의 선을 구별하는 능력. 분산이 커도 선이 넓으면 겹침.</li>
+<li>기준: 레일리 기준 → 구별되는 최소 각 간격 $\Delta\theta = \Delta\theta_{hw}$.</li>
+<li>$\Delta\lambda$ 작을수록 $R$ 큼. <mark>$R$을 높이려면 $N\uparrow$</mark>.</li>
+</ul>
+
+<h3>세 격자 비교</h3>
+
+<p class="cond">조건: $\lambda = 589$ nm, $m = 1$</p>
+
+<table>
+<thead><tr><th>격자</th><th>$N$</th><th>$d$ (nm)</th><th>$\theta$</th><th>$D$ (°/μm)</th><th>$R$</th></tr></thead>
+<tbody>
+<tr><td>A</td><td>10 000</td><td>2540</td><td>13.4°</td><td>23.2</td><td>10 000</td></tr>
+<tr><td>B</td><td>20 000</td><td>2540</td><td>13.4°</td><td>23.2</td><td>20 000</td></tr>
+<tr><td>C</td><td>10 000</td><td>1360</td><td>25.7°</td><td>46.7</td><td>10 000</td></tr>
+</tbody>
+</table>
+
+<ul>
+<li>A·B: $d$ 같음 → $D$ 같음. B는 $N$ 2배 → $R$ 2배, 선이 더 좁음.</li>
+<li>A·C: $N$ 같음 → $R$ 같음. C는 $d$ 작음 → $D$ 큼, 두 선 사이 각 간격 넓음.</li>
+<li><mark>분산은 선 사이를 벌리고, 분해능은 선 자체를 좁힘</mark>.</li>
+</ul>
+
+<h2>X선 회절</h2>
+
+<h3>X선과 결정</h3>
+
+<ul>
+<li><mark>X선</mark>: 파장 약 $1\,\text{Å} = 10^{-10}$ m인 전자기파 (자외선보다 짧음).</li>
+<li>발생: 필라멘트의 전자를 전위차 $V$로 가속 → 금속 표적에 충돌.</li>
+<li>광학 격자는 $d\sim$ μm → $\lambda\approx0.1$ nm이면 $\sin\theta = m\lambda/d$가 너무 작아 선이 중앙선에 붙음.</li>
+<li>원자 간격 $\approx0.1$ nm인 결정 = 3차원 회절 격자.</li>
+<li><strong>격자(lattice)</strong>: 결정에서 반복되는 점들의 배열.</li>
+<li><mark>단위 세포(unit cell)</mark>: 평행이동 반복으로 결정 전체를 빈틈없이 채우는 기본 단위. 선택은 하나가 아님.</li>
+<li>관례적 단위 세포(conventional unit cell): 대칭이 잘 드러나게 고른 더 큰 단위 세포.</li>
+<li>NaCl: Na⁺·Cl⁻이 정육면체로 번갈아 놓인 입방 구조, 모서리 $a_0$인 정육면체 단위 세포.</li>
+</ul>
+
+<h3>브래그 법칙</h3>
+
+$$ 2d\sin\theta = m\lambda, \qquad m = 1, 2, 3, \dots $$
+
+<ul class="sym">
+<li>$d$: 반사면 사이 거리 = <strong>면간 거리(interplanar spacing)</strong> (m)</li>
+<li>$\theta$: 입사 X선과 반사면 사이의 각</li>
+<li>$m$: 차수 · $\lambda$: X선의 파장 (m)</li>
+</ul>
+
+<ul>
+<li>X선은 원자에 산란되지만 평행한 면들의 족(family of parallel planes)에서 반사되는 것처럼 회절. 이 면이 반사면(reflecting planes, 결정면).</li>
+<li>브래그 산란(Bragg scattering): 이 산란. $\theta$는 법선이 아니라 <mark>면에서 잼</mark>.</li>
+<li>이웃 두 면의 경로차 $2d\sin\theta$ = 파장의 정수배 → 극대 = <mark>브래그 법칙(Bragg's law)</mark>.</li>
+<li>입사 방향을 바꾸면 다른 면들의 족이 반사, 그 족의 $d$는 다름.</li>
+<li>$\lambda$를 알면 측정한 $\theta$로 $d$ (결정 구조), $d$를 알면 $\lambda$.</li>
+</ul>
+
+<figure>
+<svg viewBox="0 0 640 270">
+  <g stroke="#bbb" stroke-width="1.2"><line x1="90" y1="120" x2="600" y2="120"/><line x1="90" y1="210" x2="600" y2="210"/></g>
+  <g fill="#666">
+    <circle cx="100" cy="120" r="5"/><circle cx="180" cy="120" r="5"/><circle cx="260" cy="120" r="5"/><circle cx="340" cy="120" r="5"/><circle cx="420" cy="120" r="5"/><circle cx="500" cy="120" r="5"/><circle cx="580" cy="120" r="5"/>
+    <circle cx="100" cy="210" r="5"/><circle cx="180" cy="210" r="5"/><circle cx="260" cy="210" r="5"/><circle cx="340" cy="210" r="5"/><circle cx="420" cy="210" r="5"/><circle cx="500" cy="210" r="5"/><circle cx="580" cy="210" r="5"/>
+  </g>
+  <line x1="210" y1="45" x2="340" y2="120" stroke="#111" stroke-width="2"/>
+  <line x1="340" y1="120" x2="470" y2="45" stroke="#111" stroke-width="2"/>
+  <line x1="106" y1="75" x2="340" y2="210" stroke="#555" stroke-width="2"/>
+  <line x1="340" y1="210" x2="574" y2="75" stroke="#555" stroke-width="2"/>
+  <text x="205" y="38" font-size="15" text-anchor="end" fill="#111">광선 1</text>
+  <text x="100" y="68" font-size="15" text-anchor="end" fill="#333">광선 2</text>
+  <line x1="340" y1="120" x2="301" y2="187.5" stroke="#777" stroke-width="1.1" stroke-dasharray="4 3"/>
+  <line x1="340" y1="120" x2="379" y2="187.5" stroke="#777" stroke-width="1.1" stroke-dasharray="4 3"/>
+  <line x1="301" y1="187.5" x2="340" y2="210" stroke="#000" stroke-width="6"/>
+  <line x1="340" y1="210" x2="379" y2="187.5" stroke="#000" stroke-width="6"/>
+  <path d="M290 120 A50 50 0 0 1 296.7 95" fill="none" stroke="#333" stroke-width="1.3"/>
+  <path d="M390 120 A50 50 0 0 0 383.3 95" fill="none" stroke="#333" stroke-width="1.3"/>
+  <text x="272" y="110" font-size="16" fill="#111">θ</text>
+  <text x="398" y="110" font-size="16" fill="#111">θ</text>
+  <line x1="60" y1="120" x2="60" y2="210" stroke="#555" stroke-width="1.2"/>
+  <line x1="54" y1="120" x2="66" y2="120" stroke="#555"/><line x1="54" y1="210" x2="66" y2="210" stroke="#555"/>
+  <text x="46" y="171" font-size="16" text-anchor="end" fill="#111">d</text>
+  <line x1="315" y1="200" x2="255" y2="240" stroke="#777"/>
+  <line x1="365" y1="200" x2="425" y2="240" stroke="#777"/>
+  <text x="250" y="256" font-size="15" text-anchor="end" fill="#333">d sin θ</text>
+  <text x="430" y="256" font-size="15" fill="#333">d sin θ</text>
+</svg>
+<figcaption>간격 $d$인 두 반사면, 굵은 선 = 광선 2의 추가 경로, 합 $2d\sin\theta$.</figcaption>
+</figure>
+
+<h3>면간 거리</h3>
+
+<ul>
+<li>면들의 족: 원자를 지나는 평행한 면들. 면간 거리: 이웃 두 면 사이 수직 거리.</li>
+<li>단위 세포 크기 $a_0$에서 기하학적으로 계산.</li>
+<li>한 변 $a_0$인 정사각형 배열: 변 방향 면 $d=a_0$, 대각선 방향 면($x+y=na_0$) $d = a_0/\sqrt2$.</li>
+<li><mark>같은 결정이라도 면의 방향에 따라 면간 거리가 다름</mark>.</li>
+</ul>
+
+<figure>
+<svg viewBox="0 0 640 290">
+  <g id="pl-a" stroke="#999" stroke-width="1.2">
+    <line x1="45" y1="40" x2="275" y2="40"/><line x1="45" y1="90" x2="275" y2="90"/><line x1="45" y1="140" x2="275" y2="140"/><line x1="45" y1="190" x2="275" y2="190"/><line x1="45" y1="240" x2="275" y2="240"/>
+  </g>
+  <g stroke="#999" stroke-width="1.2">
+    <line x1="372" y1="98" x2="438" y2="32"/><line x1="372" y1="148" x2="488" y2="32"/><line x1="372" y1="198" x2="538" y2="32"/><line x1="372" y1="248" x2="588" y2="32"/>
+    <line x1="422" y1="248" x2="588" y2="82"/><line x1="472" y1="248" x2="588" y2="132"/><line x1="522" y1="248" x2="588" y2="182"/>
+  </g>
+  <g id="pl-dots" fill="#444"></g>
+  <line x1="300" y1="140" x2="300" y2="190" stroke="#000" stroke-width="3"/>
+  <line x1="294" y1="140" x2="306" y2="140" stroke="#000"/><line x1="294" y1="190" x2="306" y2="190" stroke="#000"/>
+  <text x="312" y="171" font-size="16" fill="#111">a₀</text>
+  <line x1="480" y1="140" x2="505" y2="165" stroke="#000" stroke-width="3"/>
+  <text x="512" y="176" font-size="16" fill="#111" style="paint-order:stroke;stroke:#fff;stroke-width:5px">a₀/√2</text>
+  <text x="160" y="278" font-size="15" text-anchor="middle" fill="#333">변 방향 면: d = a₀</text>
+  <text x="480" y="278" font-size="15" text-anchor="middle" fill="#333">대각선 방향 면: d = a₀/√2</text>
+</svg>
+<figcaption>한 변 $a_0$인 정사각형 원자 배열, 면의 방향에 따라 면간 거리 $d$가 다름.</figcaption>
+</figure>
+<script>
+(() => {
+  const g = document.getElementById('pl-dots');
+  let s = '';
+  [60, 380].forEach(x0 => {
+    for (let i = 0; i < 5; i++) for (let j = 0; j < 5; j++)
+      s += `<circle cx="${x0 + 50 * i}" cy="${40 + 50 * j}" r="5"/>`;
+  });
+  g.innerHTML = s;
+})();
+</script>
+
+</main>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>
+if (window.renderMathInElement) renderMathInElement(document.body, {
+  delimiters: [{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],
+  throwOnError: false
+});
+window.addEventListener('beforeprint', () => document.querySelectorAll('details').forEach(d => d.open = true));
+</script>
+</body>
+</html>

@@ -1,0 +1,771 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>32장 맥스웰 방정식과 물질의 자성</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<style>
+:root { --ink:#1a1a1a; --sub:#5c5c5c; --line:#d6d6d6; --mark:#fff0a3; }
+* { box-sizing:border-box; }
+body { margin:0; background:#fff; color:var(--ink);
+  font-family:"Pretendard Variable",Pretendard,-apple-system,"Malgun Gothic",sans-serif;
+  font-size:17px; line-height:1.8; word-break:keep-all; overflow-wrap:anywhere; }
+main { max-width:720px; margin:0 auto; padding:64px 24px 120px; }
+h1 { font-size:2.8rem; line-height:1.3; margin:0 0 56px; letter-spacing:-.02em; }
+h2 { font-size:2.18rem; line-height:1.35; margin:104px 0 28px; padding-top:56px; border-top:1px solid var(--line); letter-spacing:-.01em; }
+h3 { font-size:1.68rem; line-height:1.4; margin:72px 0 16px; letter-spacing:-.01em; }
+h2 + h3 { margin-top:36px; }
+p { margin:0 0 16px; }
+ul,ol { margin:0 0 16px; padding-left:22px; }
+li { margin:4px 0; }
+strong { font-weight:700; }
+mark { background:linear-gradient(transparent 12%,var(--mark) 12% 92%,transparent 92%); color:inherit; padding:0 2px; }
+hr { border:0; border-top:1px solid var(--line); margin:40px 0; }
+.katex { font-size:1.07em; }
+.katex-display { margin:20px 0; overflow-x:auto; overflow-y:hidden; padding:2px 0; }
+.sym { margin:-4px 0 20px; color:var(--sub); font-size:.95rem; list-style:none; padding-left:0; }
+.cond { color:var(--sub); font-size:.95rem; }
+table { width:100%; border-collapse:collapse; margin:8px 0 24px; font-size:.95rem; }
+th,td { text-align:left; padding:9px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
+thead th { border-bottom:1.5px solid var(--ink); }
+figure { margin:28px 0 32px; }
+figure svg { display:block; width:100%; height:auto; max-height:420px; }
+figcaption { color:var(--sub); font-size:.9rem; text-align:center; margin-top:8px; }
+details { margin:12px 0 28px; border:1px solid var(--line); border-radius:6px; padding:12px 18px; }
+details > :last-child { margin-bottom:0; }
+summary { cursor:pointer; color:var(--sub); }
+details > summary + * { margin-top:12px; }
+.controls { display:flex; flex-wrap:wrap; gap:8px 20px; align-items:center; justify-content:center; font-size:.95rem; margin-top:10px; }
+input[type=range] { accent-color:#333; width:220px; max-width:60vw; }
+button { font:inherit; font-size:.92rem; background:none; border:0; border-bottom:1.5px solid var(--line); color:var(--sub); padding:2px 4px; cursor:pointer; }
+button[aria-pressed=true] { border-bottom-color:var(--ink); color:var(--ink); font-weight:600; }
+@media print {
+  body { font-size:11pt; line-height:1.7; }
+  main { max-width:none; padding:0; }
+  h2 { margin-top:48px; padding-top:28px; }
+  h3 { margin-top:36px; }
+  h2,h3 { break-after:avoid; }
+  figure,table,.katex-display,tr { break-inside:avoid; }
+  .controls, .screen-only { display:none; }
+  summary { list-style:none; }
+  * { -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+}
+</style>
+</head>
+<body>
+<main>
+<h1>32장 맥스웰 방정식과 물질의 자성</h1>
+
+<h2>1. 자기장에 대한 가우스 법칙</h2>
+
+<h3>가우스 법칙</h3>
+
+$$\Phi_B=\oint\vec B\cdot d\vec A=0$$
+
+<ul class="sym">
+<li>$\Phi_B$: 닫힌 곡면을 지나는 알짜 자기 선속 (Wb = T·m²)</li>
+<li>$\vec B$: 자기장 (T), $d\vec A$: 곡면 조각의 넓이 벡터, 바깥 방향 (m²)</li>
+</ul>
+
+<ul>
+<li><mark>자기 홀극(magnetic monopole) 없음</mark> → 가장 단순한 자기 구조 = <mark>자기 쌍극자(magnetic dipole)</mark>(N·S 짝)</li>
+<li>자석을 쪼개도 조각마다 N극·S극</li>
+<li>어떤 닫힌 곡면이든 <mark>들어가는 자기력선 수 = 나오는 수</mark> (한 극만 감싸도 0)</li>
+<li>전기 가우스 법칙 $\oint\vec E\cdot d\vec A=q_\text{enc}/\varepsilon_0$에서 "자기 전하" $=0$인 꼴</li>
+</ul>
+
+<figure>
+<svg viewBox="0 0 640 260" font-size="15" fill="none" stroke="#111" stroke-width="1.6">
+<path d="M320,100 C260,40 260,260 320,200 M320,100 C380,40 380,260 320,200"/>
+<path d="M320,100 C210,10 210,290 320,200 M320,100 C430,10 430,290 320,200"/>
+<path d="M320,100 C150,-20 150,320 320,200 M320,100 C490,-20 490,320 320,200"/>
+<g fill="#111" stroke="none">
+<path d="M275,146 l-5,-9 h10 z"/><path d="M365,146 l-5,-9 h10 z"/>
+<path d="M238,146 l-5,-9 h10 z"/><path d="M402,146 l-5,-9 h10 z"/>
+<path d="M196,146 l-5,-9 h10 z"/><path d="M444,146 l-5,-9 h10 z"/>
+</g>
+<rect x="305" y="100" width="30" height="100" fill="#eee"/>
+<path d="M320,190 V118" stroke-width="1.6"/>
+<path d="M320,110 l-5,9 h10 z" fill="#111" stroke="none"/>
+<ellipse cx="320" cy="100" rx="55" ry="28" stroke-dasharray="6 5" stroke-width="2"/>
+<ellipse cx="190" cy="150" rx="28" ry="55" stroke-dasharray="6 5" stroke-width="2"/>
+<g fill="#111" stroke="none" font-size="15">
+<text x="324" y="140">N</text><text x="324" y="192">S</text>
+<text x="380" y="62">곡면 I</text><text x="92" y="105">곡면 II</text>
+<text x="470" y="60">B</text>
+</g>
+</svg>
+<figcaption>막대자석의 자기력선과 닫힌 곡면 I·II: 둘 다 알짜 자기 선속 $0$.</figcaption>
+</figure>
+
+<h2>2. 유도 자기장</h2>
+
+<h3>맥스웰 유도 법칙</h3>
+
+$$\oint\vec B\cdot d\vec s=\mu_0\varepsilon_0\frac{d\Phi_E}{dt}$$
+
+<p class="cond">조건: 고리가 둘러싼 영역에 실제 전류 없음</p>
+
+<ul class="sym">
+<li>$\vec B$: 닫힌 고리를 따라 유도된 자기장 (T), $d\vec s$: 고리를 따르는 길이 요소 (m)</li>
+<li>$\Phi_E$: 고리가 둘러싼 면의 전기 선속 (V·m)</li>
+<li>$\mu_0=4\pi\times10^{-7}$ T·m/A, $\varepsilon_0=8.85\times10^{-12}$ C²/(N·m²)</li>
+</ul>
+
+<table>
+<tr><th></th><th>유도 전기장 (패러데이)</th><th>유도 자기장 (맥스웰)</th></tr>
+<tr><td>원인</td><td>변하는 $\Phi_B$</td><td>변하는 $\Phi_E$</td></tr>
+<tr><td>식</td><td>$\oint\vec E\cdot d\vec s=-\dfrac{d\Phi_B}{dt}$</td><td>$\oint\vec B\cdot d\vec s=\mu_0\varepsilon_0\dfrac{d\Phi_E}{dt}$</td></tr>
+<tr><td>지면 안쪽 장이 증가할 때</td><td>반시계 방향</td><td>시계 방향</td></tr>
+</table>
+
+<ul>
+<li>음의 부호 차이 → <mark>유도 E와 유도 B는 서로 반대 방향으로 감김</mark></li>
+<li>유도 B 방향: 오른손 엄지 = $\vec E$가 커지는 방향, 나머지 손가락 = $\vec B$</li>
+<li>원형 고리 + 대칭: $B$ 크기 일정, 고리에 접함 → $\oint\vec B\cdot d\vec s=B(2\pi r)$</li>
+</ul>
+
+<h3>앙페르–맥스웰 법칙</h3>
+
+$$\oint\vec B\cdot d\vec s=\mu_0\varepsilon_0\frac{d\Phi_E}{dt}+\mu_0 i_\text{enc}$$
+
+<p class="cond">조건: 자성 물질 없음</p>
+
+<ul class="sym">
+<li>$i_\text{enc}$: 고리가 둘러싼 알짜 실제 전류 (A), 나머지 문자는 맥스웰 유도 법칙과 같음</li>
+</ul>
+
+<ul>
+<li>$\Phi_E$ 일정 (정상 전류 도선) → <mark>앙페르 법칙</mark> $\oint\vec B\cdot d\vec s=\mu_0 i_\text{enc}$</li>
+<li>$i_\text{enc}=0$ (충전 중 축전기 판 사이) → <mark>맥스웰 유도 법칙</mark></li>
+</ul>
+
+<h2>3. 변위 전류</h2>
+
+<h3>정의</h3>
+
+$$i_d=\varepsilon_0\frac{d\Phi_E}{dt}$$
+
+$$\oint\vec B\cdot d\vec s=\mu_0 i_{d,\text{enc}}+\mu_0 i_\text{enc}$$
+
+<ul class="sym">
+<li>$i_d$: <mark>변위 전류(displacement current)</mark> (A), $i_{d,\text{enc}}$: 고리가 둘러싼 변위 전류 (A)</li>
+<li>$\Phi_E$: 전기 선속 (V·m)</li>
+</ul>
+
+<ul>
+<li>실제 전하 이동 없음, <mark>변하는 전기장을 전류처럼 취급</mark></li>
+<li>$i_d$가 만드는 $\vec B$ 방향: 실제 전류와 같은 오른손 규칙</li>
+</ul>
+
+<h3>평행판 축전기</h3>
+
+$$q=\varepsilon_0AE,\qquad i=\frac{dq}{dt}=\varepsilon_0A\frac{dE}{dt}$$
+
+$$i_d=\varepsilon_0\frac{d\Phi_E}{dt}=\varepsilon_0A\frac{dE}{dt}=i$$
+
+<p class="cond">조건: 판 사이 전기장 균일(가장자리 효과 무시), $\Phi_E=EA$</p>
+
+<ul class="sym">
+<li>$q$: 판의 전하 (C), $A$: 판 넓이 (m²), $E$: 판 사이 전기장 (V/m)</li>
+<li>$i$: 도선의 실제 전류 (A)</li>
+</ul>
+
+<ul>
+<li><mark>$i_d=i$</mark>: 실제 전류가 판 사이 틈을 건너 이어지는 것처럼 봄</li>
+<li>$i_d$는 <mark>판 면적 전체에 고르게 분포</mark></li>
+<li>$dE/dt=0$ (충전 끝) → $i_d=0$</li>
+<li>충전: $i_d$ 방향 = $\vec E$ 방향 = $i$ 방향 / 방전: $E$ 감소 → $i_d$는 $\vec E$와 반대, $i$도 반대 → 여전히 $i_d=i$</li>
+<li>판 사이 $\vec B$와 도선 주위 $\vec B$는 같은 방향으로 감김</li>
+</ul>
+
+<figure>
+<svg viewBox="0 0 640 230" font-size="15" fill="none" stroke="#111" stroke-width="2">
+<defs>
+<marker id="cpA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#111" stroke="none"/></marker>
+<marker id="cpG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#888" stroke="none"/></marker>
+</defs>
+<path d="M30,115 H280 M360,115 H610"/>
+<path d="M280,50 V180 M360,50 V180" stroke-width="5"/>
+<g id="cpE" stroke="#888" stroke-width="1.4">
+<path d="M288,62 H350" marker-end="url(#cpG)"/><path d="M288,80 H350" marker-end="url(#cpG)"/>
+<path d="M288,150 H350" marker-end="url(#cpG)"/><path d="M288,168 H350" marker-end="url(#cpG)"/>
+</g>
+<path id="cpId" d="M292,115 H348" stroke-width="3" stroke-dasharray="6 4" marker-end="url(#cpA)"/>
+<path id="cpI1" d="M120,115 H180" stroke-width="3.5" marker-end="url(#cpA)"/>
+<path id="cpI2" d="M460,115 H520" stroke-width="3.5" marker-end="url(#cpA)"/>
+<g id="cpUp" stroke-width="1.6">
+<circle cx="150" cy="40" r="8"/><circle cx="320" cy="30" r="8"/><circle cx="490" cy="40" r="8"/>
+<g fill="#111" stroke="none"><circle cx="150" cy="40" r="2.5"/><circle cx="320" cy="30" r="2.5"/><circle cx="490" cy="40" r="2.5"/></g>
+<circle cx="150" cy="190" r="8"/><circle cx="320" cy="200" r="8"/><circle cx="490" cy="190" r="8"/>
+<path d="M144,184 l12,12 M156,184 l-12,12 M314,194 l12,12 M326,194 l-12,12 M484,184 l12,12 M496,184 l-12,12"/>
+</g>
+<g id="cpDn" stroke-width="1.6" visibility="hidden">
+<circle cx="150" cy="190" r="8"/><circle cx="320" cy="200" r="8"/><circle cx="490" cy="190" r="8"/>
+<g fill="#111" stroke="none"><circle cx="150" cy="190" r="2.5"/><circle cx="320" cy="200" r="2.5"/><circle cx="490" cy="190" r="2.5"/></g>
+<circle cx="150" cy="40" r="8"/><circle cx="320" cy="30" r="8"/><circle cx="490" cy="40" r="8"/>
+<path d="M144,34 l12,12 M156,34 l-12,12 M314,24 l12,12 M326,24 l-12,12 M484,34 l12,12 M496,34 l-12,12"/>
+</g>
+<g fill="#111" stroke="none" text-anchor="middle">
+<text x="150" y="105">i</text><text x="490" y="105">i</text>
+<text x="264" y="48">+</text><text x="376" y="48">−</text>
+<text x="320" y="104" font-size="14">i<tspan baseline-shift="sub" font-size="75%">d</tspan></text>
+<text x="390" y="78" fill="#666">E</text>
+<text x="175" y="45">B</text><text x="175" y="195">B</text>
+<text id="cpTxt" x="320" y="225">충전: E 증가</text>
+</g>
+</svg>
+<figcaption>옆에서 본 평행판 축전기. ⊙·⊗ = 도선·판 사이 위아래의 자기장 방향.</figcaption>
+<div class="controls"><button id="cpB1" aria-pressed="true">충전</button><button id="cpB2" aria-pressed="false">방전</button></div>
+</figure>
+<script>
+(() => {
+  const b1 = document.getElementById('cpB1'), b2 = document.getElementById('cpB2');
+  const id = document.getElementById('cpId'), i1 = document.getElementById('cpI1'), i2 = document.getElementById('cpI2');
+  const up = document.getElementById('cpUp'), dn = document.getElementById('cpDn');
+  const E = document.getElementById('cpE'), txt = document.getElementById('cpTxt');
+  function set(ch) {
+    b1.setAttribute('aria-pressed', ch); b2.setAttribute('aria-pressed', !ch);
+    id.setAttribute('d', ch ? 'M292,115 H348' : 'M348,115 H292');
+    i1.setAttribute('d', ch ? 'M120,115 H180' : 'M180,115 H120');
+    i2.setAttribute('d', ch ? 'M460,115 H520' : 'M520,115 H460');
+    up.setAttribute('visibility', ch ? 'visible' : 'hidden');
+    dn.setAttribute('visibility', ch ? 'hidden' : 'visible');
+    E.setAttribute('stroke-dasharray', ch ? '' : '3 3');
+    txt.textContent = ch ? '충전: E 증가' : '방전: E 감소 (방향은 그대로)';
+  }
+  b1.addEventListener('click', () => set(true));
+  b2.addEventListener('click', () => set(false));
+  set(true);
+})();
+</script>
+
+<h3>원형 판 사이의 자기장</h3>
+
+$$B=\left(\frac{\mu_0 i_d}{2\pi R^2}\right)r\quad(r\le R),\qquad B=\frac{\mu_0 i_d}{2\pi r}\quad(r\ge R)$$
+
+$$B=\frac{\mu_0\varepsilon_0 r}{2}\frac{dE}{dt}\quad(r\le R),\qquad B=\frac{\mu_0\varepsilon_0R^2}{2r}\frac{dE}{dt}\quad(r\ge R)$$
+
+<p class="cond">조건: 원형 평행판, 판 사이 전기장 균일</p>
+
+<ul class="sym">
+<li>$B$: 중심축에서 $r$ 떨어진 점의 유도 자기장 (T)</li>
+<li>$i_d$: 전체 변위 전류 (A), $R$: 판의 반지름 (m), $r$: 중심축에서의 거리 (m)</li>
+</ul>
+
+<ul>
+<li>$r\le R$: 둘러싼 변위 전류 $=i_d\,r^2/R^2$ → <mark>$B\propto r$</mark></li>
+<li><mark>$r=R$에서 최대</mark>: $B_\text{max}=\mu_0 i_d/(2\pi R)$</li>
+<li>$r\ge R$: <mark>$B\propto 1/r$</mark>, 전류 $i_d$가 흐르는 긴 직선 도선과 같음</li>
+</ul>
+
+<figure>
+<svg viewBox="0 0 640 260" font-size="15">
+<circle cx="130" cy="130" r="45" fill="none" stroke="#111" stroke-width="2"/>
+<circle id="brIn" cx="130" cy="130" r="30" fill="#ddd"/>
+<g fill="#666" text-anchor="middle" font-size="14">
+<text x="130" y="135">×</text><text x="110" y="120">×</text><text x="150" y="120">×</text><text x="110" y="150">×</text><text x="150" y="150">×</text>
+</g>
+<circle id="brLoop" cx="130" cy="130" r="30" fill="none" stroke="#111" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="130" y="252" text-anchor="middle" fill="#111">판(위에서 본 모습), 점선 = 반지름 r 고리</text>
+<line x1="300" y1="225" x2="625" y2="225" stroke="#111" stroke-width="1.5"/>
+<line x1="300" y1="225" x2="300" y2="30" stroke="#111" stroke-width="1.5"/>
+<path id="brCurve" fill="none" stroke="#111" stroke-width="2.5"/>
+<line id="brV" x1="0" y1="225" x2="0" y2="0" stroke="#999" stroke-dasharray="4 4"/>
+<circle id="brDot" r="6" fill="#111"/>
+<line x1="428" y1="225" x2="428" y2="45" stroke="#ccc" stroke-dasharray="3 4"/>
+<g fill="#111" text-anchor="middle">
+<text x="428" y="245">R</text><text x="556" y="245">2R</text><text x="620" y="245">r</text>
+<text x="288" y="35">B</text><text x="285" y="50" font-size="14">B<tspan baseline-shift="sub" font-size="75%">max</tspan></text>
+<text x="350" y="110">B ∝ r</text><text x="545" y="110">B ∝ 1/r</text>
+</g>
+</svg>
+<figcaption>지면 안쪽 $\vec E$ 증가. 회색 = 고리가 둘러싼 변위 전류.</figcaption>
+<div class="controls"><label>r / R <input type="range" id="brR" min="0.05" max="2.5" step="0.05" value="0.7"></label><span id="brOut"></span></div>
+</figure>
+<script>
+(() => {
+  const sl = document.getElementById('brR'), out = document.getElementById('brOut');
+  const X = r => 300 + 128 * r, Y = b => 225 - 175 * b;
+  const Bf = r => r <= 1 ? r : 1 / r;
+  let d = '';
+  for (let k = 0; k <= 250; k++) { const r = k / 100; d += (k ? 'L' : 'M') + X(r).toFixed(1) + ',' + Y(Bf(r)).toFixed(1); }
+  document.getElementById('brCurve').setAttribute('d', d);
+  const dot = document.getElementById('brDot'), v = document.getElementById('brV');
+  const inn = document.getElementById('brIn'), loop = document.getElementById('brLoop');
+  function draw() {
+    const r = +sl.value, b = Bf(r);
+    dot.setAttribute('cx', X(r)); dot.setAttribute('cy', Y(b));
+    v.setAttribute('x1', X(r)); v.setAttribute('x2', X(r)); v.setAttribute('y2', Y(b));
+    loop.setAttribute('r', 45 * r); inn.setAttribute('r', 45 * Math.min(r, 1));
+    const f = Math.min(r * r, 1);
+    out.textContent = `B = ${b.toFixed(2)} B_max, 둘러싼 i_d = ${(f * 100).toFixed(0)}%`;
+  }
+  sl.addEventListener('input', draw); draw();
+})();
+</script>
+
+<h2>4. 맥스웰 방정식</h2>
+
+<h3>적분형</h3>
+
+<p class="cond">조건: 유전체·자성 물질 없음</p>
+
+<table>
+<tr><th>이름</th><th>식</th><th>관계</th></tr>
+<tr><td>전기 가우스 법칙</td><td>$\oint\vec E\cdot d\vec A=q_\text{enc}/\varepsilon_0$</td><td>알짜 전기 선속 ↔ 둘러싼 알짜 전하</td></tr>
+<tr><td>자기 가우스 법칙</td><td>$\oint\vec B\cdot d\vec A=0$</td><td>알짜 자기 선속 ↔ 자기 전하(=0)</td></tr>
+<tr><td>패러데이 법칙</td><td>$\oint\vec E\cdot d\vec s=-\dfrac{d\Phi_B}{dt}$</td><td>유도 전기장 ↔ 변하는 자기 선속</td></tr>
+<tr><td>앙페르–맥스웰 법칙</td><td>$\oint\vec B\cdot d\vec s=\mu_0\varepsilon_0\dfrac{d\Phi_E}{dt}+\mu_0 i_\text{enc}$</td><td>유도 자기장 ↔ 변하는 전기 선속 + 전류</td></tr>
+</table>
+
+<h3>미분형</h3>
+
+$$\nabla\cdot\vec E=\frac{\rho}{\varepsilon_0},\qquad\nabla\cdot\vec B=0,\qquad\nabla\times\vec E=-\frac{\partial\vec B}{\partial t},\qquad\nabla\times\vec B=\mu_0\varepsilon_0\frac{\partial\vec E}{\partial t}+\mu_0\vec J$$
+
+<ul class="sym">
+<li>$\rho$: 그 점의 전하 밀도 (C/m³), $\vec J$: 그 점의 전류 밀도 (A/m²)</li>
+</ul>
+
+$$\oint\vec E\cdot d\vec A=\int(\nabla\cdot\vec E)\,dV,\qquad\oint\vec E\cdot d\vec s=\int(\nabla\times\vec E)\cdot d\vec A$$
+
+$$q_\text{enc}=\int\rho\,dV,\qquad i_\text{enc}=\int\vec J\cdot d\vec A$$
+
+<ul>
+<li><mark>발산(divergence)</mark> $\nabla\cdot\vec E=\lim\limits_{\int dV\to0}\oint\vec E\cdot d\vec A\big/\!\int dV$: 한 점의 단위 부피당 알짜 선속</li>
+<li>왼쪽 식 = 발산 정리, 오른쪽 식 = <mark>스토크스 정리(Stokes' theorem)</mark></li>
+<li><mark>적분형 = 곡면·고리 전체, 미분형 = 한 점</mark>: 같은 내용</li>
+</ul>
+
+<h2>5. 지구의 자기</h2>
+
+<h3>지구 쌍극자</h3>
+
+<ul>
+<li>지구 자기장 ≈ 자기 쌍극자의 장 (태양 대전 입자에 의한 일그러짐 무시)</li>
+<li>쌍극자 축 $MM$은 자전축 $RR$과 11.5° 기울어짐</li>
+<li><mark>쌍극자의 S극이 북반구</mark> → 나침반 N극이 끌려가는 <strong>지자기 북극(geomagnetic north pole)</strong> = 쌍극자 S극</li>
+<li><strong>천연 자석(lodestone)</strong>: 이미 자화된 채 발견되는 자철석 덩어리</li>
+</ul>
+
+<h3>편각과 복각</h3>
+
+$$B_h=B\cos\phi_i,\qquad B_v=B\sin\phi_i,\qquad\tan\phi_i=\frac{B_v}{B_h}$$
+
+<ul class="sym">
+<li>$\phi_i$: 복각 (°), $B$: 그 지점의 지구 자기장 크기 (T)</li>
+<li>$B_h$, $B_v$: 자기장의 수평·수직 성분 (T)</li>
+</ul>
+
+<ul>
+<li><mark>편각(field declination)</mark>: 지리적 북쪽과 $\vec B$ 수평 성분 사이 좌우 각</li>
+<li><mark>복각(field inclination)</mark>: 수평면과 $\vec B$ 사이 위아래 각</li>
+<li>북반구: $\vec B$가 땅속(아래)을 향함</li>
+</ul>
+
+<figure>
+<svg viewBox="0 0 640 270" font-size="15" fill="none" stroke="#111" stroke-width="1.8">
+<defs><marker id="eaA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#111" stroke="none"/></marker></defs>
+<circle cx="110" cy="130" r="85" fill="#eee"/>
+<path d="M110,30 V230"/>
+<path d="M88,26 L132,234" stroke-dasharray="6 4"/>
+<g transform="rotate(-11.5 110 130)">
+<rect x="100" y="80" width="20" height="100" fill="#fff"/>
+</g>
+<g fill="#111" stroke="none" text-anchor="middle">
+<text x="105" y="112">S</text><text x="115" y="162">N</text>
+<text x="80" y="22">M</text><text x="120" y="22">R</text>
+<text x="110" y="252">R</text><text x="142" y="252">M</text>
+<text x="160" y="38" font-size="14">11.5°</text>
+<text x="110" y="268">지구 속 쌍극자</text>
+</g>
+<path d="M330,200 V70" marker-end="url(#eaA)"/>
+<path d="M330,200 L390,85" stroke-width="2.5" marker-end="url(#eaA)"/>
+<path d="M330,140 A60,60 0 0 1 357,147"/>
+<g fill="#111" stroke="none" text-anchor="middle">
+<text x="330" y="60">지리적 북쪽</text><text x="420" y="80">B 수평 성분</text>
+<text x="350" y="130" font-size="14">편각</text>
+<text x="345" y="268">수평면 (위에서 본 모습)</text>
+</g>
+<path d="M470,90 H630"/>
+<path d="M500,90 L575,195" stroke-width="2.5" marker-end="url(#eaA)"/>
+<path d="M560,90 A60,60 0 0 1 535,139"/>
+<g fill="#111" stroke="none" text-anchor="middle">
+<text x="610" y="80">수평면</text><text x="590" y="210">B</text>
+<text x="575" y="130" font-size="14">복각</text>
+<text x="545" y="268">수직 단면 (북반구)</text>
+</g>
+</svg>
+<figcaption>실선 RR = 자전축, 점선 MM = 쌍극자 축, 편각 = 좌우 각, 복각 = 위아래 각.</figcaption>
+</figure>
+
+<h2>6. 전자의 자기 모멘트</h2>
+
+<h3>양자역학 배경</h3>
+
+$$\Delta x\,\Delta p\ge\frac{\hbar}{2},\qquad\hbar=\frac{h}{2\pi}$$
+
+<ul class="sym">
+<li>$\Delta x$: 위치의 불확정도 (m), $\Delta p$: 운동량의 불확정도 (kg·m/s)</li>
+<li>$h$: 플랑크 상수 ($6.63\times10^{-34}$ J·s)</li>
+</ul>
+
+<ul>
+<li><mark>불확정성 원리(uncertainty principle)</mark>: 위치 정확 ↔ 운동량 부정확</li>
+<li>전자는 파동성(간섭)을 가짐, 파동 = 전자가 발견될 확률 (통계적 해석)</li>
+</ul>
+
+$$E_n=\left(\frac{h^2}{8mL^2}\right)n^2,\qquad n=1,2,3,\dots$$
+
+<p class="cond">조건: 폭 $L$인 무한 퍼텐셜 우물(안쪽 $U=0$, 양쪽 벽 무한히 높음)에 갇힌 전자</p>
+
+<ul class="sym">
+<li>$E_n$: $n$번째 에너지 준위 (J), $n$: 양자수</li>
+<li>$m$: 전자 질량 (kg), $L$: 우물의 폭 (m)</li>
+</ul>
+
+<ul>
+<li><mark>에너지 양자화</mark>: 허용된 값만 가능, 사이 값 불가</li>
+<li>각운동량도 양자화됨</li>
+</ul>
+
+<h3>스핀 자기 쌍극자 모멘트</h3>
+
+$$\vec\mu_s=-\frac{e}{m}\vec S$$
+
+<ul class="sym">
+<li>$\vec\mu_s$: <mark>스핀 자기 쌍극자 모멘트</mark> (J/T)</li>
+<li>$\vec S$: <mark>스핀 각운동량(spin angular momentum)</mark> (J·s)</li>
+<li>$e$: 기본 전하 ($1.60\times10^{-19}$ C), $m$: 전자 질량 ($9.11\times10^{-31}$ kg)</li>
+</ul>
+
+$$S_z=m_s\hbar,\qquad m_s=\pm\tfrac12$$
+
+$$\mu_{s,z}=-\frac{e}{m}S_z=-2m_s\mu_B=\mp\mu_B,\qquad\mu_B=\frac{eh}{4\pi m}=\frac{e\hbar}{2m}=9.27\times10^{-24}\ \text{J/T}$$
+
+<ul class="sym">
+<li>$S_z$: 스핀의 $z$성분 (J·s), $m_s$: 스핀 자기 양자수</li>
+<li>$\mu_{s,z}$: 스핀 자기 모멘트의 $z$성분 (J/T), $\mu_B$: <mark>보어 마그네톤(Bohr magneton)</mark> (J/T)</li>
+</ul>
+
+<ul>
+<li>전하 음 → <mark>$\vec\mu_s$와 $\vec S$는 반대 방향</mark></li>
+<li>$\vec S$, $\vec\mu_s$ 벡터 자체는 측정 불가, <mark>측정축($z$) 성분만 측정</mark>·양자화</li>
+<li>스핀 업($m_s=+\frac12$, $S_z$가 $+z$): $\mu_{s,z}=-\mu_B$ / 스핀 다운($m_s=-\frac12$): $\mu_{s,z}=+\mu_B$</li>
+<li>스핀 = 입자의 고유 성질 (양성자·중성자도 가짐), 고전적 회전으로 설명 불가</li>
+</ul>
+
+<h3>궤도 자기 쌍극자 모멘트</h3>
+
+$$\vec\mu_\text{orb}=-\frac{e}{2m}\vec L_\text{orb}$$
+
+$$L_{\text{orb},z}=m_\ell\frac{h}{2\pi}=m_\ell\hbar,\qquad\mu_{\text{orb},z}=-m_\ell\frac{eh}{4\pi m}=-m_\ell\mu_B$$
+
+<p class="cond">조건: $m_\ell=0,\pm1,\pm2,\dots,\pm(\text{한계 정수})$, 한계는 전자의 상태가 정함</p>
+
+<ul class="sym">
+<li>$\vec\mu_\text{orb}$: 궤도 자기 쌍극자 모멘트 (J/T), $\vec L_\text{orb}$: 궤도 각운동량 (J·s)</li>
+<li>$L_{\text{orb},z}$, $\mu_{\text{orb},z}$: 각각의 $z$성분, $m_\ell$: 궤도 자기 양자수</li>
+</ul>
+
+<table>
+<tr><th></th><th>스핀</th><th>궤도</th></tr>
+<tr><td>모멘트</td><td>$\vec\mu_s=-(e/m)\vec S$</td><td>$\vec\mu_\text{orb}=-(e/2m)\vec L_\text{orb}$</td></tr>
+<tr><td>각운동량 $z$성분</td><td>$S_z=m_s\hbar$</td><td>$L_{\text{orb},z}=m_\ell\hbar$</td></tr>
+<tr><td>양자수</td><td>$m_s=\pm\frac12$</td><td>$m_\ell=0,\pm1,\pm2,\dots$</td></tr>
+<tr><td>모멘트 $z$성분</td><td>$-2m_s\mu_B=\mp\mu_B$</td><td>$-m_\ell\mu_B$</td></tr>
+<tr><td>방향 에너지 $U$</td><td>$\pm\mu_B B_\text{ext}$ (업 $+$, 다운 $-$)</td><td>$m_\ell\mu_B B_\text{ext}$</td></tr>
+</table>
+
+<ul>
+<li><mark>궤도의 비례 계수 $e/2m$ = 스핀의 절반</mark></li>
+</ul>
+
+<h3>고리 모형</h3>
+
+$$\mu=iA$$
+
+<p class="cond">조건: 감은 수 1인 전류 고리</p>
+
+$$i=\frac{e}{2\pi r/v},\qquad\mu_\text{orb}=\frac{evr}{2},\qquad L_\text{orb}=mvr,\qquad\frac{\mu_\text{orb}}{L_\text{orb}}=\frac{e}{2m}$$
+
+<p class="cond">조건: <mark>고리 모형(loop model)</mark> — 전자가 반지름 $r$ 원 궤도를 일정한 속력 $v$로 돎</p>
+
+<ul class="sym">
+<li>$\mu$: 고리의 자기 쌍극자 모멘트 크기 (A·m² = J/T), $A$: 고리 넓이 (m²), $i$: 전류 (A)</li>
+<li>$r$: 궤도 반지름 (m), $v$: 속력 (m/s)</li>
+</ul>
+
+$$i=\frac{q\omega}{2\pi},\qquad\mu=\frac{q\omega R^2}{2}\qquad\Big|\qquad\mu=\frac{qvr}{2}$$
+
+<p class="cond">조건: 왼쪽은 전하 $q$가 반지름 $R$인 고리에 고르게 퍼져 각속력 $\omega$로 회전, 오른쪽은 대전 입자 $q$가 반지름 $r$ 원을 속력 $v$로 돎</p>
+
+<ul>
+<li>위에서 보아 전자 반시계 → $\vec L_\text{orb}$ 위, 전류 시계, <mark>$\vec\mu_\text{orb}$ 아래</mark></li>
+<li><mark>고전 결과 = 양자역학 결과</mark> (궤도 운동만; 스핀의 $e/m$은 고전으로 설명 불가)</li>
+</ul>
+
+<figure>
+<svg viewBox="0 0 640 270" font-size="15">
+<defs>
+<marker id="lpA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#111"/></marker>
+</defs>
+<ellipse cx="320" cy="140" rx="150" ry="45" fill="#eee" stroke="#111" stroke-width="2"/>
+<line x1="320" y1="140" x2="205" y2="169" stroke="#777" stroke-width="1.5"/>
+<line x1="320" y1="140" x2="320" y2="32" stroke="#111" stroke-width="3" marker-end="url(#lpA)"/>
+<line x1="320" y1="142" x2="320" y2="250" stroke="#111" stroke-width="2.5" stroke-dasharray="6 4" marker-end="url(#lpA)"/>
+<circle cx="205" cy="169" r="7" fill="#111"/>
+<line x1="210" y1="171" x2="262" y2="188" stroke="#111" stroke-width="2" marker-end="url(#lpA)"/>
+<line x1="400" y1="101" x2="452" y2="116" stroke="#111" stroke-width="2" marker-end="url(#lpA)"/>
+<g fill="#111">
+<text x="330" y="40">L<tspan baseline-shift="sub" font-size="75%">orb</tspan></text>
+<text x="330" y="250">μ<tspan baseline-shift="sub" font-size="75%">orb</tspan></text>
+<text x="255" y="148" fill="#555">r</text>
+<text x="380" y="140" fill="#555">A</text>
+<text x="170" y="196">−e</text>
+<text x="255" y="210">v</text>
+<text x="440" y="100">i</text>
+</g>
+</svg>
+<figcaption>전자가 위에서 보아 반시계 → $L_\text{orb}$ 위, $i$ 시계, $\mu_\text{orb}$ 아래(점선).</figcaption>
+</figure>
+
+<h3>외부 자기장 속 방향 에너지</h3>
+
+$$U=-\vec\mu_s\cdot\vec B_\text{ext}=-\mu_{s,z}B_\text{ext},\qquad U=-\vec\mu_\text{orb}\cdot\vec B_\text{ext}=-\mu_{\text{orb},z}B_\text{ext}$$
+
+<p class="cond">조건: $z$축 = $\vec B_\text{ext}$ 방향</p>
+
+<ul class="sym">
+<li>$U$: <mark>방향 에너지(orientation energy)</mark> (J), $\vec B_\text{ext}$: 외부 자기장 (T)</li>
+<li>$\mu_{s,z}$, $\mu_{\text{orb},z}$: 스핀·궤도 자기 모멘트의 $z$성분 (J/T)</li>
+</ul>
+
+<ul>
+<li><mark>$\vec\mu$가 장과 나란할수록 $U$ 낮음</mark></li>
+<li>스핀 업: $U=+\mu_BB_\text{ext}$ / 스핀 다운: $U=-\mu_BB_\text{ext}$ / 차이 $2\mu_BB_\text{ext}$</li>
+<li>궤도: $U=m_\ell\mu_BB_\text{ext}$</li>
+<li>$B=1$ T: $\mu_BB\approx9.3\times10^{-24}$ J $\approx5.8\times10^{-5}$ eV, $k_B\times0.7$ K 정도</li>
+<li>300 K: $k_BT\approx\frac1{40}$ eV (400배 이상) → <mark>상온에서 열운동 ≫ 자기 정렬</mark></li>
+</ul>
+
+<h3>비균일 자기장 속 고리가 받는 힘</h3>
+
+$$d\vec F=i\,d\vec L\times\vec B_\text{ext}$$
+
+<ul class="sym">
+<li>$d\vec F$: 고리 조각이 받는 힘 (N), $d\vec L$: 전류 방향 고리 조각 (m)</li>
+</ul>
+
+<ul>
+<li>장이 위로 퍼짐(약해짐) → 고리 위치의 $\vec B_\text{ext}$가 바깥쪽으로 기욺 → 수평 성분 상쇄, 수직 성분만 남음</li>
+<li>위에서 보아 시계 방향 전류 ($\vec\mu$ 장과 반대) → <mark>약한 장 쪽</mark>(위)</li>
+<li>반시계 방향 전류 ($\vec\mu$ 장과 나란) → <mark>강한 장 쪽</mark>(아래)</li>
+<li>$U=-\vec\mu\cdot\vec B$로도 같은 결론: 나란하면 $B$ 클수록 $U$ 낮음</li>
+</ul>
+
+<figure>
+<svg viewBox="0 0 640 290" font-size="15">
+<defs><marker id="nuA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#888"/></marker>
+<marker id="nuB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#111"/></marker></defs>
+<g stroke="#999" stroke-width="1.3" marker-end="url(#nuA)">
+<line x1="150" y1="250" x2="125" y2="20"/><line x1="170" y1="250" x2="195" y2="20"/>
+<line x1="130" y1="250" x2="55" y2="20"/><line x1="190" y1="250" x2="265" y2="20"/>
+<line x1="470" y1="250" x2="445" y2="20"/><line x1="490" y1="250" x2="515" y2="20"/>
+<line x1="450" y1="250" x2="375" y2="20"/><line x1="510" y1="250" x2="585" y2="20"/>
+</g>
+<ellipse cx="160" cy="170" rx="56" ry="13" fill="none" stroke="#111" stroke-width="2"/>
+<ellipse cx="480" cy="170" rx="56" ry="13" fill="none" stroke="#111" stroke-width="2"/>
+<line x1="160" y1="155" x2="160" y2="95" stroke="#111" stroke-width="4" marker-end="url(#nuB)"/>
+<line x1="160" y1="185" x2="160" y2="235" stroke="#111" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#nuB)"/>
+<line x1="480" y1="155" x2="480" y2="105" stroke="#111" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#nuB)"/>
+<line x1="480" y1="185" x2="480" y2="245" stroke="#111" stroke-width="4" marker-end="url(#nuB)"/>
+<g fill="#111">
+<text x="168" y="105">F</text><text x="168" y="232">μ</text>
+<text x="488" y="112">μ</text><text x="488" y="245">F</text>
+<text x="212" y="45" fill="#666">B<tspan baseline-shift="sub" font-size="75%">ext</tspan></text>
+<text x="532" y="45" fill="#666">B<tspan baseline-shift="sub" font-size="75%">ext</tspan></text>
+<text x="160" y="280" text-anchor="middle">μ 장과 반대 → 위(약한 장)</text>
+<text x="480" y="280" text-anchor="middle">μ 장과 나란 → 아래(강한 장)</text>
+</g>
+</svg>
+<figcaption>옆에서 본 고리. 자기장은 위로 갈수록 퍼져 약함, 굵은 화살표 = 알짜 힘.</figcaption>
+</figure>
+
+<h2>7. 물질의 자성</h2>
+
+<h3>세 종류</h3>
+
+<table>
+<tr><th></th><th>원자의 자기 모멘트</th><th>외부장과 모멘트 방향</th><th>비균일장에서</th></tr>
+<tr><td>반자성</td><td>외부장 있을 때만 생김</td><td>반대</td><td>약하게 밀림 (강 → 약)</td></tr>
+<tr><td>상자성</td><td>영구 모멘트, 방향 무작위</td><td>나란하게 정렬하려 함</td><td>약하게 끌림 (강한 쪽)</td></tr>
+<tr><td>강자성</td><td>영구 모멘트, 이웃끼리 정렬</td><td>나란, 강함. 외부장 없이도 자화</td><td>강하게 끌림, 영구 자화 가능</td></tr>
+</table>
+
+<h3>반자성</h3>
+
+<ul>
+<li><mark>반자성(diamagnetism)</mark>: 외부장 속에서만, 외부장과 반대 방향 모멘트</li>
+<li>비균일장: <mark>강한 장 → 약한 장 쪽으로 밀림</mark></li>
+<li>모든 물질에 있으나 매우 약함 → 상자성·강자성 물질에서는 가려짐</li>
+</ul>
+
+<h3>상자성과 자화</h3>
+
+$$M=\frac{\text{측정된 자기 모멘트}}{V},\qquad M_\text{max}=\frac{N\mu}{V}$$
+
+<ul class="sym">
+<li>$M$: <mark>자화(magnetization)</mark> (A/m), $V$: 시료 부피 (m³)</li>
+<li>$M_\text{max}$: 쌍극자 모두 정렬했을 때의 최대 자화 (A/m)</li>
+<li>$N$: 부피 안 쌍극자 수, $\mu$: 원자 하나의 자기 쌍극자 모멘트 (J/T)</li>
+</ul>
+
+<ul>
+<li><mark>상자성(paramagnetism)</mark>: 영구 모멘트, 외부장 없으면 무작위 → $M=0$</li>
+<li>모두 정렬 = <mark>포화(saturation)</mark>, $M=M_\text{max}$</li>
+</ul>
+
+<h3>퀴리 법칙</h3>
+
+$$M=C\frac{B_\text{ext}}{T}$$
+
+<p class="cond">조건: <mark>$B_\text{ext}/T$가 작을 때</mark>(약한 장 또는 높은 온도)</p>
+
+<ul class="sym">
+<li>$C$: 퀴리 상수(Curie constant), 물질마다 다름 (A·K/(T·m))</li>
+<li>$T$: 절대 온도 (K), $B_\text{ext}$: 외부 자기장 (T)</li>
+</ul>
+
+$$\frac{M}{M_\text{max}}=\tanh\left(\frac{\mu B_\text{ext}}{k_BT}\right),\qquad C=\frac{N\mu^2}{Vk_B}$$
+
+<p class="cond">조건: 두 상태 모형 — 모멘트가 장과 나란($U=-\mu B$) 또는 반대($U=+\mu B$), 확률 $P\propto e^{-E/k_BT}$ (볼츠만 인자)</p>
+
+<ul class="sym">
+<li>$k_B$: 볼츠만 상수 ($1.38\times10^{-23}$ J/K)</li>
+</ul>
+
+<ul>
+<li><mark>$M/M_\text{max}$는 $B_\text{ext}/T$만의 함수</mark> (온도가 달라도 한 곡선)</li>
+<li>$\mu B\ll k_BT$: $\tanh x\approx x$ → 퀴리 법칙</li>
+<li>$B_\text{ext}/T$↑ → <mark>$M\to M_\text{max}$ (포화)</mark>, 직선에서 벗어남</li>
+<li>같은 $B_\text{ext}$에서 $T$↑ → $M$↓</li>
+</ul>
+
+<figure>
+<svg viewBox="0 0 640 280" font-size="15">
+<line x1="60" y1="240" x2="620" y2="240" stroke="#111" stroke-width="1.5"/>
+<line x1="60" y1="240" x2="60" y2="20" stroke="#111" stroke-width="1.5"/>
+<line x1="60" y1="40" x2="600" y2="40" stroke="#bbb" stroke-dasharray="4 4"/>
+<line x1="60" y1="240" x2="258" y2="20" stroke="#111" stroke-width="1.5" stroke-dasharray="6 5"/>
+<path id="cuC" fill="none" stroke="#111" stroke-width="2.5"/>
+<line id="cuV" y1="240" stroke="#999" stroke-dasharray="3 4"/>
+<circle id="cuD" r="6" fill="#111"/>
+<g fill="#111">
+<text x="45" y="45" text-anchor="end">1</text><text x="45" y="145" text-anchor="end">0.5</text>
+<text x="240" y="260" text-anchor="middle">1</text><text x="420" y="260" text-anchor="middle">2</text><text x="600" y="260" text-anchor="middle">3</text>
+<text x="70" y="22">M / M<tspan baseline-shift="sub" font-size="75%">max</tspan></text>
+<text x="265" y="30">퀴리 법칙(직선)</text>
+<text x="470" y="70">tanh 곡선 → 포화</text>
+<text x="610" y="232" text-anchor="end">μB / k<tspan baseline-shift="sub" font-size="75%">B</tspan>T</text>
+</g>
+</svg>
+<figcaption>두 상태 모형의 자화: 작은 $B_\text{ext}/T$에선 직선, 크면 1로 포화.</figcaption>
+<div class="controls"><label>μB / k<sub>B</sub>T <input type="range" id="cuX" min="0.05" max="3" step="0.05" value="0.6"></label><span id="cuOut"></span></div>
+</figure>
+<script>
+(() => {
+  const sl = document.getElementById('cuX'), out = document.getElementById('cuOut');
+  const X = x => 60 + 180 * x, Y = m => 240 - 200 * m;
+  let d = '';
+  for (let k = 0; k <= 300; k++) { const x = k / 100; d += (k ? 'L' : 'M') + X(x).toFixed(1) + ',' + Y(Math.tanh(x)).toFixed(1); }
+  document.getElementById('cuC').setAttribute('d', d);
+  const dot = document.getElementById('cuD'), v = document.getElementById('cuV');
+  function draw() {
+    const x = +sl.value, m = Math.tanh(x);
+    dot.setAttribute('cx', X(x)); dot.setAttribute('cy', Y(m));
+    v.setAttribute('x1', X(x)); v.setAttribute('x2', X(x)); v.setAttribute('y2', Y(m));
+    out.textContent = `M/M_max = ${m.toFixed(3)}, 퀴리 법칙 값 ${x.toFixed(2)} (오차 ${((x / m - 1) * 100).toFixed(0)}%)`;
+  }
+  sl.addEventListener('input', draw); draw();
+})();
+</script>
+
+<h3>강자성</h3>
+
+$$\vec\tau=\vec\mu\times\vec B_\text{ext},\qquad U=-\vec\mu\cdot\vec B_\text{ext}$$
+
+<ul class="sym">
+<li>$\vec\tau$: 시료가 받는 토크 (N·m), $\vec\mu$: 시료 전체의 알짜 자기 쌍극자 모멘트 (J/T), $U$: 방향 에너지 (J)</li>
+</ul>
+
+<ul>
+<li><mark>강자성(ferromagnetism)</mark>: <mark>교환 결합(exchange coupling)</mark>으로 이웃 원자 스핀이 나란히 정렬 → 외부장 없이도 강한 자화</li>
+<li>외부장 속: 장 방향의 강한 $\vec\mu$, 비균일장에서 강한 쪽으로 끌림</li>
+<li>포화 자화: $M=N\mu/V$</li>
+<li><mark>퀴리 온도(Curie temperature)</mark> 위 → 정렬 사라져 상자성체가 됨 (철: 1043 K)</li>
+</ul>
+
+<h3>자기 구역</h3>
+
+<ul>
+<li><mark>자기 구역(magnetic domain)</mark>: 구역 안 쌍극자는 모두 나란, 구역마다 방향 다름</li>
+<li><mark>구역 벡터 합 = 0 → 자화되지 않은 상태</mark></li>
+<li>외부장: 장 방향 구역이 커짐(경계 이동) + 다른 구역 방향 회전 → 알짜 모멘트</li>
+<li>외부장 제거 후에도 구역별로 부분 정렬이 남음</li>
+</ul>
+
+<h3>롤런드 고리와 자기 이력</h3>
+
+$$B_0=\mu_0ni,\qquad B=B_0+B_M,\qquad B_M\gg B_0$$
+
+<p class="cond">조건: <mark>롤런드 고리(Rowland ring)</mark> — 강자성체 토로이드 심 + 1차 코일, $B_M$은 2차 코일로 측정</p>
+
+<ul class="sym">
+<li>$B_0$: 1차 코일 전류가 만든 자기장 (T), $B_M$: 심의 자화가 더하는 자기장 (T), $B$: 심 속 자기장 (T)</li>
+<li>$n$: 단위 길이당 감은 수 (1/m), $i$: 1차 코일 전류 (A)</li>
+</ul>
+
+<ul>
+<li><mark>자기 이력(hysteresis)</mark>: $B_0$를 되돌려도 $B_M$이 같은 길로 안 돌아옴, 닫힌 곡선 bcdeb = 이력 고리</li>
+<li>점 c, e: <mark>$B_0=0$인데 자화 남음 → 영구 자석</mark></li>
+<li>원인: 구역 경계 이동·방향 전환이 완전히 되돌려지지 않음 → 자기 정보 저장의 바탕</li>
+<li>천연 자석: 번개 전류의 강한 자기장이 자철석을 자화시킨 뒤 남은 것</li>
+</ul>
+
+<figure>
+<svg viewBox="0 0 640 300" font-size="15">
+<defs><marker id="hyA" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#111"/></marker></defs>
+<line x1="80" y1="150" x2="610" y2="150" stroke="#111" stroke-width="1.5" marker-end="url(#hyA)"/>
+<line x1="320" y1="285" x2="320" y2="15" stroke="#111" stroke-width="1.5" marker-end="url(#hyA)"/>
+<path d="M560,40 C450,45 360,60 320,85 C270,115 250,230 80,260" fill="none" stroke="#111" stroke-width="2.5"/>
+<path d="M80,260 C190,255 280,240 320,215 C370,185 390,70 560,40" fill="none" stroke="#111" stroke-width="2.5"/>
+<path d="M320,150 C345,140 400,65 560,40" fill="none" stroke="#111" stroke-width="1.8" stroke-dasharray="6 5"/>
+<path d="M436,52 l-10,-1 l7,8 z M204,248 l10,1 l-7,-8 z" fill="#111"/>
+<circle cx="320" cy="85" r="6" fill="#fff" stroke="#111" stroke-width="2"/>
+<circle cx="320" cy="215" r="6" fill="#fff" stroke="#111" stroke-width="2"/>
+<g fill="#111">
+<text x="303" y="168">a</text><text x="570" y="38">b</text><text x="302" y="80">c</text>
+<text x="62" y="268">d</text><text x="330" y="235">e</text>
+<text x="330" y="22">B<tspan baseline-shift="sub" font-size="75%">M</tspan></text>
+<text x="612" y="172">B<tspan baseline-shift="sub" font-size="75%">0</tspan></text>
+<text x="440" y="125" fill="#555">처음 자화 (a→b)</text>
+</g>
+</svg>
+<figcaption>자기 이력 고리: 점선 = 처음 자화, 실선 = bcdeb, 흰 점 c·e = $B_0=0$인 남은 자화.</figcaption>
+</figure>
+
+</main>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>
+if (window.renderMathInElement) renderMathInElement(document.body, {
+  delimiters: [{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],
+  throwOnError: false
+});
+window.addEventListener('beforeprint', () => document.querySelectorAll('details').forEach(d => d.open = true));
+</script>
+</body>
+</html>

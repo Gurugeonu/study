@@ -1,0 +1,694 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>31장 전자기 진동과 교류</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<style>
+:root { --ink:#1a1a1a; --sub:#5c5c5c; --line:#d6d6d6; --mark:#fff0a3; }
+* { box-sizing:border-box; }
+body { margin:0; background:#fff; color:var(--ink);
+  font-family:"Pretendard Variable",Pretendard,-apple-system,"Malgun Gothic",sans-serif;
+  font-size:17px; line-height:1.8; word-break:keep-all; overflow-wrap:anywhere; }
+main { max-width:720px; margin:0 auto; padding:64px 24px 120px; }
+h1 { font-size:2.8rem; line-height:1.3; margin:0 0 56px; letter-spacing:-.02em; }
+h2 { font-size:2.18rem; line-height:1.35; margin:104px 0 28px; padding-top:56px; border-top:1px solid var(--line); letter-spacing:-.01em; }
+h3 { font-size:1.68rem; line-height:1.4; margin:72px 0 16px; letter-spacing:-.01em; }
+h2 + h3 { margin-top:36px; }
+p { margin:0 0 16px; }
+ul,ol { margin:0 0 16px; padding-left:22px; }
+li { margin:4px 0; }
+strong { font-weight:700; }
+mark { background:linear-gradient(transparent 12%,var(--mark) 12% 92%,transparent 92%); color:inherit; padding:0 2px; }
+hr { border:0; border-top:1px solid var(--line); margin:40px 0; }
+.katex { font-size:1.07em; }
+.katex-display { margin:20px 0; overflow-x:auto; overflow-y:hidden; padding:2px 0; }
+.sym { margin:-4px 0 20px; color:var(--sub); font-size:.95rem; list-style:none; padding-left:0; }
+.cond { color:var(--sub); font-size:.95rem; }
+table { width:100%; border-collapse:collapse; margin:8px 0 24px; font-size:.95rem; }
+th,td { text-align:left; padding:9px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
+thead th { border-bottom:1.5px solid var(--ink); }
+figure { margin:28px 0 32px; }
+figure svg { display:block; width:100%; height:auto; max-height:420px; }
+figcaption { color:var(--sub); font-size:.9rem; text-align:center; margin-top:8px; }
+details { margin:12px 0 28px; border:1px solid var(--line); border-radius:6px; padding:12px 18px; }
+details > :last-child { margin-bottom:0; }
+summary { cursor:pointer; color:var(--sub); }
+details > summary + * { margin-top:12px; }
+.controls { display:flex; flex-wrap:wrap; gap:8px 20px; align-items:center; justify-content:center; font-size:.95rem; margin-top:10px; }
+input[type=range] { accent-color:#333; width:220px; max-width:60vw; }
+button { font:inherit; font-size:.92rem; background:none; border:0; border-bottom:1.5px solid var(--line); color:var(--sub); padding:2px 4px; cursor:pointer; }
+button[aria-pressed=true] { border-bottom-color:var(--ink); color:var(--ink); font-weight:600; }
+@media print {
+  body { font-size:11pt; line-height:1.7; }
+  main { max-width:none; padding:0; }
+  h2 { margin-top:48px; padding-top:28px; }
+  h3 { margin-top:36px; }
+  h2,h3 { break-after:avoid; }
+  figure,table,.katex-display,tr { break-inside:avoid; }
+  .controls, .screen-only { display:none; }
+  summary { list-style:none; }
+  * { -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+}
+</style>
+</head>
+<body>
+<main>
+<h1>31장 전자기 진동과 교류</h1>
+
+<h2>1. LC 진동</h2>
+
+<h3>저장 에너지</h3>
+
+$$U_E=\frac{q^2}{2C},\qquad U_B=\frac{Li^2}{2}$$
+
+<ul class="sym">
+<li>$U_E$: 축전기의 전기 에너지 (J), $U_B$: 인덕터의 자기 에너지 (J)</li>
+<li>$q$: 축전기 전하 (C), $i$: 인덕터 전류 (A)</li>
+<li>$C$: 전기용량 (F), $L$: 인덕턴스 (H)</li>
+</ul>
+
+<figure>
+<svg viewBox="0 0 640 200" font-size="15" fill="none" stroke="#111" stroke-width="2">
+<defs><marker id="f1a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#111" stroke="none"/></marker></defs>
+<g id="f1base">
+<path d="M30,78 V40 H130 V61 a6,6 0 0 1 0,12 a6,6 0 0 1 0,12 a6,6 0 0 1 0,12 a6,6 0 0 1 0,12 V130 H30 V92"/>
+<path d="M15,78 H45 M15,92 H45" stroke-width="3"/>
+</g>
+<g fill="#111" stroke="none" text-anchor="middle">
+<text x="60" y="80">+Q</text><text x="60" y="104">−Q</text>
+<text x="80" y="30">i = 0</text>
+<text x="80" y="162">(a) 최대 전하</text><text x="80" y="185">모두 U<tspan baseline-shift="sub" font-size="75%">E</tspan></text>
+</g>
+<g transform="translate(160,0)">
+<path d="M30,78 V40 H130 V61 a6,6 0 0 1 0,12 a6,6 0 0 1 0,12 a6,6 0 0 1 0,12 a6,6 0 0 1 0,12 V130 H30 V92"/>
+<path d="M15,78 H45 M15,92 H45" stroke-width="3"/>
+<path d="M62,40 H98" marker-end="url(#f1a)"/>
+<g fill="#111" stroke="none" text-anchor="middle">
+<text x="58" y="80">+q</text><text x="58" y="104">−q</text>
+<text x="80" y="30">i 증가</text><text x="148" y="90">B</text>
+<text x="80" y="162">(b) 방전 중</text><text x="80" y="185">U<tspan baseline-shift="sub" font-size="75%">E</tspan> → U<tspan baseline-shift="sub" font-size="75%">B</tspan></text>
+</g>
+</g>
+<g transform="translate(320,0)">
+<path d="M30,78 V40 H130 V61 a6,6 0 0 1 0,12 a6,6 0 0 1 0,12 a6,6 0 0 1 0,12 a6,6 0 0 1 0,12 V130 H30 V92"/>
+<path d="M15,78 H45 M15,92 H45" stroke-width="3"/>
+<path d="M62,40 H98" stroke-width="4" marker-end="url(#f1a)"/>
+<g fill="#111" stroke="none" text-anchor="middle">
+<text x="80" y="30">i 최대</text><text x="148" y="90">B</text>
+<text x="80" y="162">(c) 완전 방전</text><text x="80" y="185">모두 U<tspan baseline-shift="sub" font-size="75%">B</tspan></text>
+</g>
+</g>
+<g transform="translate(480,0)">
+<path d="M30,78 V40 H130 V61 a6,6 0 0 1 0,12 a6,6 0 0 1 0,12 a6,6 0 0 1 0,12 a6,6 0 0 1 0,12 V130 H30 V92"/>
+<path d="M15,78 H45 M15,92 H45" stroke-width="3"/>
+<path d="M62,40 H98" marker-end="url(#f1a)"/>
+<g fill="#111" stroke="none" text-anchor="middle">
+<text x="58" y="80">−q</text><text x="58" y="104">+q</text>
+<text x="80" y="30">i 감소</text><text x="148" y="90">B</text>
+<text x="80" y="162">(d) 반대로 충전</text><text x="80" y="185">U<tspan baseline-shift="sub" font-size="75%">B</tspan> → U<tspan baseline-shift="sub" font-size="75%">E</tspan></text>
+</g>
+</g>
+</svg>
+<figcaption>저항 없는 LC 회로. (e)~(h)는 극성·전류 방향만 반대로 반복한 뒤 (a)로 복귀 = 한 주기 $T$.</figcaption>
+</figure>
+
+<ul><li>$R=0$이면 <mark>$U_E+U_B$ 일정</mark></li><li>매 순간 인덕터 기전력 크기 = 축전기 전위차: $L\,\lvert di/dt\rvert=q/C$</li></ul>
+
+<h3>역학 진동과의 대응</h3>
+
+<p>대입 규칙: <mark>$x\to q$, $v\to i$, $k\to 1/C$, $m\to L$</mark></p>
+
+<table>
+<tr><th>블록–용수철</th><th>LC 회로</th></tr>
+<tr><td>변위 $x$</td><td>전하 $q$</td></tr>
+<tr><td>속도 $v=dx/dt$</td><td>전류 $i=dq/dt$</td></tr>
+<tr><td>용수철 상수 $k$</td><td>$1/C$</td></tr>
+<tr><td>질량 $m$</td><td>$L$</td></tr>
+<tr><td>퍼텐셜 에너지 $\tfrac12kx^2$</td><td>전기 에너지 $\tfrac12(1/C)q^2$</td></tr>
+<tr><td>운동 에너지 $\tfrac12mv^2$</td><td>자기 에너지 $\tfrac12Li^2$</td></tr>
+<tr><td>$m\,d^2x/dt^2+kx=0$</td><td>$L\,d^2q/dt^2+q/C=0$</td></tr>
+<tr><td>$\omega=\sqrt{k/m}$</td><td>$\omega=1/\sqrt{LC}$</td></tr>
+</table>
+
+<h3>전하·전류와 진동수</h3>
+
+$$L\frac{d^2q}{dt^2}+\frac1Cq=0$$
+
+<p class="cond">조건: <mark>저항이 없는</mark> LC 회로</p>
+
+$$q=Q\cos(\omega t+\phi),\qquad i=\frac{dq}{dt}=-\omega Q\sin(\omega t+\phi)$$
+
+$$\omega=\frac{1}{\sqrt{LC}},\qquad f=\frac{\omega}{2\pi},\qquad T=\frac1f=2\pi\sqrt{LC},\qquad I=\omega Q$$
+
+<ul class="sym">
+<li>$Q$: 전하 진폭 (C), $I$: 전류 진폭 (A), $\phi$: 위상 상수 (rad)</li>
+<li>$\omega$: 고유 각진동수 (rad/s), $f$: 진동수 (Hz), $T$: 주기 (s)</li>
+</ul>
+
+<ul><li><mark>$q$ 최대 ⇔ $i=0$</mark>, $i$ 최대 ⇔ $q=0$</li><li>$q/C$, $i$ 모두 주기 $T$</li></ul>
+
+<h3>에너지의 시간 변화</h3>
+
+$$U_E=\frac{Q^2}{2C}\cos^2(\omega t+\phi),\qquad U_B=\frac12L\omega^2Q^2\sin^2(\omega t+\phi)=\frac{Q^2}{2C}\sin^2(\omega t+\phi)$$
+
+<ul><li><mark>최댓값 둘 다 $Q^2/2C=LI^2/2$</mark></li><li>$U_E+U_B=Q^2/2C$ 일정, 하나가 최대면 다른 하나는 0</li><li>각 에너지의 주기 $T/2$ (한 주기에 두 번 최대)</li></ul>
+
+<figure>
+<svg viewBox="0 0 640 280" font-size="15">
+<line x1="50" y1="40" x2="620" y2="40" stroke="#999" stroke-dasharray="4 4"/>
+<line x1="50" y1="30" x2="50" y2="240" stroke="#111"/>
+<line x1="50" y1="240" x2="450" y2="240" stroke="#111"/>
+<line x1="490" y1="240" x2="620" y2="240" stroke="#111"/>
+<path id="lcUB" fill="none" stroke="#888" stroke-width="2.5" stroke-dasharray="7 5"/>
+<path id="lcUE" fill="none" stroke="#111" stroke-width="2.5"/>
+<line id="lcNow" y1="40" y2="240" stroke="#111" stroke-dasharray="2 3"/>
+<rect id="lcBarE" x="505" width="40" fill="#111"/>
+<rect id="lcBarB" x="565" width="40" fill="#aaa"/>
+<g fill="#111">
+<text x="44" y="45" text-anchor="end">Q²/2C</text>
+<text x="456" y="50">U<tspan baseline-shift="sub" font-size="75%">E</tspan></text>
+<text x="456" y="236">U<tspan baseline-shift="sub" font-size="75%">B</tspan></text>
+<text x="50" y="262" text-anchor="middle">0</text>
+<text x="250" y="262" text-anchor="middle">T/2</text>
+<text x="450" y="262" text-anchor="middle">T</text>
+<text x="525" y="262" text-anchor="middle">U<tspan baseline-shift="sub" font-size="75%">E</tspan></text>
+<text x="585" y="262" text-anchor="middle">U<tspan baseline-shift="sub" font-size="75%">B</tspan></text>
+</g>
+</svg>
+<figcaption>$\phi=0$. 실선 $U_E$, 점선 $U_B$. 막대: 세로 점선 순간의 두 에너지(합 $Q^2/2C$).</figcaption>
+<div class="controls"><label>t / T <input type="range" id="lcT" min="0" max="1" step="0.01" value="0.1"></label><span id="lcOut"></span></div>
+</figure>
+<script>
+(() => {
+  const sl = document.getElementById('lcT'), out = document.getElementById('lcOut');
+  const X = t => 50 + 400 * t, Y = u => 240 - 200 * u;
+  let dE = '', dB = '';
+  for (let k = 0; k <= 200; k++) {
+    const t = k / 200, c = Math.cos(2 * Math.PI * t) ** 2;
+    dE += (k ? 'L' : 'M') + X(t).toFixed(1) + ',' + Y(c).toFixed(1);
+    dB += (k ? 'L' : 'M') + X(t).toFixed(1) + ',' + Y(1 - c).toFixed(1);
+  }
+  document.getElementById('lcUE').setAttribute('d', dE);
+  document.getElementById('lcUB').setAttribute('d', dB);
+  const now = document.getElementById('lcNow'), bE = document.getElementById('lcBarE'), bB = document.getElementById('lcBarB');
+  function draw() {
+    const t = +sl.value, uE = Math.cos(2 * Math.PI * t) ** 2, uB = 1 - uE;
+    now.setAttribute('x1', X(t)); now.setAttribute('x2', X(t));
+    bE.setAttribute('y', Y(uE)); bE.setAttribute('height', 200 * uE);
+    bB.setAttribute('y', Y(uB)); bB.setAttribute('height', 200 * uB);
+    const q = Math.cos(2 * Math.PI * t), i = -Math.sin(2 * Math.PI * t);
+    out.textContent = `q = ${q.toFixed(2)} Q, i = ${i.toFixed(2)} ωQ, U_E : U_B = ${Math.round(uE * 100)}% : ${Math.round(uB * 100)}%`;
+  }
+  sl.addEventListener('input', draw); draw();
+})();
+</script>
+
+<h2>2. RLC 회로의 감쇠 진동</h2>
+
+<h3>에너지 손실</h3>
+
+$$\frac{dU}{dt}=-i^2R,\qquad L\frac{d^2q}{dt^2}+R\frac{dq}{dt}+\frac1Cq=0$$
+
+<ul class="sym">
+<li>$R$: 저항 (Ω), 나머지 문자는 LC 회로와 같음</li>
+</ul>
+
+<h3>감쇠 진동의 해</h3>
+
+$$q=Qe^{-Rt/2L}\cos(\omega' t+\phi),\qquad \omega'=\sqrt{\omega^2-\left(\frac{R}{2L}\right)^2},\qquad \omega=\frac{1}{\sqrt{LC}}$$
+
+<p class="cond">조건: <mark>$R/2L\lt\omega$</mark>, 즉 저항이 충분히 작음</p>
+
+<ul class="sym">
+<li>$\omega'$: 감쇠 진동의 각진동수 (rad/s), $\omega$: 저항이 없을 때의 고유 각진동수 (rad/s)</li>
+<li>$Q$: 처음 전하 진폭 (C)</li>
+</ul>
+
+<ul><li><mark>$\omega'\lt\omega$</mark> 항상, $R\to0$이면 $\omega'\to\omega$</li><li>전하 진폭이 절반이 되는 시간: <mark>$t=2L\ln2/R$</mark></li></ul>
+
+$$U_E=\frac{Q^2}{2C}e^{-Rt/L}\cos^2(\omega't+\phi)$$
+
+<ul><li>에너지 진폭 $\propto e^{-Rt/L}$: <mark>전하 진폭보다 2배 빠르게 감소</mark></li></ul>
+
+<figure>
+<svg viewBox="0 0 640 270" font-size="15">
+<line x1="40" y1="25" x2="40" y2="255" stroke="#111"/>
+<line x1="40" y1="140" x2="620" y2="140" stroke="#111"/>
+<path id="dmLC" fill="none" stroke="#bbb" stroke-width="1.5"/>
+<path id="dmEnv" fill="none" stroke="#777" stroke-width="1.5" stroke-dasharray="6 5"/>
+<path id="dmQ" fill="none" stroke="#111" stroke-width="2.8"/>
+<g fill="#111">
+<text x="34" y="45" text-anchor="end">Q</text>
+<text x="34" y="245" text-anchor="end">−Q</text>
+<text x="46" y="22">q</text>
+<text x="626" y="145">t</text>
+</g>
+</svg>
+<figcaption>굵은 선 $q(t)$, 점선 진폭 $\pm Qe^{-Rt/2L}$, 회색 선 $R=0$인 LC 진동.</figcaption>
+<div class="controls"><label>R/2L ÷ ω <input type="range" id="dmK" min="0" max="0.3" step="0.01" value="0.08"></label><span id="dmOut"></span></div>
+</figure>
+<script>
+(() => {
+  const sl = document.getElementById('dmK'), out = document.getElementById('dmOut');
+  const X = th => 40 + 575 * th / (8 * Math.PI), Y = v => 140 - 100 * v;
+  let dl = '';
+  for (let k = 0; k <= 400; k++) { const th = 8 * Math.PI * k / 400; dl += (k ? 'L' : 'M') + X(th).toFixed(1) + ',' + Y(Math.cos(th)).toFixed(1); }
+  document.getElementById('dmLC').setAttribute('d', dl);
+  function draw() {
+    const g = +sl.value, w = Math.sqrt(1 - g * g);
+    let dq = '', up = '', dn = '';
+    for (let k = 0; k <= 400; k++) {
+      const th = 8 * Math.PI * k / 400, e = Math.exp(-g * th);
+      dq += (k ? 'L' : 'M') + X(th).toFixed(1) + ',' + Y(e * Math.cos(w * th)).toFixed(1);
+      up += (k ? 'L' : 'M') + X(th).toFixed(1) + ',' + Y(e).toFixed(1);
+      dn += (k ? 'L' : 'M') + X(th).toFixed(1) + ',' + Y(-e).toFixed(1);
+    }
+    document.getElementById('dmQ').setAttribute('d', dq);
+    document.getElementById('dmEnv').setAttribute('d', up + dn);
+    out.textContent = `R/2L = ${g.toFixed(2)}ω, ω'/ω = ${w.toFixed(3)}`;
+  }
+  sl.addEventListener('input', draw); draw();
+})();
+</script>
+
+<h2>3. 교류와 기본 소자</h2>
+
+<h3>교류 기전력과 전류</h3>
+
+$$\mathcal{E}=\mathcal{E}_m\sin\omega_d t,\qquad i=I\sin(\omega_d t-\phi)$$
+
+<ul class="sym">
+<li>$\mathcal{E}_m$: 기전력 진폭 (V), $\omega_d t$: 기전력의 위상</li>
+<li>$\omega_d$: <mark>구동 각진동수</mark>(driving angular frequency) = 고리의 회전 각속력 (rad/s)</li>
+<li>$I$: 전류 진폭 (A), $\phi$: 위상 상수 (rad)</li>
+</ul>
+
+<ul><li><mark>$\phi\gt0$: 전류가 기전력보다 뒤짐</mark>, $\phi\lt0$: 앞섬</li><li>강제 진동은 고유 각진동수와 무관하게 <mark>항상 $\omega_d$로 진동</mark> (자유 진동은 $\omega=1/\sqrt{LC}$)</li></ul>
+
+<h3>페이저</h3>
+
+<ul><li>회전: 각속력 $\omega_d$, 반시계 방향</li><li>길이 = 진폭, <mark>세로축 사영 = 순간값</mark>, 회전각 = 위상</li><li>위상차 = 두 페이저 사이 각, <mark>반시계 방향으로 앞선 페이저가 먼저 최대</mark></li></ul>
+
+<figure>
+<svg viewBox="0 0 640 290" font-size="15">
+<defs><marker id="f4a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#111"/></marker></defs>
+<line x1="40" y1="150" x2="270" y2="150" stroke="#bbb"/>
+<line x1="150" y1="40" x2="150" y2="270" stroke="#bbb"/>
+<path d="M179.8,38.9 A115,115 0 0 0 110.7,41.9" fill="none" stroke="#777" marker-end="url(#f4a)"/>
+<line x1="150" y1="150" x2="200" y2="63.4" stroke="#111" stroke-width="2.5" marker-end="url(#f4a)"/>
+<line x1="150" y1="150" x2="215.8" y2="126.1" stroke="#111" stroke-width="2.5" stroke-dasharray="6 4" marker-end="url(#f4a)"/>
+<path d="M182.9,138.0 A35,35 0 0 0 167.5,119.7" fill="none" stroke="#111"/>
+<line x1="150" y1="63.4" x2="370" y2="63.4" stroke="#999" stroke-dasharray="3 3"/>
+<line x1="150" y1="126.1" x2="370" y2="126.1" stroke="#999" stroke-dasharray="3 3"/>
+<line x1="320" y1="150" x2="620" y2="150" stroke="#111"/>
+<line x1="320" y1="40" x2="320" y2="260" stroke="#111"/>
+<line x1="370" y1="40" x2="370" y2="260" stroke="#777" stroke-dasharray="2 3"/>
+<path id="phE" fill="none" stroke="#111" stroke-width="2.5"/>
+<path id="phI" fill="none" stroke="#111" stroke-width="2.5" stroke-dasharray="6 4"/>
+<g fill="#111">
+<text x="206" y="60">ℰ<tspan baseline-shift="sub" font-size="75%">m</tspan></text>
+<text x="222" y="130">I</text>
+<text x="188" y="122">φ</text>
+<text x="84" y="40">ω<tspan baseline-shift="sub" font-size="75%">d</tspan></text>
+<text x="624" y="144">ℰ</text>
+<text x="626" y="202">i</text>
+<text x="370" y="280" text-anchor="middle">시각 t</text>
+</g>
+</svg>
+<figcaption>$\phi=40^\circ$. 왼쪽: 페이저(실선 $\mathcal{E}_m$, 점선 $I$). 오른쪽: 세로축 사영의 시간 그래프. 세로 점선 = 왼쪽 순간.</figcaption>
+</figure>
+<script>
+(() => {
+  const X = th => 320 + 300 * th / (2 * Math.PI), f = 40 * Math.PI / 180;
+  let e = '', c = '';
+  for (let k = 0; k <= 200; k++) {
+    const th = 2 * Math.PI * k / 200;
+    e += (k ? 'L' : 'M') + X(th).toFixed(1) + ',' + (150 - 100 * Math.sin(th)).toFixed(1);
+    c += (k ? 'L' : 'M') + X(th).toFixed(1) + ',' + (150 - 70 * Math.sin(th - f)).toFixed(1);
+  }
+  document.getElementById('phE').setAttribute('d', e);
+  document.getElementById('phI').setAttribute('d', c);
+})();
+</script>
+
+<h3>저항 부하</h3>
+
+$$V_R=I_RR,\qquad \phi=0$$
+
+<ul class="sym">
+<li>$V_R$, $I_R$: 저항의 전위차 진폭 (V)과 전류 진폭 (A)</li>
+</ul>
+
+<p class="cond">조건: 교류 발전기에 저항 $R$만 연결. $V_R=\mathcal{E}_m$, $v_R=V_R\sin\omega_dt$</p>
+
+<ul><li><mark>전류와 전위차 동위상</mark></li></ul>
+
+<h3>축전기 부하</h3>
+
+$$X_C=\frac{1}{\omega_dC},\qquad V_C=I_CX_C,\qquad \phi=-90^\circ$$
+
+<ul class="sym">
+<li>$X_C$: <mark>용량 리액턴스</mark>(capacitive reactance) (Ω)</li>
+<li>$V_C$, $I_C$: 축전기의 전위차 진폭 (V)과 전류 진폭 (A)</li>
+</ul>
+
+<p class="cond">조건: 교류 발전기에 축전기 $C$만 연결. $i_C=I_C\sin(\omega_dt+90^\circ)$</p>
+
+<ul><li>$\omega_d$↑ → $X_C$↓</li><li><mark>전류가 전위차보다 90° 앞섬</mark></li></ul>
+
+<h3>인덕터 부하</h3>
+
+$$X_L=\omega_dL,\qquad V_L=I_LX_L,\qquad \phi=+90^\circ$$
+
+<ul class="sym">
+<li>$X_L$: <mark>유도 리액턴스</mark>(inductive reactance) (Ω)</li>
+<li>$V_L$, $I_L$: 인덕터의 전위차 진폭 (V)과 전류 진폭 (A)</li>
+</ul>
+
+<p class="cond">조건: 교류 발전기에 인덕터 $L$만 연결. $i_L=I_L\sin(\omega_dt-90^\circ)$</p>
+
+<ul><li>$\omega_d$↑ → $X_L$↑</li><li><mark>전류가 전위차보다 90° 뒤짐</mark></li></ul>
+
+<h3>세 소자 비교</h3>
+
+<table>
+<tr><th>소자</th><th>저항 또는 리액턴스</th><th>전류의 위상</th><th>위상 상수 $\phi$</th><th>진폭 관계</th></tr>
+<tr><td>저항 $R$</td><td>$R$</td><td>$v_R$과 동위상</td><td>$0^\circ$</td><td>$V_R=I_RR$</td></tr>
+<tr><td>축전기 $C$</td><td>$X_C=1/\omega_dC$</td><td>$v_C$보다 90° 앞섬</td><td>$-90^\circ\ (-\pi/2)$</td><td>$V_C=I_CX_C$</td></tr>
+<tr><td>인덕터 $L$</td><td>$X_L=\omega_dL$</td><td>$v_L$보다 90° 뒤짐</td><td>$+90^\circ\ (+\pi/2)$</td><td>$V_L=I_LX_L$</td></tr>
+</table>
+
+<figure>
+<svg viewBox="0 0 640 330" font-size="15">
+<defs><marker id="f5a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#111"/></marker></defs>
+<g fill="none" stroke="#111" stroke-width="2">
+<!-- R -->
+<path d="M52,46 V20 H162 V42 l6,3 l-12,5 l12,5 l-12,5 l12,5 l-12,5 l12,5 l-6,2 V100 H52 V74"/>
+<circle cx="52" cy="60" r="14"/><path d="M44,60 q4,-8 8,0 t8,0"/>
+<!-- C -->
+<path d="M265,46 V20 H375 V55 M375,65 V100 H265 V74"/>
+<path d="M361,55 H389 M361,65 H389" stroke-width="3"/>
+<circle cx="265" cy="60" r="14"/><path d="M257,60 q4,-8 8,0 t8,0"/>
+<!-- L -->
+<path d="M478,46 V20 H588 V36 a6,6 0 0 1 0,12 a6,6 0 0 1 0,12 a6,6 0 0 1 0,12 a6,6 0 0 1 0,12 V100 H478 V74"/>
+<circle cx="478" cy="60" r="14"/><path d="M470,60 q4,-8 8,0 t8,0"/>
+</g>
+<g stroke="#ccc">
+<line x1="37" y1="215" x2="177" y2="215"/><line x1="107" y1="150" x2="107" y2="280"/>
+<line x1="250" y1="215" x2="390" y2="215"/><line x1="320" y1="150" x2="320" y2="280"/>
+<line x1="463" y1="215" x2="603" y2="215"/><line x1="533" y1="150" x2="533" y2="280"/>
+</g>
+<g stroke="#111" marker-end="url(#f5a)">
+<line x1="107" y1="215" x2="155.2" y2="157.5" stroke-width="1.5"/>
+<line x1="107" y1="215" x2="135.9" y2="180.5" stroke-width="3.5"/>
+<line x1="320" y1="215" x2="368.2" y2="157.5" stroke-width="1.5"/>
+<line x1="320" y1="215" x2="281.7" y2="182.9" stroke-width="3.5"/>
+<line x1="533" y1="215" x2="581.2" y2="157.5" stroke-width="1.5"/>
+<line x1="533" y1="215" x2="571.3" y2="247.1" stroke-width="3.5"/>
+</g>
+<g fill="#111">
+<text x="176" y="66">R</text><text x="397" y="66">C</text><text x="602" y="66">L</text>
+<text x="160" y="155">V<tspan baseline-shift="sub" font-size="75%">R</tspan></text>
+<text x="142" y="196">I<tspan baseline-shift="sub" font-size="75%">R</tspan></text>
+<text x="373" y="155">V<tspan baseline-shift="sub" font-size="75%">C</tspan></text>
+<text x="262" y="180">I<tspan baseline-shift="sub" font-size="75%">C</tspan></text>
+<text x="586" y="155">V<tspan baseline-shift="sub" font-size="75%">L</tspan></text>
+<text x="578" y="262">I<tspan baseline-shift="sub" font-size="75%">L</tspan></text>
+</g>
+<g fill="#111" text-anchor="middle">
+<text x="107" y="302">동위상</text><text x="107" y="324">φ = 0</text>
+<text x="320" y="302">전류가 90° 앞섬</text><text x="320" y="324">φ = −90°</text>
+<text x="533" y="302">전류가 90° 뒤짐</text><text x="533" y="324">φ = +90°</text>
+</g>
+</svg>
+<figcaption>소자 하나만 연결한 회로와 페이저(가는 화살표: 전위차, 굵은 화살표: 전류). 반시계 방향이 앞섬.</figcaption>
+</figure>
+
+<h2>4. 직렬 RLC 회로</h2>
+
+<h3>임피던스</h3>
+
+<ul><li><mark>세 소자에 같은 전류</mark> $i=I\sin(\omega_dt-\phi)$</li><li>전류 페이저 기준: $V_R$ 같은 방향, $V_L$ 90° 앞, $V_C$ 90° 뒤</li></ul>
+
+<figure>
+<svg viewBox="0 0 640 300" font-size="15">
+<defs><marker id="f6a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#111"/></marker></defs>
+<g fill="none" stroke="#111" stroke-width="2">
+<path d="M40,124 V50 H110 l3,-6 l5,12 l5,-12 l5,12 l5,-12 l5,12 l5,-12 l5,12 l5,-12 l5,12 l2,-6 H260 V110 a6,6 0 0 1 0,12 a6,6 0 0 1 0,12 a6,6 0 0 1 0,12 a6,6 0 0 1 0,12 V230 H155 M145,230 H40 V156"/>
+<path d="M155,215 V245 M145,215 V245" stroke-width="3"/>
+<circle cx="40" cy="140" r="16"/><path d="M31,140 q4.5,-9 9,0 t9,0"/>
+<path d="M185,50 H225" marker-end="url(#f6a)"/>
+</g>
+<g fill="#111">
+<text x="135" y="34" text-anchor="middle">R</text>
+<text x="276" y="145">L</text>
+<text x="150" y="266" text-anchor="middle">C</text>
+<text x="205" y="38" text-anchor="middle">i</text>
+<text x="16" y="145" text-anchor="middle">ℰ</text>
+</g>
+<line x1="340" y1="200" x2="610" y2="200" stroke="#ccc"/>
+<line x1="360" y1="35" x2="360" y2="280" stroke="#ccc"/>
+<g stroke="#111" fill="none" marker-end="url(#f6a)">
+<line x1="360" y1="200" x2="510" y2="200" stroke-width="1.5"/>
+<line x1="360" y1="200" x2="360" y2="50" stroke-width="1.5"/>
+<line x1="360" y1="200" x2="360" y2="260" stroke-width="1.5"/>
+<line x1="360" y1="200" x2="508" y2="111" stroke-width="3"/>
+</g>
+<line x1="360" y1="200" x2="440" y2="200" stroke="#111" stroke-width="5"/>
+<line x1="510" y1="200" x2="510" y2="110" stroke="#777" stroke-dasharray="5 4"/>
+<path d="M405,200 A45,45 0 0 0 398.6,176.8" fill="none" stroke="#111"/>
+<g fill="#111">
+<text x="430" y="222">I</text>
+<text x="500" y="222">V<tspan baseline-shift="sub" font-size="75%">R</tspan></text>
+<text x="370" y="60">V<tspan baseline-shift="sub" font-size="75%">L</tspan></text>
+<text x="370" y="265">V<tspan baseline-shift="sub" font-size="75%">C</tspan></text>
+<text x="418" y="134">ℰ<tspan baseline-shift="sub" font-size="75%">m</tspan></text>
+<text x="518" y="160">V<tspan baseline-shift="sub" font-size="75%">L</tspan> − V<tspan baseline-shift="sub" font-size="75%">C</tspan></text>
+<text x="410" y="192">φ</text>
+</g>
+</svg>
+<figcaption>직렬 RLC 회로와 $X_L\gt X_C$일 때의 페이저. 굵은 막대: 공통 전류 $I$.</figcaption>
+</figure>
+
+<ul><li><mark>$\mathcal{E}_m$ = 세 전위차 페이저의 벡터합</mark>, $V_L-V_C\perp V_R$</li></ul>
+
+$$\mathcal{E}_m^2=V_R^2+(V_L-V_C)^2$$
+
+$$Z=\sqrt{R^2+(X_L-X_C)^2},\qquad I=\frac{\mathcal{E}_m}{Z}=\frac{\mathcal{E}_m}{\sqrt{R^2+(\omega_dL-1/\omega_dC)^2}}$$
+
+<ul class="sym">
+<li>$Z$: 구동 각진동수 $\omega_d$에서 회로의 <mark>임피던스(impedance)</mark> (Ω)</li>
+<li>$X_L=\omega_dL$, $X_C=1/\omega_dC$ (Ω), $I$: 전류 진폭 (A), $\mathcal{E}_m$: 기전력 진폭 (V)</li>
+</ul>
+
+<h3>위상 상수</h3>
+
+$$\tan\phi=\frac{V_L-V_C}{V_R}=\frac{X_L-X_C}{R}$$
+
+<ul class="sym">
+<li>$\phi$: 기전력에 대한 전류의 위상 상수 = 페이저 $I$와 $\mathcal{E}_m$ 사이의 각 (rad)</li>
+</ul>
+
+<table>
+<tr><th>조건</th><th>회로의 성격</th><th>$\phi$</th><th>전류</th></tr>
+<tr><td>$X_L\gt X_C$</td><td>유도성이 강함</td><td>$\phi\gt0$</td><td>기전력보다 뒤짐</td></tr>
+<tr><td>$X_L\lt X_C$</td><td>용량성이 강함</td><td>$\phi\lt0$</td><td>기전력보다 앞섬</td></tr>
+<tr><td>$X_L=X_C$</td><td>공명</td><td>$\phi=0$</td><td>기전력과 동위상</td></tr>
+</table>
+
+<h3>공명</h3>
+
+$$\omega_d=\omega=\frac{1}{\sqrt{LC}},\qquad I_{\max}=\frac{\mathcal{E}_m}{R}$$
+
+<p class="cond">조건: <mark>$X_L=X_C$</mark>, 즉 구동 각진동수 = 고유 각진동수인 <mark>공명(resonance)</mark></p>
+
+<ul><li><mark>$Z=R$ 최소 → 전류 진폭 최대</mark>, $\phi=0$ (동위상)</li><li>$\omega_d\lt\omega$: 용량성, $\omega_d\gt\omega$: 유도성</li><li><mark>$R$↑ → 봉우리 낮아지고($\mathcal{E}_m/R$) 넓어짐</mark></li></ul>
+
+<figure>
+<svg viewBox="0 0 640 300" font-size="15">
+<line x1="60" y1="45" x2="60" y2="260" stroke="#111"/>
+<line x1="60" y1="260" x2="610" y2="260" stroke="#111"/>
+<line x1="240" y1="165" x2="240" y2="260" stroke="#999" stroke-dasharray="4 4"/>
+<line x1="56" y1="60" x2="64" y2="60" stroke="#111"/>
+<path id="rsB" fill="none" stroke="#888" stroke-width="2" stroke-dasharray="7 5"/>
+<path id="rsA" fill="none" stroke="#111" stroke-width="2.5"/>
+<circle id="rsDot" r="6" fill="#111"/>
+<g fill="#111">
+<text x="60" y="36" text-anchor="middle">I</text>
+<text x="52" y="65" text-anchor="end">ℰ<tspan baseline-shift="sub" font-size="75%">m</tspan>/R</text>
+<text x="240" y="46" text-anchor="middle">작은 R</text>
+<text x="240" y="150" text-anchor="middle">큰 R</text>
+<text x="140" y="110" text-anchor="middle">용량성</text>
+<text x="420" y="110" text-anchor="middle">유도성</text>
+<text x="240" y="280" text-anchor="middle">1</text>
+<text x="610" y="285" text-anchor="end">ω<tspan baseline-shift="sub" font-size="75%">d</tspan> / ω</text>
+</g>
+</svg>
+<figcaption>실선: 작은 $R$, 점선: 2배 $R$. 점: 현재 $\omega_d$.</figcaption>
+<div class="controls"><label>ω_d / ω <input type="range" id="rsX" min="0.3" max="2.6" step="0.01" value="1.3"></label><span id="rsOut"></span></div>
+</figure>
+<script>
+(() => {
+  const sl = document.getElementById('rsX'), out = document.getElementById('rsOut'), dot = document.getElementById('rsDot');
+  const R1 = 0.3, R2 = 0.6;
+  const X = x => 60 + 540 * (x - 0.2) / 2.4, Y = i => 260 - 200 * i * R1;
+  const I = (x, r) => 1 / Math.sqrt(r * r + (x - 1 / x) ** 2);
+  let a = '', b = '';
+  for (let k = 0; k <= 300; k++) {
+    const x = 0.25 + 2.35 * k / 300;
+    a += (k ? 'L' : 'M') + X(x).toFixed(1) + ',' + Y(I(x, R1)).toFixed(1);
+    b += (k ? 'L' : 'M') + X(x).toFixed(1) + ',' + Y(I(x, R2)).toFixed(1);
+  }
+  document.getElementById('rsA').setAttribute('d', a);
+  document.getElementById('rsB').setAttribute('d', b);
+  function draw() {
+    const x = +sl.value, d = x - 1 / x;
+    dot.setAttribute('cx', X(x)); dot.setAttribute('cy', Y(I(x, R1)));
+    const ph = Math.atan(d / R1) * 180 / Math.PI;
+    const kind = Math.abs(d) < 0.005 ? '공명: 동위상' : (d > 0 ? '유도성: 전류가 뒤짐' : '용량성: 전류가 앞섬');
+    out.textContent = `φ = ${ph >= 0 ? '+' : ''}${ph.toFixed(0)}° (${kind}), Z/R = ${(Math.sqrt(R1 * R1 + d * d) / R1).toFixed(2)}`;
+  }
+  sl.addEventListener('input', draw); draw();
+})();
+</script>
+
+<h2>5. 교류 회로의 전력</h2>
+
+<h3>순간 전력과 평균 전력</h3>
+
+$$P=i^2R=I^2R\sin^2(\omega_dt-\phi),\qquad P_{\text{avg}}=\frac{I^2R}{2}=\left(\frac{I}{\sqrt2}\right)^2R$$
+
+<ul><li>한 주기 평균: <mark>$\overline{\sin^2}=1/2$</mark>, $\overline{\sin}=0$</li></ul>
+
+<figure>
+<svg viewBox="0 0 640 230" font-size="15">
+<line x1="60" y1="50" x2="60" y2="205" stroke="#111"/>
+<line x1="60" y1="200" x2="610" y2="200" stroke="#111"/>
+<line x1="60" y1="60" x2="600" y2="60" stroke="#ccc"/>
+<line x1="60" y1="130" x2="600" y2="130" stroke="#111" stroke-dasharray="7 5"/>
+<path id="pwP" fill="none" stroke="#111" stroke-width="2.5"/>
+<g fill="#111">
+<text x="54" y="65" text-anchor="end">I²R</text>
+<text x="54" y="135" text-anchor="end">I²R/2</text>
+<text x="210" y="50">P = i²R</text>
+<text x="604" y="122" text-anchor="end">P<tspan baseline-shift="sub" font-size="75%">avg</tspan></text>
+<text x="606" y="220" text-anchor="end">t</text>
+</g>
+</svg>
+<figcaption>순간 전력 $0\sim I^2R$, 평균 $I^2R/2=I_{\text{rms}}^2R$.</figcaption>
+</figure>
+<script>
+(() => {
+  let d = '';
+  for (let k = 0; k <= 300; k++) {
+    const th = 4 * Math.PI * k / 300;
+    d += (k ? 'L' : 'M') + (60 + 540 * k / 300).toFixed(1) + ',' + (200 - 140 * Math.sin(th) ** 2).toFixed(1);
+  }
+  document.getElementById('pwP').setAttribute('d', d);
+})();
+</script>
+
+<h3>rms 값</h3>
+
+$$I_{\text{rms}}=\frac{I}{\sqrt2},\qquad V_{\text{rms}}=\frac{V}{\sqrt2},\qquad \mathcal{E}_{\text{rms}}=\frac{\mathcal{E}_m}{\sqrt2},\qquad P_{\text{avg}}=I_{\text{rms}}^2R$$
+
+<p class="cond">조건: <mark>사인 꼴로 변하는</mark> 교류</p>
+
+<ul class="sym">
+<li>$I$, $V$, $\mathcal{E}_m$: 각 양의 진폭, $I_{\text{rms}}$ (A), $V_{\text{rms}}$, $\mathcal{E}_{\text{rms}}$ (V): rms 값</li>
+<li>$P_{\text{avg}}$: 저항의 평균 소모 전력 (W)</li>
+</ul>
+
+<ul><li>rms 값 = $\sqrt{\overline{i^2}}$ (제곱평균제곱근)</li><li>rms 값으로 쓰면 평균 전력이 <mark>직류와 같은 꼴</mark></li></ul>
+
+<h3>역률</h3>
+
+$$I_{\text{rms}}=\frac{\mathcal{E}_{\text{rms}}}{Z}=\frac{\mathcal{E}_{\text{rms}}}{\sqrt{R^2+(X_L-X_C)^2}}$$
+
+$$P_{\text{avg}}=\mathcal{E}_{\text{rms}}I_{\text{rms}}\cos\phi=I_{\text{rms}}^2R,\qquad \cos\phi=\frac{R}{Z}$$
+
+<ul class="sym">
+<li>$P_{\text{avg}}$: 발전기가 공급하는 평균 전력 (W)</li>
+<li>$\cos\phi$: <mark>역률(power factor)</mark></li>
+</ul>
+
+<ul><li>역률은 <mark>$\phi$의 부호와 무관</mark>, <mark>공명에서 최댓값 1</mark></li><li>평균적으로 <mark>발전기 공급 전력 = 저항 소모 전력</mark> ($L$, $C$의 평균 저장 에너지는 일정)</li></ul>
+
+<h2>6. 변압기</h2>
+
+<h3>송전 손실과 변압기</h3>
+
+$$P_{\text{loss}}=I^2R=\left(\frac{P}{V}\right)^2R$$
+
+<ul class="sym">
+<li>$P_{\text{loss}}$: 송전선의 열 손실 (W), $R$: 송전선 저항 (Ω)</li>
+<li>$P=IV$: 보내는 전력 (W), $V$: 송전 전압 (V)</li>
+</ul>
+
+<ul><li>같은 전력이면 <mark>고전압·저전류 송전일수록 손실 작음</mark></li></ul>
+
+<ul><li>1차 코일: 발전기 쪽, 2차 코일: 부하 쪽</li><li>두 코일의 <mark>한 바퀴당 기전력 $d\Phi_B/dt$ 같음</mark></li><li>변압기는 교류에서만 동작</li></ul>
+
+<figure>
+<svg viewBox="0 0 640 300" font-size="15">
+<rect x="230" y="60" width="180" height="180" fill="none" stroke="#bbb" stroke-width="24"/>
+<g fill="none" stroke="#111" stroke-width="2">
+<path d="M212,110 H110 V155 M110,185 V190 H212"/>
+<circle cx="110" cy="170" r="15"/><path d="M102,170 q4,-8 8,0 t8,0"/>
+<path d="M212,110 H248 M212,130 H248 M212,150 H248 M212,170 H248 M212,190 H248" stroke-width="3"/>
+<path d="M428,100 H530 V125 l6,3 l-12,5 l12,5 l-12,5 l12,5 l-12,5 l12,5 l-6,2 V200 H428"/>
+<path d="M392,100 H428 M392,114 H428 M392,128 H428 M392,142 H428 M392,156 H428 M392,170 H428 M392,184 H428 M392,198 H428" stroke-width="3"/>
+</g>
+<g fill="#111">
+<text x="86" y="175" text-anchor="end">ℰ</text>
+<text x="150" y="155">V<tspan baseline-shift="sub" font-size="75%">p</tspan></text>
+<text x="470" y="155">V<tspan baseline-shift="sub" font-size="75%">s</tspan></text>
+<text x="552" y="148">R</text>
+<text x="320" y="38" text-anchor="middle">Φ<tspan baseline-shift="sub" font-size="75%">B</tspan> (철심)</text>
+<text x="230" y="282" text-anchor="middle">1차 코일 N<tspan baseline-shift="sub" font-size="75%">p</tspan>회</text>
+<text x="410" y="282" text-anchor="middle">2차 코일 N<tspan baseline-shift="sub" font-size="75%">s</tspan>회</text>
+</g>
+</svg>
+<figcaption>이상적인 변압기.</figcaption>
+</figure>
+
+<h3>전압·전류 변환</h3>
+
+$$V_s=V_p\frac{N_s}{N_p},\qquad I_s=I_p\frac{N_p}{N_s},\qquad I_pV_p=I_sV_s$$
+
+<p class="cond">조건: <mark>에너지 손실과 누설 선속이 없는</mark> 이상적인 변압기</p>
+
+<ul class="sym">
+<li>$V_p$, $V_s$: 1차·2차 코일의 전압 (V, 보통 rms 값)</li>
+<li>$I_p$, $I_s$: 1차·2차 코일의 전류 (A), $N_p$, $N_s$: 1차·2차 코일의 감은 수</li>
+</ul>
+
+<ul><li><mark>$N_s\gt N_p$: 승압</mark>, $N_s\lt N_p$: 강압</li><li>전압 $k$배 ⇒ 전류 $1/k$배</li></ul>
+
+<h3>등가 저항과 임피던스 정합</h3>
+
+$$R_{\text{eq}}=\left(\frac{N_p}{N_s}\right)^2R,\qquad I_p=\frac{V_p}{R_{\text{eq}}}$$
+
+<ul class="sym">
+<li>$R_{\text{eq}}$: 발전기 쪽에서 본 부하의 <mark>등가 저항</mark>(equivalent resistance) (Ω)</li>
+<li>$R$: 2차 코일에 연결된 실제 부하 저항 (Ω)</li>
+</ul>
+
+<ul><li>발전기 쪽에서 부하는 $R_{\text{eq}}$로 보임</li><li><mark>임피던스 정합</mark>: $R_{\text{eq}}$ = 발전기 내부 저항이 되도록 감은 수 비를 고르면 전달 전력 최대</li></ul>
+
+
+</main>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>
+if (window.renderMathInElement) renderMathInElement(document.body, {
+  delimiters: [{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],
+  throwOnError: false
+});
+window.addEventListener('beforeprint', () => document.querySelectorAll('details').forEach(d => d.open = true));
+</script>
+</body>
+</html>

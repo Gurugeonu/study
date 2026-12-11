@@ -1,0 +1,528 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>15장 발산 정리와 그린 정리</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<style>
+:root { --ink:#1a1a1a; --sub:#5c5c5c; --line:#d6d6d6; --mark:#fff0a3; }
+* { box-sizing:border-box; }
+body { margin:0; background:#fff; color:var(--ink);
+  font-family:"Pretendard Variable",Pretendard,-apple-system,"Malgun Gothic",sans-serif;
+  font-size:17px; line-height:1.8; word-break:keep-all; overflow-wrap:anywhere; }
+main { max-width:720px; margin:0 auto; padding:64px 24px 120px; }
+h1 { font-size:2.8rem; line-height:1.3; margin:0 0 56px; letter-spacing:-.02em; }
+h2 { font-size:2.18rem; line-height:1.35; margin:104px 0 28px; padding-top:56px; border-top:1px solid var(--line); letter-spacing:-.01em; }
+h3 { font-size:1.68rem; line-height:1.4; margin:72px 0 16px; letter-spacing:-.01em; }
+h2 + h3 { margin-top:36px; }
+p { margin:0 0 16px; }
+ul,ol { margin:0 0 16px; padding-left:22px; }
+li { margin:4px 0; }
+strong { font-weight:700; }
+mark { background:linear-gradient(transparent 12%,var(--mark) 12% 92%,transparent 92%); color:inherit; padding:0 2px; }
+hr { border:0; border-top:1px solid var(--line); margin:40px 0; }
+.katex { font-size:1.07em; }
+.katex-display { margin:20px 0; overflow-x:auto; overflow-y:hidden; padding:2px 0; }
+.sym { margin:-4px 0 20px; color:var(--sub); font-size:.95rem; list-style:none; padding-left:0; }
+.cond { color:var(--sub); font-size:.95rem; }
+table { width:100%; border-collapse:collapse; margin:8px 0 24px; font-size:.95rem; }
+th,td { text-align:left; padding:9px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
+thead th { border-bottom:1.5px solid var(--ink); }
+figure { margin:28px 0 32px; }
+figure svg { display:block; width:100%; height:auto; max-height:420px; }
+figcaption { color:var(--sub); font-size:.9rem; text-align:center; margin-top:8px; }
+details { margin:12px 0 28px; border:1px solid var(--line); border-radius:6px; padding:12px 18px; }
+details > :last-child { margin-bottom:0; }
+summary { cursor:pointer; color:var(--sub); }
+details > summary + * { margin-top:12px; }
+.controls { display:flex; flex-wrap:wrap; gap:8px 20px; align-items:center; justify-content:center; font-size:.95rem; margin-top:10px; }
+input[type=range] { accent-color:#333; width:220px; max-width:60vw; }
+button { font:inherit; font-size:.92rem; background:none; border:0; border-bottom:1.5px solid var(--line); color:var(--sub); padding:2px 4px; cursor:pointer; }
+button[aria-pressed=true] { border-bottom-color:var(--ink); color:var(--ink); font-weight:600; }
+@media print {
+  body { font-size:11pt; line-height:1.7; }
+  main { max-width:none; padding:0; }
+  h2 { margin-top:48px; padding-top:28px; }
+  h3 { margin-top:36px; }
+  h2,h3 { break-after:avoid; }
+  figure,table,.katex-display,tr { break-inside:avoid; }
+  .controls, .screen-only { display:none; }
+  summary { list-style:none; }
+  * { -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+}
+</style>
+</head>
+<body>
+<main>
+<h1>15장 발산 정리와 그린 정리</h1>
+
+<h2>1. 발산과 회전도</h2>
+
+<h3>1.1 발산</h3>
+
+$$\operatorname{div}\mathbf F=\frac{\partial P}{\partial x}+\frac{\partial Q}{\partial y}$$
+<p class="cond">조건: $\mathbf F=(P,Q)$가 열린집합에서 <mark>일급</mark>(편도함수 연속).</p>
+<ul class="sym">
+<li>$\mathbf F=(P,Q)$: 평면 벡터장, $P$·$Q$: $x$·$y$ 성분</li>
+</ul>
+
+$$\operatorname{div}\mathbf F=\frac{\partial f_1}{\partial x_1}+\cdots+\frac{\partial f_n}{\partial x_n}=D_1f_1+\cdots+D_nf_n$$
+<ul class="sym">
+<li>$f_i$: $n$차원 장 $\mathbf F$의 $i$번째 성분, $D_i$: $x_i$로 편미분</li>
+</ul>
+
+<ul>
+<li><mark>발산(divergence)</mark>: 흐름이 한 점에서 퍼지는 정도. 각 성분을 <mark>같은 번호 변수로 편미분해 합</mark>.</li>
+<li>$\operatorname{div}\mathbf F\gt0$: 퍼져 나감(넓이 증가), $\lt0$: 모여듦(넓이 감소), <mark>$=0$: 넓이 보존</mark>.</li>
+</ul>
+
+<h3>1.2 회전도</h3>
+
+$$\operatorname{rot}\mathbf F=\frac{\partial Q}{\partial x}-\frac{\partial P}{\partial y}$$
+<p class="cond">조건: $\mathbf F=(P,Q)$가 열린집합에서 <mark>일급</mark>.</p>
+
+<ul>
+<li><mark>회전도(rotation)</mark>: 흐름이 점 주위를 돌리는 정도.</li>
+<li>$\operatorname{rot}\mathbf F\gt0$: <mark>반시계</mark>, $\lt0$: 시계 방향으로 돌리는 경향.</li>
+</ul>
+
+<h3>1.3 넓이 변화율과 순환</h3>
+
+$$\left.\frac{d}{dt}\right|_{t=0}\frac{a(t)}{a(0)}=\operatorname{div}\mathbf F(X_0)$$
+<p class="cond">조건: $X_0$ 중심의 <mark>작은 원판</mark>($\epsilon\to0$)이 흐름 $X'(t)=\mathbf F(X(t))$를 따라 이동.</p>
+<ul class="sym">
+<li>$a(t)$: 시간 $t$ 후 그 영역의 넓이, $X_0$: 원판의 처음 중심</li>
+</ul>
+
+<ul>
+<li><mark>발산 = 작은 영역 넓이의 순간 상대변화율</mark>.</li>
+<li>$\mathbf r=(x,y)$의 흐름: $X(t)=e^tX_0$, 반지름 $\epsilon e^t$, $a(t)/a(0)=e^{2t}$ → 변화율 $2=\operatorname{div}\mathbf r$.</li>
+<li>선형벡터장 $\mathbf F_A$의 흐름: 넓이비 $=e^{t\operatorname{div}\mathbf F_A}$.</li>
+</ul>
+
+$$\operatorname{rot}\mathbf F(X_0)=\lim_{r\to0}\frac{1}{\pi r^2}\int_{C_r}\mathbf F\cdot\mathbf t\,ds$$
+<ul class="sym">
+<li>$C_r$: $X_0$ 중심, 반지름 $r$인 원(반시계), $\mathbf t$: $C_r$의 단위접벡터</li>
+<li>$\int_C\mathbf F\cdot\mathbf t\,ds$: <mark>순환(circulation)</mark>, 닫힌 곡선을 따라 접선 성분을 적분한 값</li>
+</ul>
+
+<ul>
+<li><mark>회전도 = 단위넓이당 순환</mark>.</li>
+<li>원점 기준 점 $(x,y)$의 회전력: $r\,\mathbf F\cdot\mathbf t=xQ-yP$ ($(x,y,0)\times(P,Q,0)$의 $\mathbf k$ 성분).</li>
+</ul>
+
+<figure>
+<svg id="flow" viewBox="0 0 640 360" role="img" aria-label="벡터장의 흐름을 따라 움직이는 원판">
+<defs><marker id="flow-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#999"/></marker></defs>
+<text id="flow-info" x="20" y="24" font-size="15"></text>
+<g id="flow-dyn"></g>
+</svg>
+<figcaption>장과 $t$를 바꾸면: 원판 넓이 변화 = 발산, 십자의 회전 = 회전도 (점선: 처음 원판).</figcaption>
+<div class="controls">
+<button type="button" data-f="r" aria-pressed="true">(x, y)</button>
+<button type="button" data-f="rot" aria-pressed="false">(−y, x)</button>
+<button type="button" data-f="hyp" aria-pressed="false">(x, −y)</button>
+<button type="button" data-f="sp" aria-pressed="false">(x − y, x + y)</button>
+<label>t <input type="range" id="flow-t" min="0" max="0.8" step="0.05" value="0.4"></label>
+</div>
+</figure>
+
+<h3>1.4 발산과 회전도의 관계</h3>
+
+$$\operatorname{div}\mathbf F=\operatorname{rot}\mathbf F^*,\qquad \mathbf F^*=(-Q,\,P)$$
+<ul class="sym">
+<li>$\mathbf F^*$: $\mathbf F$를 <mark>반시계로 90° 돌린 장</mark></li>
+</ul>
+
+<ul>
+<li>반대로 $\operatorname{rot}\mathbf F=\operatorname{div}(Q,-P)$, $(Q,-P)=-\mathbf F^*$: 시계로 90° 돌린 장.</li>
+<li><mark>원래 장의 발산 = 돌린 장의 회전도</mark>.</li>
+</ul>
+
+<h2>2. 자주 쓰는 벡터장</h2>
+
+<h3>2.1 발산·회전도 표</h3>
+
+<table>
+<thead><tr><th>장</th><th>식</th><th>$\operatorname{div}$</th><th>$\operatorname{rot}$</th><th>정의역</th></tr></thead>
+<tbody>
+<tr><td>위치벡터장 $\mathbf r$</td><td>$(x,y)$</td><td>$2$ (공간 $(x,y,z)$: $3$)</td><td>$0$</td><td>$\mathbb R^2$</td></tr>
+<tr><td>회전장</td><td>$(-y,x)$</td><td>$0$</td><td>$2$</td><td>$\mathbb R^2$</td></tr>
+<tr><td>선형벡터장 $\mathbf F_A$</td><td>$(a_{11}x+a_{12}y,\ a_{21}x+a_{22}y)$</td><td>$a_{11}+a_{22}$</td><td>$a_{21}-a_{12}$</td><td>$\mathbb R^2$</td></tr>
+<tr><td>각원소 벡터장 $\mathbf a$</td><td>$\left(\dfrac{-y}{x^2+y^2},\dfrac{x}{x^2+y^2}\right)$</td><td>$0$</td><td>$0$</td><td>$\mathbb R^2-\{\mathbf 0\}$</td></tr>
+<tr><td>2차원 입체각 벡터장 $\mathbf A$</td><td>$\left(\dfrac{x}{x^2+y^2},\dfrac{y}{x^2+y^2}\right)=\dfrac{X}{\vert X\vert^2}$</td><td>$0$</td><td>$0$</td><td>$\mathbb R^2-\{\mathbf 0\}$</td></tr>
+<tr><td>$\mathbf A_P$</td><td>$\dfrac{X-P}{\vert X-P\vert^2}$</td><td>$0$</td><td>$0$</td><td>$\mathbb R^2-\{P\}$</td></tr>
+<tr><td>잠재장 $\nabla f$</td><td>$(f_x,f_y)$</td><td>$f_{xx}+f_{yy}$</td><td>$0$</td><td>$f$의 정의역</td></tr>
+</tbody>
+</table>
+
+$$\mathbf F_A(x_1,\dots,x_n)=\Big(\sum_{j=1}^n a_{1j}x_j,\ \dots,\ \sum_{j=1}^n a_{nj}x_j\Big),\qquad \operatorname{div}\mathbf F_A=a_{11}+\cdots+a_{nn}$$
+<ul class="sym">
+<li>$A=(a_{ij})$: 정사각행렬, $\mathbf F_A$: $A$를 곱해 만든 장</li>
+</ul>
+
+<ul>
+<li><mark>$\operatorname{div}\mathbf F_A$ = $A$의 대각합</mark>. 위치벡터장은 $A=I$.</li>
+<li>$\mathbf a$: 원점 둘레를 도는 장, $\mathbf A$: 원점에서 뻗어 나가는 장. $\mathbf A^*=\mathbf a$.</li>
+<li>$\mathbf a$: 장은 원점 둘레를 돌지만 <mark>각 점의 국소 회전은 0</mark> ($Q_x=P_y=\frac{y^2-x^2}{(x^2+y^2)^2}$).</li>
+<li>$\mathbf A_P$: $P$에서 멀어지는 방향, 크기 $1/\vert X-P\vert$.</li>
+<li>$\mathbf A\cdot\mathbf n\,ds=\mathbf a\cdot\mathbf t\,ds=d\theta$: 원점에서 본 각의 변화량 → $\mathbf A$의 플럭스 = 곡선이 원점 둘레를 돈 총 각도.</li>
+</ul>
+
+<h3>2.2 비압축장과 비회전장</h3>
+
+<ul>
+<li><mark>비압축장</mark>: $\operatorname{div}\mathbf F\equiv0$. 흐름을 따라가도 넓이 불변. 예: $\mathbf a$, $\mathbf A$, $\mathbf A_P$, $(-y,x)$.</li>
+<li><mark>비회전장</mark>: $\operatorname{rot}\mathbf F\equiv0$. 예: $\mathbf r$, $\mathbf a$, $\mathbf A$, $\nabla f$.</li>
+</ul>
+
+$$\mathbf F=\nabla f\ \Longrightarrow\ \operatorname{rot}\mathbf F=0$$
+<p class="cond">조건: $\mathbf F$가 평면의 열린집합에서 <mark>일급</mark>($f$의 이계편도함수 연속).</p>
+<ul class="sym">
+<li>$f$: 잠재함수(퍼텐셜), $\nabla f=(f_x,f_y)$</li>
+</ul>
+
+<ul>
+<li>$\operatorname{rot}\nabla f=f_{yx}-f_{xy}=0$.</li>
+<li>잠재함수가 있으면 <mark>닫힌 곡선의 선적분 = 0</mark>.</li>
+<li><mark>역은 일반적으로 거짓</mark>: $\operatorname{rot}\mathbf a=0$이지만 원점 둘레 원에서 $\int\mathbf a\cdot d\mathbf s=2\pi\neq0$ → $\mathbb R^2-\{\mathbf 0\}$에서 $\mathbf a$의 잠재함수 없음.</li>
+</ul>
+
+<h2>3. 향과 경계</h2>
+
+<h3>3.1 좌표평면의 향</h3>
+
+$$\det\begin{pmatrix}v_1&w_1\\v_2&w_2\end{pmatrix}=v_1w_2-v_2w_1=\vert\mathbf v\vert\vert\mathbf w\vert\sin\theta$$
+<p class="cond">조건: $\mathbf v=(v_1,v_2)$, $\mathbf w=(w_1,w_2)$가 <mark>일차독립</mark>.</p>
+<ul class="sym">
+<li>$\theta$: $\mathbf v$에서 $\mathbf w$까지 반시계로 잰 각</li>
+</ul>
+
+<ul>
+<li>$\det\gt0$: $(\mathbf v,\mathbf w)$가 <mark>양의 향</mark>($\mathbf v$→$\mathbf w$의 180° 미만 회전이 반시계). $\det\lt0$: 음의 향(시계).</li>
+<li>$\vert\det\vert$ = 평행사변형 넓이, 부호 = 회전 방향.</li>
+<li>부호는 일차종속($\det=0$)을 지날 때만 바뀜. $(\mathbf i,\mathbf j)$: 양의 향. 순서를 $(\mathbf w,\mathbf v)$로 바꾸면 부호 반대.</li>
+</ul>
+
+<figure>
+<svg id="ori" viewBox="0 0 640 300" role="img" aria-label="두 벡터의 향">
+<defs><marker id="ori-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker></defs>
+<g id="ori-dyn"></g>
+<text id="ori-t1" x="420" y="90" font-size="16"></text>
+<text id="ori-t2" x="420" y="120" font-size="16"></text>
+<text id="ori-t3" x="420" y="150" font-size="16"></text>
+</svg>
+<figcaption>$\mathbf v$를 고정하고 $\mathbf w$를 돌리면 $\theta=0°,\pm180°$에서만 부호가 바뀜.</figcaption>
+<div class="controls">
+<label>θ <input type="range" id="ori-th" min="-180" max="180" step="5" value="60"></label>
+</div>
+</figure>
+
+<h3>3.2 경계의 향</h3>
+
+$$\mathbf n=(n_1,n_2)\ \Longrightarrow\ \mathbf t=(-n_2,\,n_1)$$
+<ul class="sym">
+<li>$\mathbf n$: 영역 $D$의 바깥 단위법벡터, $\mathbf t$: 경계 향의 단위접벡터</li>
+</ul>
+
+<ul>
+<li><mark>경계의 향: 진행할 때 $D$가 왼쪽</mark> → 바깥 경계 반시계, 구멍 경계 시계.</li>
+<li>$\mathbf t$ = $\mathbf n$을 반시계로 90°, $(\mathbf n,\mathbf t)$가 양의 향.</li>
+<li>경계 $\partial D$: 정규곡선(속도가 0이 되지 않는 매끄러운 곡선) 조각들.</li>
+</ul>
+
+<figure>
+<svg viewBox="0 0 640 300" role="img" aria-label="구멍 난 영역의 경계 향">
+<defs>
+<marker id="bd-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker>
+</defs>
+<circle cx="320" cy="150" r="120" fill="#e8e8e8" stroke="#000" stroke-width="2"/>
+<circle cx="320" cy="150" r="50" fill="#fff" stroke="#000" stroke-width="2"/>
+<text x="312" y="68" font-size="18">D</text>
+<line x1="440" y1="150" x2="440" y2="98" stroke="#000" stroke-width="2.5" marker-end="url(#bd-ah)"/>
+<text x="448" y="108" font-size="16">t</text>
+<line x1="440" y1="150" x2="500" y2="150" stroke="#000" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#bd-ah)"/>
+<text x="506" y="156" font-size="16">n</text>
+<line x1="200" y1="150" x2="200" y2="202" stroke="#000" stroke-width="2.5" marker-end="url(#bd-ah)"/>
+<text x="182" y="214" font-size="16">t</text>
+<line x1="200" y1="150" x2="140" y2="150" stroke="#000" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#bd-ah)"/>
+<text x="120" y="156" font-size="16">n</text>
+<line x1="370" y1="150" x2="370" y2="194" stroke="#000" stroke-width="2.5" marker-end="url(#bd-ah)"/>
+<text x="378" y="196" font-size="16">t</text>
+<line x1="370" y1="150" x2="336" y2="150" stroke="#000" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#bd-ah)"/>
+<text x="350" y="136" font-size="16">n</text>
+<text x="490" y="60" font-size="15">바깥 경계: 반시계</text>
+<text x="490" y="250" font-size="15">구멍 경계: 시계</text>
+</svg>
+<figcaption>실선 $\mathbf t$: 경계의 향, 점선 $\mathbf n$: 바깥 법벡터(구멍에서는 구멍 중심 쪽).</figcaption>
+</figure>
+
+<h2>4. 플럭스와 발산 정리</h2>
+
+<h3>4.1 단위법벡터와 플럭스</h3>
+
+$$\mathbf n=\frac{(y',\,-x')}{\sqrt{x'^2+y'^2}}$$
+<p class="cond">조건: 정규곡선 $C$가 $(x(t),y(t))$로 매개화됨. <mark>진행 방향의 오른쪽</mark> 법벡터.</p>
+<ul class="sym">
+<li>$\mathbf n$: $C$의 각 점에서 수직인 길이 1의 벡터(연속적으로 선택)</li>
+</ul>
+
+<ul>
+<li>일반 곡선: 반대인 두 법벡터 중 하나를 지정. 영역의 경계 $\partial D$: <mark>바깥 법벡터</mark>(경계 향의 오른쪽과 일치).</li>
+<li>직사각형 $[a,b]\times[c,d]$의 바깥 법벡터: 아래 $-\mathbf j$, 오른쪽 $\mathbf i$, 위 $\mathbf j$, 왼쪽 $-\mathbf i$.</li>
+</ul>
+
+$$\int_C\mathbf F\cdot\mathbf n\,ds=\int_C P\,dy-Q\,dx$$
+<ul class="sym">
+<li>$C$, $\mathbf n$: 평면의 정규곡선과 그 단위법벡터, $ds$: 곡선의 길이 요소</li>
+<li>$\mathbf F\cdot\mathbf n$: $\mathbf F$ 중 곡선을 가로지르는 성분</li>
+</ul>
+
+<ul>
+<li><mark>플럭스(flux)</mark>: $\mathbf F$가 $C$를 <mark>$\mathbf n$ 방향으로 통과하는 양</mark>.</li>
+<li>오른쪽 법벡터면 $\mathbf n\,ds=(dy,\,-dx)$.</li>
+<li>벡터장의 적분이 아니라 실숫값 함수 $\mathbf F\cdot\mathbf n$의 선적분.</li>
+</ul>
+
+<figure>
+<svg viewBox="0 0 640 280" role="img" aria-label="곡선 위 벡터장의 법선 성분과 접선 성분">
+<defs><marker id="fl-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker></defs>
+<path d="M60 250 Q320 60 580 200" fill="none" stroke="#000" stroke-width="2"/>
+<text x="585" y="225" font-size="16">C</text>
+<line x1="320" y1="142.5" x2="246" y2="61.5" stroke="#000" stroke-width="3" marker-end="url(#fl-ah)"/>
+<text x="224" y="58" font-size="16" font-weight="600">F</text>
+<line x1="320" y1="142.5" x2="311.6" y2="54.9" stroke="#555" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#fl-ah)"/>
+<line x1="320" y1="142.5" x2="254.3" y2="148.8" stroke="#555" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#fl-ah)"/>
+<line x1="246" y1="61.5" x2="311.6" y2="54.9" stroke="#aaa" stroke-width="1"/>
+<line x1="246" y1="61.5" x2="254.3" y2="148.8" stroke="#aaa" stroke-width="1"/>
+<text x="322" y="46" font-size="15">(F·n)n: 플럭스 성분</text>
+<text x="118" y="135" font-size="15">(F·t)t: 순환 성분</text>
+<circle cx="320" cy="142.5" r="3.5" fill="#000"/>
+</svg>
+<figcaption>곡선 위 $\mathbf F$ = 법선 성분(플럭스에 기여) + 접선 성분(순환에 기여).</figcaption>
+</figure>
+
+<h3>4.2 발산 정리</h3>
+
+$$\int_{\partial D}\mathbf F\cdot\mathbf n\,ds=\iint_D\operatorname{div}\mathbf F\,dV_2$$
+<p class="cond">조건: $D$는 <mark>유계인 닫힌 영역</mark>, $\partial D$는 <mark>조각적으로 정규곡선</mark>, $\mathbf F$는 $D$ 전체를 포함하는 열린집합에서 <mark>일급</mark>, $\mathbf n$은 바깥 단위법벡터.</p>
+<ul class="sym">
+<li>$dV_2$: 평면의 넓이 요소($dx\,dy$)</li>
+</ul>
+
+<ul>
+<li><mark>경계로 나가는 플럭스 = 내부 발산의 총합</mark>.</li>
+<li>$\operatorname{div}\mathbf F=c$ (상수) → 플럭스 $=c\cdot\operatorname{area}(D)$.</li>
+<li>영역을 조각으로 나눠 더해도 성립: <mark>공통경계의 적분은 상쇄</mark>(두 조각의 바깥 법벡터가 반대).</li>
+<li>구멍 난 영역: $\partial D$ = 바깥 경계 + 구멍 경계(구멍 쪽 $\mathbf n$은 구멍 중심 쪽).</li>
+<li>$\mathbf F$가 $D$ 안 한 점에서 정의되지 않으면 그대로 적용 불가 → 그 점을 작은 원으로 도려낸 영역에 적용.</li>
+</ul>
+
+<h3>4.3 이차원 가우스 정리</h3>
+
+$$\int_C\mathbf A\cdot\mathbf n\,ds=\begin{cases}2\pi & (0,0)\in\operatorname{int}C\\ 0 & (0,0)\in\operatorname{ext}C\end{cases},\qquad \mathbf A=\frac{X}{\vert X\vert^2}$$
+<p class="cond">조건: $C\subset\mathbb R^2-\{(0,0)\}$인 <mark>단순폐곡선</mark>(자기 자신과 만나지 않는 닫힌 곡선, 조각적으로 정규), $\mathbf n$은 바깥 단위법벡터.</p>
+<ul class="sym">
+<li>$\operatorname{int}C$, $\operatorname{ext}C$: $C$의 안쪽 영역, 바깥 영역, $X=(x,y)$</li>
+</ul>
+
+$$\int_C\mathbf A_P\cdot\mathbf n\,ds=\begin{cases}2\pi & P\in\operatorname{int}C\\ 0 & P\in\operatorname{ext}C\end{cases},\qquad \mathbf A_P=\frac{X-P}{\vert X-P\vert^2}$$
+<p class="cond">조건: $C\subset\mathbb R^2-\{P\}$인 단순폐곡선, $\mathbf n$은 바깥 단위법벡터.</p>
+<ul class="sym">
+<li>$\mathbf A_P$: 점 $X$가 점 $P$로부터 받는 힘</li>
+</ul>
+
+<ul>
+<li><mark>특이점을 감싸면 $2\pi$, 아니면 $0$</mark>. 곡선의 모양·크기와 무관.</li>
+<li>$2\pi$ = 한 바퀴의 각.</li>
+<li>바깥: 발산 정리, $\iint_D0\,dV_2=0$. 안쪽: $\int_C=\int_{C_\epsilon}$ ($C_\epsilon$: 특이점 중심 반지름 $\epsilon$인 원, 그 위에서 $\mathbf A\cdot\mathbf n=1/\epsilon$).</li>
+</ul>
+
+<figure>
+<svg id="gs" viewBox="0 0 640 300" role="img" aria-label="점 P의 위치에 따른 플럭스">
+<defs><marker id="gs-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#777"/></marker></defs>
+<circle cx="320" cy="160" r="100" fill="#ececec" stroke="#000" stroke-width="2"/>
+<text x="400" y="78" font-size="16">C</text>
+<g id="gs-dyn"></g>
+<text id="gs-info" x="20" y="26" font-size="15"></text>
+</svg>
+<figcaption>$P$를 움직이면: $C$ 안쪽 → $2\pi$(점선 $C_\epsilon$의 플럭스와 같음), 바깥쪽 → $0$.</figcaption>
+<div class="controls">
+<label>P의 x좌표 <input type="range" id="gs-p" min="-4" max="4" step="0.1" value="1"></label>
+</div>
+</figure>
+
+<h2>5. 그린 정리</h2>
+
+<h3>5.1 정리</h3>
+
+$$\int_{\partial D}\mathbf F\cdot d\mathbf s=\iint_D\operatorname{rot}\mathbf F\,dV_2$$
+<p class="cond">조건: $D$는 <mark>유계인 닫힌 영역</mark>, $\partial D$는 조각적으로 정규곡선이고 <mark>$D$가 왼쪽인 향</mark>, $\mathbf F$는 $D$를 포함하는 열린집합에서 <mark>일급</mark>.</p>
+<ul class="sym">
+<li>$\mathbf F\cdot d\mathbf s=\mathbf F\cdot\mathbf t\,ds$: 경계 향을 따른 접선 성분의 선적분(순환)</li>
+</ul>
+
+$$\int_{\partial D}P\,dx+Q\,dy=\iint_D\left(\frac{\partial Q}{\partial x}-\frac{\partial P}{\partial y}\right)dV_2$$
+<ul class="sym">
+<li>$P\,dx+Q\,dy$: $\mathbf F=(P,Q)$와 짝인 미분형식</li>
+</ul>
+
+<ul>
+<li><mark>회전도의 영역 적분 = 경계를 따른 순환</mark>.</li>
+<li>$\mathbf F\cdot\mathbf t=(Q,-P)\cdot\mathbf n$ → 그린 정리 = $(Q,-P)$에 대한 발산 정리. <mark>두 정리는 장을 90° 돌린 차이</mark>.</li>
+<li>$\operatorname{rot}\mathbf F=c$ (상수) → 순환 $=c\cdot\operatorname{area}(D)$.</li>
+<li>시계 방향으로 돌면 부호 반대.</li>
+</ul>
+
+<h3>5.2 넓이 공식</h3>
+
+$$\operatorname{area}(D)=\frac12\int_{\partial D}x\,dy-y\,dx=\int_{\partial D}x\,dy=-\int_{\partial D}y\,dx$$
+<p class="cond">조건: $D$는 그린 정리의 영역, $\partial D$는 <mark>영역이 왼쪽인 향</mark>.</p>
+
+$$\operatorname{area}(D)=\int_{\partial D}x\mathbf i\cdot\mathbf n\,ds=\int_{\partial D}y\mathbf j\cdot\mathbf n\,ds=\frac12\int_{\partial D}(x\mathbf i+y\mathbf j)\cdot\mathbf n\,ds$$
+<p class="cond">조건: $D$와 $\mathbf n$은 발산 정리의 조건과 같음.</p>
+
+<ul>
+<li>그린 정리에 $\operatorname{rot}=1$인 장 $\tfrac12(-y,x)$, $(0,x)$, $(-y,0)$ 대입.</li>
+<li>발산 정리에 $\operatorname{div}(x\mathbf i)=\operatorname{div}(y\mathbf j)=1$, $\operatorname{div}(x\mathbf i+y\mathbf j)=2$ 대입.</li>
+<li><mark>넓이를 경계의 선적분만으로 계산</mark>.</li>
+</ul>
+
+<h3>5.3 발산 정리와 그린 정리 비교</h3>
+
+<table>
+<thead><tr><th></th><th>발산 정리</th><th>그린 정리</th></tr></thead>
+<tbody>
+<tr><td>경계 적분</td><td>$\int_{\partial D}\mathbf F\cdot\mathbf n\,ds=\int P\,dy-Q\,dx$</td><td>$\int_{\partial D}\mathbf F\cdot\mathbf t\,ds=\int P\,dx+Q\,dy$</td></tr>
+<tr><td>영역 적분</td><td>$\iint_D(P_x+Q_y)\,dV_2$</td><td>$\iint_D(Q_x-P_y)\,dV_2$</td></tr>
+<tr><td>경계 벡터</td><td>바깥 단위법벡터 $\mathbf n$</td><td>단위접벡터 $\mathbf t$ ($D$가 왼쪽)</td></tr>
+<tr><td>의미</td><td>경계로 나가는 총량</td><td>경계를 따라 도는 순환</td></tr>
+<tr><td>상수일 때</td><td>$\operatorname{div}=c$ → $c\cdot\operatorname{area}(D)$</td><td>$\operatorname{rot}=c$ → $c\cdot\operatorname{area}(D)$</td></tr>
+</tbody>
+</table>
+
+<script>
+(() => {
+  const g = document.getElementById('flow-dyn');
+  const info = document.getElementById('flow-info');
+  const slider = document.getElementById('flow-t');
+  const F = {
+    r:   { A: [[1, 0], [0, 1]],  name: '(x, y)' },
+    rot: { A: [[0, -1], [1, 0]], name: '(−y, x)' },
+    hyp: { A: [[1, 0], [0, -1]], name: '(x, −y)' },
+    sp:  { A: [[1, -1], [1, 1]], name: '(x − y, x + y)' }
+  };
+  let cur = 'r';
+  const X = x => 320 + 90 * x, Y = y => 195 - 90 * y;
+  const mul = (P, Q) => [[P[0][0]*Q[0][0]+P[0][1]*Q[1][0], P[0][0]*Q[0][1]+P[0][1]*Q[1][1]],
+                         [P[1][0]*Q[0][0]+P[1][1]*Q[1][0], P[1][0]*Q[0][1]+P[1][1]*Q[1][1]]];
+  function expm(A, t) {
+    let M = [[1, 0], [0, 1]], T = [[1, 0], [0, 1]];
+    for (let k = 1; k < 30; k++) {
+      T = mul(T, A).map(r => r.map(v => v * t / k));
+      M = M.map((r, i) => r.map((v, j) => v + T[i][j]));
+    }
+    return M;
+  }
+  const ap = (M, p) => [M[0][0]*p[0] + M[0][1]*p[1], M[1][0]*p[0] + M[1][1]*p[1]];
+  const X0 = [0.8, 0.4], rho = 0.35;
+  function draw() {
+    const A = F[cur].A, t = parseFloat(slider.value);
+    let s = '';
+    for (let x = -3; x <= 3; x++) for (const y of [-1.5, -0.5, 0.5, 1.5]) {
+      const v = ap(A, [x, y]), L = Math.hypot(v[0], v[1]);
+      if (L < 1e-9) continue;
+      const u = [v[0] / L * 0.16, v[1] / L * 0.16];
+      s += `<line x1="${X(x-u[0])}" y1="${Y(y-u[1])}" x2="${X(x+u[0])}" y2="${Y(y+u[1])}" stroke="#999" stroke-width="1.5" marker-end="url(#flow-ah)"/>`;
+    }
+    const M = expm(A, t);
+    let p0 = '', p1 = '';
+    for (let k = 0; k < 72; k++) {
+      const a = k / 72 * 2 * Math.PI, q = [X0[0] + rho*Math.cos(a), X0[1] + rho*Math.sin(a)], m = ap(M, q);
+      p0 += `${X(q[0]).toFixed(1)},${Y(q[1]).toFixed(1)} `;
+      p1 += `${X(m[0]).toFixed(1)},${Y(m[1]).toFixed(1)} `;
+    }
+    s += `<polygon points="${p0}" fill="none" stroke="#000" stroke-width="1.5" stroke-dasharray="5 4"/>`;
+    s += `<polygon points="${p1}" fill="#e2e2e2" fill-opacity="0.85" stroke="#000" stroke-width="2.5"/>`;
+    for (const e of [[1, 0], [0, 1]]) {
+      const a = ap(M, [X0[0] - rho*e[0], X0[1] - rho*e[1]]), b = ap(M, [X0[0] + rho*e[0], X0[1] + rho*e[1]]);
+      s += `<line x1="${X(a[0])}" y1="${Y(a[1])}" x2="${X(b[0])}" y2="${Y(b[1])}" stroke="#000" stroke-width="2"/>`;
+    }
+    s += `<circle cx="${X(0)}" cy="${Y(0)}" r="3.5" fill="#000"/><text x="${X(0) - 22}" y="${Y(0) + 20}" font-size="14">O</text>`;
+    g.innerHTML = s;
+    const div = A[0][0] + A[1][1], rot = A[1][0] - A[0][1];
+    info.textContent = `F = ${F[cur].name}:  div = ${div},  rot = ${rot},  t = ${t.toFixed(2)},  넓이비 = ${Math.exp(div * t).toFixed(2)}`;
+  }
+  document.querySelectorAll('button[data-f]').forEach(b => b.addEventListener('click', () => {
+    cur = b.dataset.f;
+    document.querySelectorAll('button[data-f]').forEach(c => c.setAttribute('aria-pressed', c === b ? 'true' : 'false'));
+    draw();
+  }));
+  slider.addEventListener('input', draw);
+  draw();
+})();
+
+(() => {
+  const g = document.getElementById('ori-dyn');
+  const sl = document.getElementById('ori-th');
+  const t1 = document.getElementById('ori-t1'), t2 = document.getElementById('ori-t2'), t3 = document.getElementById('ori-t3');
+  const O = [220, 160], R = 120;
+  function draw() {
+    const th = parseFloat(sl.value), a = th * Math.PI / 180;
+    const v = [O[0] + R, O[1]], w = [O[0] + R*Math.cos(a), O[1] - R*Math.sin(a)];
+    const q = [v[0] + w[0] - O[0], v[1] + w[1] - O[1]];
+    let s = `<polygon points="${O} ${v} ${q} ${w}" fill="#e6e6e6" stroke="#bbb" stroke-dasharray="4 4"/>`;
+    s += `<line x1="${O[0]}" y1="${O[1]}" x2="${v[0]}" y2="${v[1]}" stroke="#000" stroke-width="2.5" marker-end="url(#ori-ah)"/>`;
+    s += `<line x1="${O[0]}" y1="${O[1]}" x2="${w[0].toFixed(1)}" y2="${w[1].toFixed(1)}" stroke="#000" stroke-width="2.5" stroke-dasharray="7 4" marker-end="url(#ori-ah)"/>`;
+    s += `<text x="${v[0] + 6}" y="${v[1] + 22}" font-size="16">v</text>`;
+    s += `<text x="${(O[0] + 1.17*R*Math.cos(a) - 5).toFixed(1)}" y="${(O[1] - 1.17*R*Math.sin(a) + 5).toFixed(1)}" font-size="16">w</text>`;
+    g.innerHTML = s;
+    const d = Math.sin(a);
+    t1.textContent = `θ = ${th}°`;
+    t2.textContent = `det = sin θ = ${d.toFixed(2)}`;
+    t3.textContent = Math.abs(d) < 1e-9 ? '→ 일차종속 (향 없음)' : (d > 0 ? '→ 양의 향 (반시계)' : '→ 음의 향 (시계)');
+  }
+  sl.addEventListener('input', draw);
+  draw();
+})();
+
+(() => {
+  const g = document.getElementById('gs-dyn');
+  const sl = document.getElementById('gs-p');
+  const info = document.getElementById('gs-info');
+  const cx = 320, cy = 160, sc = 50;
+  function draw() {
+    const p = parseFloat(sl.value), px = cx + sc * p;
+    let s = '';
+    for (let k = 0; k < 8; k++) {
+      const a = k * Math.PI / 4, c = Math.cos(a), d = Math.sin(a);
+      s += `<line x1="${(px + 20*c).toFixed(1)}" y1="${(cy - 20*d).toFixed(1)}" x2="${(px + 48*c).toFixed(1)}" y2="${(cy - 48*d).toFixed(1)}" stroke="#777" stroke-width="1.5" marker-end="url(#gs-ah)"/>`;
+    }
+    const inside = Math.abs(p) < 2 - 1e-9, on = Math.abs(Math.abs(p) - 2) < 1e-9;
+    if (inside) s += `<circle cx="${px}" cy="${cy}" r="14" fill="none" stroke="#000" stroke-width="1.5" stroke-dasharray="4 3"/>`;
+    s += `<circle cx="${px}" cy="${cy}" r="4" fill="#000"/><text x="${px - 5}" y="${cy + 72}" font-size="16">P</text>`;
+    g.innerHTML = s;
+    const P = `P = (${p.toFixed(1)}, 0)`;
+    const AP = 'A<tspan baseline-shift="sub" font-size="75%">P</tspan>';
+    info.innerHTML = on ? `${P}: C 위 → 정리 적용 불가`
+      : inside ? `${P} ∈ int C  →  ∫ ${AP}·n ds = 2π` : `${P} ∈ ext C  →  ∫ ${AP}·n ds = 0`;
+  }
+  sl.addEventListener('input', draw);
+  draw();
+})();
+</script>
+
+</main>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>
+if (window.renderMathInElement) renderMathInElement(document.body, {
+  delimiters: [{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],
+  throwOnError: false
+});
+window.addEventListener('beforeprint', () => document.querySelectorAll('details').forEach(d => d.open = true));
+</script>
+</body>
+</html>

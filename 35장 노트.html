@@ -1,0 +1,676 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>35장 간섭</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<style>
+:root { --ink:#1a1a1a; --sub:#5c5c5c; --line:#d6d6d6; --mark:#fff0a3; }
+* { box-sizing:border-box; }
+body { margin:0; background:#fff; color:var(--ink);
+  font-family:"Pretendard Variable",Pretendard,-apple-system,"Malgun Gothic",sans-serif;
+  font-size:17px; line-height:1.8; word-break:keep-all; overflow-wrap:anywhere; }
+main { max-width:720px; margin:0 auto; padding:64px 24px 120px; }
+h1 { font-size:2.8rem; line-height:1.3; margin:0 0 56px; letter-spacing:-.02em; }
+h2 { font-size:2.18rem; line-height:1.35; margin:104px 0 28px; padding-top:56px; border-top:1px solid var(--line); letter-spacing:-.01em; }
+h3 { font-size:1.68rem; line-height:1.4; margin:72px 0 16px; letter-spacing:-.01em; }
+h2 + h3 { margin-top:36px; }
+p { margin:0 0 16px; }
+ul,ol { margin:0 0 16px; padding-left:22px; }
+li { margin:4px 0; }
+strong { font-weight:700; }
+mark { background:linear-gradient(transparent 12%,var(--mark) 12% 92%,transparent 92%); color:inherit; padding:0 2px; }
+hr { border:0; border-top:1px solid var(--line); margin:40px 0; }
+.katex { font-size:1.07em; }
+.katex-display { margin:20px 0; overflow-x:auto; overflow-y:hidden; padding:2px 0; }
+.sym { margin:-4px 0 20px; color:var(--sub); font-size:.95rem; list-style:none; padding-left:0; }
+.cond { color:var(--sub); font-size:.95rem; }
+table { width:100%; border-collapse:collapse; margin:8px 0 24px; font-size:.95rem; }
+th,td { text-align:left; padding:9px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
+thead th { border-bottom:1.5px solid var(--ink); }
+figure { margin:28px 0 32px; }
+figure svg { display:block; width:100%; height:auto; max-height:420px; }
+figcaption { color:var(--sub); font-size:.9rem; text-align:center; margin-top:8px; }
+details { margin:12px 0 28px; border:1px solid var(--line); border-radius:6px; padding:12px 18px; }
+details > :last-child { margin-bottom:0; }
+summary { cursor:pointer; color:var(--sub); }
+details > summary + * { margin-top:12px; }
+.controls { display:flex; flex-wrap:wrap; gap:8px 20px; align-items:center; justify-content:center; font-size:.95rem; margin-top:10px; }
+input[type=range] { accent-color:#333; width:220px; max-width:60vw; }
+button { font:inherit; font-size:.92rem; background:none; border:0; border-bottom:1.5px solid var(--line); color:var(--sub); padding:2px 4px; cursor:pointer; }
+button[aria-pressed=true] { border-bottom-color:var(--ink); color:var(--ink); font-weight:600; }
+@media print {
+  body { font-size:11pt; line-height:1.7; }
+  main { max-width:none; padding:0; }
+  h2 { margin-top:48px; padding-top:28px; }
+  h3 { margin-top:36px; }
+  h2,h3 { break-after:avoid; }
+  figure,table,.katex-display,tr { break-inside:avoid; }
+  .controls, .screen-only { display:none; }
+  summary { list-style:none; }
+  * { -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+}
+</style>
+</head>
+<body>
+<main>
+<h1>35장 간섭</h1>
+
+<h2>빛의 파동성</h2>
+
+<h3>호이겐스 원리</h3>
+
+<ul>
+<li><mark>호이겐스 원리(Huygens' principle)</mark>: 파면 위 모든 점 = <strong>구면 2차 파동(secondary wavelet)</strong>의 점원.</li>
+<li>$\Delta t$ 뒤 새 파면 = <mark>2차 파동들에 공통으로 접하는 면</mark>.</li>
+<li>진공 속 평면파: 2차 파동 반지름 $c\Delta t$ → 평면파 그대로 $c\Delta t$만큼 전진.</li>
+</ul>
+
+<h3>굴절률</h3>
+
+$$ n = \frac{c}{v}, \qquad t = \frac{L}{v} = \frac{nL}{c} $$
+
+<ul class="sym">
+<li>$n$: 매질의 <strong>굴절률(index of refraction)</strong>, 단위 없음, $n\ge 1$</li>
+<li>$c$: 진공 속 빛의 속력 ($3.00\times10^8$ m/s) · $v$: 매질 속 빛의 속력 (m/s)</li>
+<li>$t$: 두께 $L$ (m)인 매질을 빛이 지나는 시간 (s)</li>
+</ul>
+
+<ul>
+<li>$n\uparrow$ → $v\downarrow$, 같은 두께를 지나는 시간 $t\uparrow$.</li>
+</ul>
+
+<h3>굴절 법칙</h3>
+
+$$ n_1\sin\theta_1 = n_2\sin\theta_2, \qquad \frac{\lambda_1}{\lambda_2}=\frac{v_1}{v_2}=\frac{n_2}{n_1} $$
+
+<ul class="sym">
+<li>$n_1$, $n_2$: 입사 쪽, 굴절 쪽 매질의 굴절률</li>
+<li>$\theta_1$, $\theta_2$: 입사각, 굴절각. 법선 기준</li>
+<li>$\lambda_1$, $\lambda_2$ · $v_1$, $v_2$: 각 매질 속 파장 (m) · 속력 (m/s)</li>
+</ul>
+
+<ul>
+<li><mark>스넬 법칙(Snell's law)</mark>: 호이겐스 원리로 유도되는 굴절 법칙.</li>
+<li>$n_2\gt n_1$ → $\theta_2\lt\theta_1$: 법선 쪽으로 꺾임.</li>
+</ul>
+
+<figure>
+<svg viewBox="0 0 640 280">
+<defs><marker id="sn-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#222"/></marker></defs>
+<rect x="0" y="150" width="640" height="130" fill="#ececec"/>
+<line x1="0" y1="150" x2="640" y2="150" stroke="#222" stroke-width="1.5"/>
+<line x1="320" y1="20" x2="320" y2="272" stroke="#888" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="330" y="34" font-size="15" fill="#666">법선</text>
+<line x1="190" y1="20" x2="262" y2="92" stroke="#222" stroke-width="2.2" marker-end="url(#sn-ar)"/>
+<line x1="258" y1="88" x2="320" y2="150" stroke="#222" stroke-width="2.2"/>
+<line x1="320" y1="150" x2="355" y2="215.6" stroke="#222" stroke-width="2.2" marker-end="url(#sn-ar)"/>
+<line x1="352" y1="210" x2="384" y2="270" stroke="#222" stroke-width="2.2"/>
+<path d="M320,105 A45,45 0 0,0 288.2,118.2" fill="none" stroke="#222" stroke-width="1.3"/>
+<text x="296" y="96" font-size="16" text-anchor="middle">θ₁</text>
+<path d="M320,195 A45,45 0 0,0 341.2,189.7" fill="none" stroke="#222" stroke-width="1.3"/>
+<text x="340" y="218" font-size="16" text-anchor="middle">θ₂</text>
+<text x="40" y="70" font-size="16">매질 1 (n₁)</text>
+<text x="40" y="240" font-size="16">매질 2 (n₂ &gt; n₁)</text>
+</svg>
+<figcaption>$n_2\gt n_1$: 굴절광이 법선 쪽으로 꺾임, 각은 법선에서 잼.</figcaption>
+</figure>
+
+<h3>매질 속 파장과 진동수</h3>
+
+$$ \lambda_n = \frac{\lambda}{n}, \qquad f_n = f = \frac{c}{\lambda} $$
+
+<ul class="sym">
+<li>$\lambda_n$: 매질 속 파장 (m) · $\lambda$: 진공 속 파장 (m)</li>
+<li>$f_n$, $f$: 매질 속, 진공 속 진동수 (Hz)</li>
+</ul>
+
+<ul>
+<li><mark>굴절해도 진동수 $f$·주기 $T$ 불변</mark>, 바뀌는 것은 속력과 파장.</li>
+<li><mark>$n\uparrow$ → $\lambda_n\downarrow$</mark>.</li>
+</ul>
+
+<h3>매질이 만드는 위상차</h3>
+
+$$ N = \frac{L}{\lambda_n} = \frac{Ln}{\lambda}, \qquad N_2 - N_1 = \frac{L}{\lambda}(n_2-n_1) $$
+
+<p class="cond">조건: 두 빛이 <mark>같은 길이</mark> $L$만큼 굴절률 $n_1$, $n_2$인 물질을 지남</p>
+<ul class="sym">
+<li>$N$, $N_1$, $N_2$: 길이 $L$ 안에 들어가는 파장의 수</li>
+<li>$L$: 물질의 길이 (m) · $\lambda$: 진공 속 파장 (m)</li>
+</ul>
+
+<ul>
+<li>$N_2-N_1$ = <mark>파장 단위 위상차</mark>. 라디안 위상차 = $2\pi(N_2-N_1)$.</li>
+<li>처음부터 위상차가 있었으면 그 값을 더함.</li>
+<li>위상차(파장 단위) 정수 → 가장 밝음, 반정수 → 어두움, 그 사이 → 중간 밝기.</li>
+<li>무지개: 물방울 안 서로 다른 경로를 지난 빛의 간섭 → 주 무지개 안쪽의 희미한 띠.</li>
+</ul>
+
+<h2>영의 이중 슬릿 간섭</h2>
+
+<h3>회절과 중첩</h3>
+
+$$ y'(x,t) = y_1(x,t) + y_2(x,t) $$
+
+<ul>
+<li><mark>회절(diffraction)</mark>: 파장과 비슷한 틈을 지난 파동이 뒤쪽으로 넓게 퍼짐. <mark>틈이 좁을수록 회절 큼</mark> (틈 $6\lambda \to 3\lambda \to 1.5\lambda$).</li>
+</ul>
+
+<table>
+<thead><tr><th>위상차 $\phi$</th><th>합성파</th><th>이름</th></tr></thead>
+<tbody>
+<tr><td>$0$ (위상 같음)</td><td>진폭 2배</td><td>보강 간섭</td></tr>
+<tr><td>$\pi$ (위상 반대)</td><td>변위 0</td><td>상쇄 간섭</td></tr>
+<tr><td>그 사이 (예: $\frac{2}{3}\pi$)</td><td>중간 진폭</td><td>중간 간섭</td></tr>
+</tbody>
+</table>
+
+<h3>실험 배치</h3>
+
+<ul>
+<li><mark>영의 간섭 실험(Young's interference experiment)</mark>: 단색광 → 슬릿 $S_0$에서 회절 → 벽 $B$의 슬릿 $S_1$, $S_2$에서 다시 회절 → 화면 $C$에 간섭무늬.</li>
+<li>$S_1$, $S_2$는 같은 파면에서 나옴 → <mark>위상이 같은 두 점광원</mark>.</li>
+<li>화면에 밝고 어두운 무늬가 번갈아 나타남.</li>
+</ul>
+
+<figure>
+<svg viewBox="0 0 640 330">
+<defs><marker id="ys-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#222"/></marker></defs>
+<line x1="60" y1="60" x2="60" y2="164" stroke="#222" stroke-width="4"/>
+<line x1="60" y1="176" x2="60" y2="280" stroke="#222" stroke-width="4"/>
+<text x="50" y="176" font-size="16" text-anchor="end">S₀</text>
+<path d="M60,140 A30,30 0 0,1 60,200" fill="none" stroke="#999" stroke-width="1.2" stroke-dasharray="4 3"/>
+<path d="M60,115 A55,55 0 0,1 60,225" fill="none" stroke="#999" stroke-width="1.2" stroke-dasharray="4 3"/>
+<line x1="150" y1="30" x2="150" y2="124" stroke="#222" stroke-width="4"/>
+<line x1="150" y1="136" x2="150" y2="204" stroke="#222" stroke-width="4"/>
+<line x1="150" y1="216" x2="150" y2="300" stroke="#222" stroke-width="4"/>
+<text x="138" y="135" font-size="16" text-anchor="end">S₂</text>
+<text x="138" y="176" font-size="16" text-anchor="end">d</text>
+<text x="138" y="216" font-size="16" text-anchor="end">S₁</text>
+<text x="160" y="295" font-size="15" fill="#666">B</text>
+<line x1="150" y1="170" x2="600" y2="170" stroke="#999" stroke-width="1.2" stroke-dasharray="6 4"/>
+<text x="520" y="192" font-size="15" fill="#666">중심축</text>
+<line x1="150" y1="130" x2="520" y2="31" stroke="#222" stroke-width="2"/>
+<line x1="150" y1="210" x2="520" y2="111" stroke="#222" stroke-width="2"/>
+<text x="530" y="36" font-size="16">r₂</text>
+<text x="530" y="116" font-size="16">r₁</text>
+<line x1="150" y1="130" x2="170" y2="204.6" stroke="#666" stroke-width="1.2" stroke-dasharray="3 3"/>
+<line x1="150" y1="210" x2="170" y2="204.6" stroke="#222" stroke-width="5"/>
+<line x1="150" y1="210" x2="225" y2="210" stroke="#888" stroke-width="1" stroke-dasharray="3 3"/>
+<path d="M210,210 A60,60 0 0,0 208,194.5" fill="none" stroke="#222" stroke-width="1.2"/>
+<text x="222" y="207" font-size="16">θ</text>
+<line x1="163" y1="210" x2="182" y2="240" stroke="#666" stroke-width="1"/>
+<text x="168" y="258" font-size="16">ΔL = d sin θ</text>
+<line x1="600" y1="20" x2="600" y2="300" stroke="#222" stroke-width="4"/>
+<text x="612" y="300" font-size="16">C</text>
+<line x1="152" y1="318" x2="598" y2="318" stroke="#222" stroke-width="1.2" marker-start="url(#ys-ar)" marker-end="url(#ys-ar)"/>
+<rect x="360" y="306" width="30" height="20" fill="#fff"/>
+<text x="375" y="323" font-size="16" text-anchor="middle">D</text>
+</svg>
+<figcaption>$D\gg d$이면 $r_1\parallel r_2$, 굵은 선이 경로차 $\Delta L = d\sin\theta$.</figcaption>
+</figure>
+
+<h3>밝은 무늬와 어두운 무늬</h3>
+
+$$ \Delta L = d\sin\theta $$
+
+$$ d\sin\theta = m\lambda \quad (\text{극대, 밝음}), \qquad d\sin\theta = \left(m+\tfrac{1}{2}\right)\lambda \quad (\text{극소, 어두움}), \qquad m=0,1,2,\dots $$
+
+<p class="cond">조건: <mark>$D\gg d$</mark> ($r_1$, $r_2$를 평행선으로 봄), 두 슬릿에서 위상이 같음</p>
+<ul class="sym">
+<li>$\Delta L$: 두 광선의 경로차 (m)</li>
+<li>$d$: 슬릿 간격 (m) · $D$: 슬릿–화면 거리 (m)</li>
+<li>$\theta$: 중심축에서 잰 화면 위 점의 각</li>
+<li>$\lambda$: 빛의 파장 (m) · $m$: 무늬의 <strong>차수(order)</strong></li>
+</ul>
+
+<ul>
+<li>$\theta=0$: 경로차 0 → 항상 밝음 = <mark>중앙 극대</mark> ($m=0$).</li>
+<li>밝은 무늬: $m=1$ <strong>첫째 옆 극대</strong>, $m=2$ 둘째 옆 극대 …, 중심축 양쪽 대칭.</li>
+<li>어두운 무늬: $m=0$부터 첫째 극소, 둘째 극소 ….</li>
+<li>$\sin\theta\le 1$ → <mark>$m\le d/\lambda$</mark>: 나타나는 극대 차수의 한계.</li>
+</ul>
+
+<h3>무늬의 위치와 간격</h3>
+
+$$ y_m = \frac{m\lambda D}{d}\ (\text{밝음}), \qquad y = \left(m+\tfrac{1}{2}\right)\frac{\lambda D}{d}\ (\text{어두움}), \qquad \Delta y = \frac{\lambda D}{d} $$
+
+<p class="cond">조건: <mark>$\theta$가 작음</mark> ($D\gg y$, $\sin\theta\approx\tan\theta = y/D$)</p>
+<ul class="sym">
+<li>$y_m$: 중심에서 $m$번째 밝은 무늬까지 거리 (m)</li>
+<li>$\Delta y$: 이웃한 밝은(또는 어두운) 무늬 사이 간격 (m)</li>
+</ul>
+
+<ul>
+<li>무늬 간격 일정, 어두운 무늬는 밝은 무늬 사이 한가운데.</li>
+<li><mark>$\lambda\uparrow$ → $\Delta y\uparrow$</mark>, <mark>$d\downarrow$ → $\Delta y\uparrow$</mark>, $D\uparrow$ → $\Delta y\uparrow$.</li>
+</ul>
+
+<figure>
+<svg viewBox="0 0 640 300" id="yi-svg">
+<line x1="80" y1="240" x2="600" y2="240" stroke="#222" stroke-width="1.2"/>
+<line x1="80" y1="50" x2="600" y2="50" stroke="#bbb" stroke-width="1" stroke-dasharray="3 3"/>
+<line x1="80" y1="145" x2="600" y2="145" stroke="#888" stroke-width="1.2" stroke-dasharray="7 5"/>
+<line x1="340" y1="40" x2="340" y2="240" stroke="#bbb" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="72" y="55" font-size="15" text-anchor="end">4I₀</text>
+<text x="72" y="150" font-size="15" text-anchor="end">2I₀</text>
+<text x="72" y="245" font-size="15" text-anchor="end">0</text>
+<text x="80" y="262" font-size="15" text-anchor="middle">−10 mm</text>
+<text x="340" y="262" font-size="15" text-anchor="middle">0</text>
+<text x="600" y="262" font-size="15" text-anchor="middle">+10 mm</text>
+<path id="yi-path" d="" fill="none" stroke="#222" stroke-width="2.4"/>
+<text id="yi-out" x="340" y="290" font-size="16" text-anchor="middle"></text>
+</svg>
+<figcaption>$D=1.0$ m, 가로축: 중심에서 잰 $y$, 점선 $2I_0$: 결어긋남일 때 세기.</figcaption>
+</figure>
+<div class="controls">
+<label>파장 $\lambda$ <input id="yi-lam" type="range" min="400" max="700" step="10" value="500"></label>
+<label>슬릿 간격 $d$ <input id="yi-d" type="range" min="0.10" max="0.50" step="0.01" value="0.20"></label>
+</div>
+<script>
+(() => {
+  const lam = document.getElementById('yi-lam');
+  const dd = document.getElementById('yi-d');
+  const path = document.getElementById('yi-path');
+  const out = document.getElementById('yi-out');
+  const D = 1.0;
+  function draw() {
+    const L = +lam.value * 1e-9, d = +dd.value * 1e-3;
+    const dy = L * D / d * 1e3; // mm
+    let s = '';
+    for (let i = 0; i <= 520; i++) {
+      const y = -10 + 20 * i / 520; // mm
+      const I = Math.cos(Math.PI * y / dy) ** 2; // I/4I0
+      const px = 80 + i, py = 240 - 190 * I;
+      s += (i ? 'L' : 'M') + px.toFixed(1) + ',' + py.toFixed(1);
+    }
+    path.setAttribute('d', s);
+    out.textContent = 'λ = ' + lam.value + ' nm, d = ' + (+dd.value).toFixed(2) + ' mm → Δy = λD/d = ' + dy.toFixed(2) + ' mm';
+  }
+  lam.addEventListener('input', draw);
+  dd.addEventListener('input', draw);
+  draw();
+})();
+</script>
+
+<h3>한 슬릿을 투명한 물질로 덮을 때</h3>
+
+$$ \Delta N = \frac{L}{\lambda}(n-1) $$
+
+<ul class="sym">
+<li>$\Delta N$: 덮은 쪽 빛이 더 늦어지는 파장 수</li>
+<li>$L$: 덮은 물질의 두께 (m) · $n$: 물질의 굴절률 · $\lambda$: 공기 중 파장 (m)</li>
+</ul>
+
+<ul>
+<li><mark>무늬 전체가 덮은 슬릿 쪽으로 이동</mark>.</li>
+<li>$\Delta N$ 1개마다 무늬 하나만큼 이동.</li>
+<li>$m$번째 밝은 무늬가 중앙으로 옴: <mark>$L(n-1)=m\lambda$</mark>.</li>
+</ul>
+
+<h2>이중 슬릿 간섭의 세기</h2>
+
+<h3>결맞음</h3>
+
+<ul>
+<li><mark>결맞음(coherent)</mark>: <mark>파장이 같고 위상차가 시간에 따라 일정</mark> → 뚜렷한 간섭. 영의 실험의 두 빛은 같은 파면에서 나와 결맞음.</li>
+<li><strong>결어긋남(incoherent)</strong>: 위상차가 무작위로 변함 → 간섭이 평균되어 사라짐 → 화면 전체 고르게 $2I_0$.</li>
+<li>결맞음: 세기가 $0$ ~ $4I_0$ 사이를 오가고 평균은 $2I_0$ → <mark>간섭은 에너지를 재분배</mark>할 뿐.</li>
+</ul>
+
+<h3>두 파동의 전기장과 위상차</h3>
+
+$$ E_1 = E_0\sin\omega t, \qquad E_2 = E_0\sin(\omega t+\phi) $$
+
+$$ \phi = \frac{2\pi}{\lambda}\Delta L = \frac{2\pi d}{\lambda}\sin\theta $$
+
+<ul class="sym">
+<li>$E_1$, $E_2$: 점 $P$에 도착한 두 파동의 전기장 성분 (V/m) · $E_0$: 각 파동의 진폭 (V/m)</li>
+<li>$\omega$: 각진동수 (rad/s) · $\phi$: 점 $P$에서 두 파동의 위상차 (rad)</li>
+</ul>
+
+<table>
+<thead><tr><th></th><th>위상차 $\phi$</th><th>$\Delta L/\lambda$</th><th>세기</th></tr></thead>
+<tbody>
+<tr><td>극대 ($m=0,1,2,\dots$)</td><td>$2m\pi$</td><td>$m$</td><td>$4I_0$</td></tr>
+<tr><td>극소 ($m=0,1,2,\dots$)</td><td>$(2m+1)\pi$</td><td>$m+\frac{1}{2}$</td><td>$0$</td></tr>
+</tbody>
+</table>
+
+<h3>위상자 합성</h3>
+
+$$ E = 2E_0\cos\frac{\phi}{2}, \qquad \beta = \frac{\phi}{2} $$
+
+<ul class="sym">
+<li>$E$: 합성파의 진폭 (V/m) · $\beta$: 합성파의 위상상수 (rad)</li>
+</ul>
+
+<ul>
+<li><mark>위상자(phasor)</mark>: 길이 = 진폭, 원점 중심 <mark>각속도 $\omega$로 회전</mark>하는 벡터. 세로 성분 = 그 순간의 전기장.</li>
+<li>두 위상자는 $\phi$만큼 벌어진 채 함께 회전 → 머리–꼬리 벡터 합 = 합성파.</li>
+<li>두 변이 $E_0$인 이등변삼각형 → <mark>$\beta=\phi/2$</mark>.</li>
+<li>$\phi=0$ → $E=2E_0$, $\phi=\pi$ → $E=0$.</li>
+</ul>
+
+<figure>
+<svg viewBox="0 0 640 340">
+<defs>
+<marker id="ph-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#777"/></marker>
+<marker id="ph-ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#111"/></marker>
+</defs>
+<line x1="30" y1="190" x2="370" y2="190" stroke="#ccc" stroke-width="1"/>
+<line x1="60" y1="40" x2="60" y2="330" stroke="#ccc" stroke-width="1"/>
+<line x1="60" y1="190" x2="190" y2="190" stroke="#777" stroke-width="2.5" marker-end="url(#ph-ar)"/>
+<text x="125" y="214" font-size="16" fill="#555" text-anchor="middle">E₀</text>
+<line id="ph-v2" x1="190" y1="190" x2="190" y2="190" stroke="#777" stroke-width="2.5" marker-end="url(#ph-ar)"/>
+<text id="ph-l2" x="0" y="0" font-size="16" fill="#555" text-anchor="middle">E₀</text>
+<line id="ph-r" x1="60" y1="190" x2="60" y2="190" stroke="#111" stroke-width="4" marker-end="url(#ph-ar2)"/>
+<text id="ph-lr" x="0" y="0" font-size="17" text-anchor="middle">E</text>
+<text id="ph-t1" x="410" y="100" font-size="17"></text>
+<text id="ph-t2" x="410" y="135" font-size="17"></text>
+<text id="ph-t3" x="410" y="170" font-size="17"></text>
+<text id="ph-t4" x="410" y="205" font-size="17"></text>
+</svg>
+<figcaption>위상자 $E_0$ 두 개를 머리–꼬리로 이어 더함 ($\omega t=0$인 순간).</figcaption>
+</figure>
+<div class="controls">
+<label>위상차 $\phi$ <input id="ph-phi" type="range" min="0" max="360" step="5" value="60"></label>
+</div>
+<script>
+(() => {
+  const s = document.getElementById('ph-phi');
+  const v2 = document.getElementById('ph-v2'), r = document.getElementById('ph-r');
+  const l2 = document.getElementById('ph-l2'), lr = document.getElementById('ph-lr');
+  const t = [1, 2, 3, 4].map(i => document.getElementById('ph-t' + i));
+  const O = [60, 190], A = 130;
+  function draw() {
+    const deg = +s.value, p = deg * Math.PI / 180;
+    const x1 = O[0] + A, y1 = O[1];
+    const x2 = x1 + A * Math.cos(p), y2 = y1 - A * Math.sin(p);
+    v2.setAttribute('x2', x2.toFixed(1)); v2.setAttribute('y2', y2.toFixed(1));
+    l2.setAttribute('x', ((x1 + x2) / 2 + 18 * Math.sin(p)).toFixed(1));
+    l2.setAttribute('y', ((y1 + y2) / 2 + 18 * Math.cos(p) + 5).toFixed(1));
+    const E = 2 * Math.cos(p / 2);
+    const len = Math.hypot(x2 - O[0], y2 - O[1]);
+    r.setAttribute('x2', x2.toFixed(1)); r.setAttribute('y2', y2.toFixed(1));
+    r.style.display = len < 4 ? 'none' : '';
+    const b = p / 2;
+    lr.setAttribute('x', ((O[0] + x2) / 2 - 18 * Math.sin(b)).toFixed(1));
+    lr.setAttribute('y', ((O[1] + y2) / 2 - 18 * Math.cos(b) + 5).toFixed(1));
+    lr.style.display = len < 30 ? 'none' : '';
+    const I = E * E;
+    t[0].textContent = 'φ = ' + deg + '°,  β = φ/2 = ' + (deg / 2) + '°';
+    t[1].textContent = 'E / E₀ = 2cos(φ/2) = ' + E.toFixed(2);
+    t[2].textContent = 'I / I₀ = 4cos²(φ/2) = ' + I.toFixed(2);
+    t[3].textContent = I > 3.99 ? '→ 극대 (보강)' : (I < 0.01 ? '→ 극소 (상쇄)' : '→ 중간 밝기');
+  }
+  s.addEventListener('input', draw);
+  draw();
+})();
+</script>
+
+<h3>이중 슬릿 간섭의 세기</h3>
+
+$$ I = 4I_0\cos^2\frac{\phi}{2}, \qquad \phi = \frac{2\pi d}{\lambda}\sin\theta $$
+
+<p class="cond">조건: 두 빛이 <mark>결맞고 세기가 같음</mark></p>
+<ul class="sym">
+<li>$I$: 각 $\theta$ 방향 화면 위 점의 세기 (W/m²)</li>
+<li>$I_0$: 슬릿 하나만 열었을 때의 세기 (W/m²)</li>
+<li>$\phi$: 두 파동의 위상차 (rad)</li>
+</ul>
+
+<ul>
+<li>$I\propto E^2$ → $I/I_0 = E^2/E_0^2$.</li>
+<li>$\phi=2m\pi$ → $I=4I_0$ ⇔ $d\sin\theta=m\lambda$. $\phi=(2m+1)\pi$ → $I=0$ ⇔ $d\sin\theta=(m+\frac{1}{2})\lambda$.</li>
+<li>무늬 위치 + <mark>그 사이 밝기 변화</mark>까지 알려 줌.</li>
+<li>$\cos^2$ 평균 $\frac{1}{2}$ → <mark>평균 세기 $2I_0$</mark>.</li>
+</ul>
+
+<h2>얇은 막의 간섭</h2>
+
+<h3>반사에 의한 위상 변화</h3>
+
+<table>
+<thead><tr><th>반사</th><th>반사에 의한 위상 이동</th></tr></thead>
+<tbody>
+<tr><td>낮은 굴절률 쪽에서 와서 <strong>높은 굴절률</strong> 면에서 반사</td><td><mark>$\pi$ rad (반파장, $0.5\lambda$)</mark></td></tr>
+<tr><td>높은 굴절률 쪽에서 와서 <strong>낮은 굴절률</strong> 면에서 반사</td><td>$0$</td></tr>
+</tbody>
+</table>
+
+<ul>
+<li><mark>굴절(투과)은 위상을 바꾸지 않음</mark>.</li>
+<li>줄의 펄스: 가벼운 줄 → 무거운 줄 경계에서 뒤집혀 반사, 반대 방향은 그대로. 빛에서는 속력 느린 쪽 = 굴절률 큰 쪽.</li>
+</ul>
+
+<h3>얇은 막에서 반사된 두 빛</h3>
+
+<ul>
+<li>앞면 반사 $r_1$과 뒷면 반사 $r_2$의 <mark>위상차가 반사광 밝기를 결정</mark> (비눗방울·기름막의 무지갯빛).</li>
+<li>위상차 요인 세 가지: 경로차 $2L$ ($\theta\approx 0$, $r_2$가 막을 한 번 왕복), 막 속 파장 $\lambda_{n_2}=\lambda/n_2$, 반사에 의한 위상 변화.</li>
+<li>공기 중 막: 앞면(공기→막) 반파장 이동, 뒷면(막 안에서 공기 면) 이동 없음.</li>
+</ul>
+
+<figure>
+<svg viewBox="0 0 640 300">
+<defs><marker id="tf-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#222"/></marker></defs>
+<rect x="300" y="45" width="80" height="210" fill="#e6e6e6" stroke="#222" stroke-width="1.5"/>
+<text x="160" y="35" font-size="16" text-anchor="middle">공기 (n = 1)</text>
+<text x="340" y="35" font-size="16" text-anchor="middle">막 n₂</text>
+<text x="510" y="35" font-size="16" text-anchor="middle">공기 (n = 1)</text>
+<line x1="90" y1="235" x2="298" y2="200" stroke="#222" stroke-width="2" marker-end="url(#tf-ar)"/>
+<text x="110" y="262" font-size="15">입사광</text>
+<line x1="300" y1="200" x2="92" y2="165" stroke="#222" stroke-width="2" marker-end="url(#tf-ar)"/>
+<line x1="300" y1="200" x2="380" y2="188" stroke="#222" stroke-width="1.8"/>
+<line x1="380" y1="188" x2="300" y2="176" stroke="#222" stroke-width="1.8" stroke-dasharray="6 4"/>
+<line x1="300" y1="176" x2="92" y2="141" stroke="#222" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#tf-ar)"/>
+<text x="80" y="170" font-size="16" text-anchor="end">r₁</text>
+<text x="80" y="144" font-size="16" text-anchor="end">r₂</text>
+<text x="400" y="182" font-size="15">뒷면 반사: 막→공기</text>
+<text x="400" y="202" font-size="15">→ 이동 없음</text>
+<text x="290" y="95" font-size="15" text-anchor="end">앞면 반사: 공기→막</text>
+<text x="290" y="115" font-size="15" text-anchor="end">→ 반파장 이동</text>
+<line x1="300" y1="270" x2="380" y2="270" stroke="#222" stroke-width="1.2"/>
+<line x1="300" y1="264" x2="300" y2="276" stroke="#222" stroke-width="1.2"/>
+<line x1="380" y1="264" x2="380" y2="276" stroke="#222" stroke-width="1.2"/>
+<text x="340" y="293" font-size="16" text-anchor="middle">L</text>
+</svg>
+<figcaption>공기 중 얇은 막: 실제로는 거의 수직($\theta\approx0$)으로 들어오고 나감.</figcaption>
+</figure>
+
+<h3>공기 중 얇은 막의 반사광</h3>
+
+$$ 2L = \left(m+\tfrac{1}{2}\right)\frac{\lambda}{n_2}\ \ (\text{극대, 밝은 막}), \qquad 2L = m\frac{\lambda}{n_2}\ \ (\text{극소, 어두운 막}), \qquad m=0,1,2,\dots $$
+
+<p class="cond">조건: 막이 <mark>공기 중</mark> (양쪽 매질의 굴절률 &lt; $n_2$), 빛이 <mark>거의 수직</mark>으로 입사</p>
+<ul class="sym">
+<li>$L$: 막의 두께 (m) · $n_2$: 막의 굴절률</li>
+<li>$\lambda$: 공기 중 파장 (m)</li>
+</ul>
+
+<ul>
+<li>$r_1$이 반사로 이미 반파장 어긋남 → <mark>경로차가 막 속 파장의 반정수배일 때 밝음</mark>.</li>
+<li>밝기는 $L$이 $\lambda/(2n_2)$ 늘 때마다 한 번씩 반복. <mark>$L\approx 0$ → 어두움</mark>.</li>
+</ul>
+
+<table>
+<thead><tr><th>반사에 의한 위상 이동 횟수 ($r_1$, $r_2$)</th><th>반사광 밝음</th><th>반사광 어두움</th><th>예</th></tr></thead>
+<tbody>
+<tr><td>한 번 (한쪽만 반파장)</td><td>$2L=(m+\frac{1}{2})\lambda/n_2$</td><td>$2L=m\lambda/n_2$</td><td>공기 중 막</td></tr>
+<tr><td>0번 또는 2번 (둘 다 같음)</td><td>$2L=m\lambda/n_2$</td><td>$2L=(m+\frac{1}{2})\lambda/n_2$</td><td>$n_1\lt n_2\lt n_3$, $n_1\gt n_2\gt n_3$</td></tr>
+</tbody>
+</table>
+
+<figure>
+<svg viewBox="0 0 640 300">
+<line x1="80" y1="240" x2="600" y2="240" stroke="#222" stroke-width="1.2"/>
+<line x1="80" y1="40" x2="80" y2="240" stroke="#222" stroke-width="1.2"/>
+<text x="72" y="55" font-size="15" text-anchor="end">밝음</text>
+<text x="72" y="245" font-size="15" text-anchor="end">어두움</text>
+<text x="80" y="262" font-size="15" text-anchor="middle">0</text>
+<text x="340" y="262" font-size="15" text-anchor="middle">350</text>
+<text x="600" y="262" font-size="15" text-anchor="middle">700 nm</text>
+<text x="590" y="30" font-size="15" fill="#666" text-anchor="end">막 두께 L →</text>
+<path id="tf-path" d="" fill="none" stroke="#222" stroke-width="2.4"/>
+<line id="tf-vl" x1="0" y1="40" x2="0" y2="240" stroke="#888" stroke-width="1.2" stroke-dasharray="4 3"/>
+<circle id="tf-dot" cx="0" cy="0" r="6" fill="#111"/>
+<text id="tf-out" x="340" y="290" font-size="16" text-anchor="middle"></text>
+</svg>
+<figcaption>$n_2=1.33$ 막의 반사광 밝기 vs 두께 $L$ (점: 현재 두께).</figcaption>
+</figure>
+<div class="controls">
+<label>두께 $L$ <input id="tf-L" type="range" min="0" max="700" step="5" value="105"></label>
+<label>파장 $\lambda$ <input id="tf-lam" type="range" min="400" max="700" step="10" value="560"></label>
+<button id="tf-b1" aria-pressed="true">반사 이동 한 번 (공기 중)</button>
+<button id="tf-b0" aria-pressed="false">0번 또는 2번</button>
+</div>
+<script>
+(() => {
+  const sL = document.getElementById('tf-L'), sl = document.getElementById('tf-lam');
+  const b1 = document.getElementById('tf-b1'), b0 = document.getElementById('tf-b0');
+  const path = document.getElementById('tf-path'), vl = document.getElementById('tf-vl');
+  const dot = document.getElementById('tf-dot'), out = document.getElementById('tf-out');
+  const n2 = 1.33;
+  let shift = 0.5;
+  const X = L => 80 + 520 * L / 700;
+  const B = (L, lam) => Math.cos(Math.PI * (2 * L * n2 / lam + shift)) ** 2;
+  const Y = b => 240 - 195 * b;
+  function draw() {
+    const lam = +sl.value, L = +sL.value;
+    let s = '';
+    for (let i = 0; i <= 520; i++) {
+      const Li = 700 * i / 520;
+      s += (i ? 'L' : 'M') + X(Li).toFixed(1) + ',' + Y(B(Li, lam)).toFixed(1);
+    }
+    path.setAttribute('d', s);
+    const x = X(L), b = B(L, lam);
+    vl.setAttribute('x1', x); vl.setAttribute('x2', x);
+    dot.setAttribute('cx', x.toFixed(1)); dot.setAttribute('cy', Y(b).toFixed(1));
+    const nw = 2 * L * n2 / lam, tot = nw + shift;
+    const fr = tot - Math.floor(tot);
+    const res = (fr < 0.04 || fr > 0.96) ? '밝음' : (Math.abs(fr - 0.5) < 0.04 ? '어두움' : '중간');
+    out.textContent = '2L 속 파장 수 = ' + nw.toFixed(2) + ', 반사 이동 포함 위상차 = ' + tot.toFixed(2) + ' 파장 → ' + res;
+  }
+  function setShift(v) {
+    shift = v;
+    b1.setAttribute('aria-pressed', v === 0.5 ? 'true' : 'false');
+    b0.setAttribute('aria-pressed', v === 0 ? 'true' : 'false');
+    draw();
+  }
+  sL.addEventListener('input', draw);
+  sl.addEventListener('input', draw);
+  b1.addEventListener('click', () => setShift(0.5));
+  b0.addEventListener('click', () => setShift(0));
+  draw();
+})();
+</script>
+
+<h3>투과광, 아주 얇은 막, 쐐기형 막</h3>
+
+$$ 2L = m\frac{\lambda}{n_2}\ \ (\text{투과광 밝음}), \qquad 2L = \left(m+\tfrac{1}{2}\right)\frac{\lambda}{n_2}\ \ (\text{투과광 어두움}) $$
+
+<p class="cond">조건: 막이 공기 중, 거의 수직 입사</p>
+
+<ul>
+<li><strong>투과광</strong>: 막 안의 두 반사 모두 낮은 굴절률(공기) 면 → 반사 위상 이동 없음. <mark>반사광이 밝은 두께에서 투과광은 어둡고, 반대도 성립</mark> (에너지 보존).</li>
+<li><strong>아주 얇은 막</strong> ($L\ll\lambda$): $2L$ 무시, 앞면 반파장 이동만 남음 → <mark>공기 중의 아주 얇은 막은 반사광에서 항상 어두움</mark> (터지기 직전 비눗방울 윗부분이 검게 보임).</li>
+<li><strong>쐐기형 막</strong>: 두께가 0에서 고르게 변함 → 밝은 띠와 어두운 띠가 번갈아 나타남.</li>
+</ul>
+
+$$ \Delta L_{\text{띠}} = \frac{\lambda}{2n_2} $$
+
+<p class="cond">조건: 공기 중 쐐기형 막, 반사광</p>
+<ul class="sym">
+<li>$\Delta L_{\text{띠}}$: 이웃한 어두운(또는 밝은) 띠 사이의 막 두께 차 (m)</li>
+</ul>
+
+<ul>
+<li><mark>두께 0인 끝 = 어두운 띠</mark> ($m=0$).</li>
+<li>띠 개수: 다른 끝 두께 $L$을 $2L=m\lambda/n_2$, $2L=(m+\frac{1}{2})\lambda/n_2$에 넣어 가능한 $m$의 수.</li>
+</ul>
+
+<h2>마이컬슨 간섭계</h2>
+
+<h3>구조와 경로차</h3>
+
+$$ \Delta L = 2d_2 - 2d_1 $$
+
+<ul class="sym">
+<li>$d_1$, $d_2$: 반거울 $M$에서 거울 $M_1$, $M_2$까지의 거리 (팔 길이, m)</li>
+</ul>
+
+<ul>
+<li><mark>간섭계(interferometer)</mark>: 간섭무늬로 <mark>길이·길이 변화를 정밀하게 재는</mark> 장치.</li>
+<li>광원 $S$ → 반거울 $M$에서 둘로 나뉨 → $M_1$, $M_2$에서 반사 → 다시 $M$을 거쳐 망원경 $T$에서 겹침.</li>
+<li>간섭 결과 = 경로차 + 경로에 넣은 물질의 굴절률. <mark>둘 중 무엇이 바뀌어도 무늬 이동</mark>.</li>
+</ul>
+
+<figure>
+<svg viewBox="0 0 640 320">
+<defs><marker id="mi-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#222"/></marker></defs>
+<circle cx="100" cy="150" r="13" fill="#999"/>
+<text x="100" y="188" font-size="16" text-anchor="middle">광원 S</text>
+<line x1="116" y1="150" x2="285" y2="150" stroke="#222" stroke-width="2" marker-end="url(#mi-ar)"/>
+<line x1="278" y1="172" x2="322" y2="128" stroke="#222" stroke-width="3"/>
+<text x="330" y="118" font-size="16">M (반거울)</text>
+<line x1="306" y1="146" x2="512" y2="146" stroke="#222" stroke-width="1.4" stroke-dasharray="6 4" marker-end="url(#mi-ar)"/>
+<line x1="512" y1="156" x2="310" y2="156" stroke="#222" stroke-width="1.4" stroke-dasharray="6 4" marker-end="url(#mi-ar)"/>
+<line x1="520" y1="100" x2="520" y2="200" stroke="#222" stroke-width="5"/>
+<text x="532" y="155" font-size="16">M₁ (고정)</text>
+<text x="415" y="182" font-size="16" text-anchor="middle">팔 1: d₁</text>
+<line x1="296" y1="142" x2="296" y2="40" stroke="#222" stroke-width="1.4" stroke-dasharray="6 4" marker-end="url(#mi-ar)"/>
+<line x1="306" y1="40" x2="306" y2="140" stroke="#222" stroke-width="1.4" stroke-dasharray="6 4" marker-end="url(#mi-ar)"/>
+<line x1="250" y1="32" x2="350" y2="32" stroke="#222" stroke-width="5"/>
+<text x="362" y="38" font-size="16">M₂ (움직이는 거울)</text>
+<line x1="230" y1="14" x2="230" y2="52" stroke="#222" stroke-width="1.3" marker-start="url(#mi-ar)" marker-end="url(#mi-ar)"/>
+<text x="285" y="95" font-size="16" text-anchor="end">팔 2: d₂</text>
+<line x1="300" y1="160" x2="300" y2="252" stroke="#222" stroke-width="2" marker-end="url(#mi-ar)"/>
+<rect x="288" y="256" width="24" height="44" fill="#ccc" stroke="#222"/>
+<text x="324" y="284" font-size="16">망원경 T (관찰)</text>
+</svg>
+<figcaption>$M$에서 나뉜 두 빛이 각 팔을 왕복한 뒤 $T$에서 겹침.</figcaption>
+</figure>
+
+<h3>거울 이동과 무늬 이동</h3>
+
+$$ N = \frac{2\Delta d}{\lambda} $$
+
+<ul class="sym">
+<li>$N$: 지나간 무늬의 수</li>
+<li>$\Delta d$: 거울 $M_2$가 움직인 거리 (m) · $\lambda$: 빛의 파장 (m)</li>
+</ul>
+
+<ul>
+<li>경로차 변화 = $2\Delta d$ (왕복).</li>
+<li><mark>거울을 $\lambda/2$ 옮길 때마다 무늬 하나 이동</mark>.</li>
+</ul>
+
+<h3>한 팔에 투명한 물질을 넣을 때</h3>
+
+$$ N_m - N_a = \frac{2Ln}{\lambda} - \frac{2L}{\lambda} = \frac{2L}{\lambda}(n-1) $$
+
+<ul class="sym">
+<li>$N_m$, $N_a$: 길이 $2L$ 안의 파장 수 (물질, 공기)</li>
+<li>$L$: 넣은 물질의 두께 (m) · $n$: 물질의 굴절률 · $\lambda$: 공기 중 파장 (m)</li>
+</ul>
+
+<ul>
+<li>$N_m-N_a$ = 지나가는 무늬 수 → <mark>물질의 두께나 굴절률 측정</mark>.</li>
+</ul>
+
+</main>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>
+if (window.renderMathInElement) renderMathInElement(document.body, {
+  delimiters: [{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],
+  throwOnError: false
+});
+window.addEventListener('beforeprint', () => document.querySelectorAll('details').forEach(d => d.open = true));
+</script>
+</body>
+</html>
